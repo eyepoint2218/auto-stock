@@ -13,7 +13,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_image: img/cover.jpg   # Wikimedia Commons 'Fried Chicken (Unsplash).jpg' (Brian Chan, CC0), 치킨, 얼굴 없음 (뒤쪽 흐린 사람 다리만)
+cover_slide: img/cover_slide.jpg   # 사용자가 ChatGPT로 만든 편의점 배경 + 휴대폰 화면에 사용자가 보낸 세븐일레븐 앱 당일픽업 실제 캡처(11/29, 헤더·배너만, 주류 상품 줄 제외) 합성. 사람·로고 없음
+cover_image: img/cover_slide.jpg   # 02장 배경도 같은 사진
 theme: dark
 title: "세븐일레븐\n앱 픽업 치킨\n2,000원 할인"
 items:
