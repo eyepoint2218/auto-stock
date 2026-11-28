@@ -11,7 +11,7 @@
 publish_at: "2026-12-01 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_slide: img/cover_slide.jpg   # 사용자가 ChatGPT로 만든 편의점 배경 + 휴대폰 화면에 기사로 확인된 12월 쿠폰 정보 합성 (앱 11월 배너는 11/30 종료라 제외), 사용자 요청으로 화면 상단에 사용자가 보낸 세븐일레븐 로고 삽입. 사람 없음
 cover_image: img/cover_slide.jpg   # 02장 배경도 같은 사진
