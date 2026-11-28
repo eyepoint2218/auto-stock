@@ -14,7 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_slide: img/cover_slide.jpg   # 사용자가 ChatGPT로 만든 완성 표지 (확인된 문구만, 로고·사람 없음)
+cover_slide: img/cover_slide.jpg   # 사용자가 ChatGPT로 만든 완성 표지 + 휴대폰 화면에 확인된 쿠폰 정보 합성 (로고·사람 없음)
 cover_image: img/cover_slide.jpg   # 02장 배경도 같은 표지 사진
 theme: dark
 title: "네이버 예약\n최대 50%\n할인 쿠폰"
