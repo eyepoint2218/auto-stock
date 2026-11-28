@@ -1,0 +1,19 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://commons.wikimedia.org/wiki/File:Fried_Chicken_(Unsplash).jpg",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Fried_Chicken_%28Unsplash%29.jpg/1920px-Fried_Chicken_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20170813183818"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://commons.wikimedia.org/wiki/File:Fried_Chicken_(Unsplash).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Fried_Chicken_(Unsplash).jpg",
+    "credit": "사진 출처 · Brian Chan tigerrulezzz · CC0 · Wikimedia Commons",
+    "image": "img/cover_web.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Fried_Chicken_%28Unsplash%29.jpg/1280px-Fried_Chicken_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+}
