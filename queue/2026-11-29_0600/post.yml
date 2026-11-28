@@ -12,17 +12,16 @@
 publish_at: "2026-11-29 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
-cover_url: https://commons.wikimedia.org/wiki/File:Korean_table_setting-01.jpg
-cover_candidates: true
+cover_image: img/cover.jpg   # Wikimedia Commons 'Korean table setting-01.jpg' (Alan Chan, CC BY-SA 2.0), 한식 상차림, 사람 없음
 theme: dark
 title: "네이버 예약\n최대 50%\n할인 쿠폰"
 items:
   - type: steps
     title: 혜택 받는 법
     desc: |
-      네이버 예약N예약 기획전 (~12/23)
+      네이버 예약N예약 기획전 접속 (~12/23)
       월·목 오전 10시 선착순 쿠폰 받기
       네이버예약·네이버페이 매장결제로 사용
 caption: |
