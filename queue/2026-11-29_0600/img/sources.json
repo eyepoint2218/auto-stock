@@ -1,0 +1,19 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://commons.wikimedia.org/wiki/File:Korean_table_setting-01.jpg",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Korean_table_setting-01.jpg/1920px-Korean_table_setting-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20080811024107"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://commons.wikimedia.org/wiki/File:Korean_table_setting-01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Korean_table_setting-01.jpg",
+    "credit": "사진 출처 · Alan Chan · CC BY-SA 2.0 · Wikimedia Commons",
+    "image": "img/cover_web.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Korean_table_setting-01.jpg/1280px-Korean_table_setting-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+}
