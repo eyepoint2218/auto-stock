@@ -3,6 +3,7 @@ name: 인스타 자동 업로드
 on:
   schedule:
     - cron: "7,37 * * * *"   # 30분마다 확인 (GitHub 사정으로 몇 분~수십 분 늦을 수 있음)
+    - cron: "23 20 * * *"    # 혜택알람 06:00(KST) 정시 업로드용: 05:23 KST 에 미리 시작해 06:00 까지 기다림
   workflow_dispatch:
     inputs:
       dry_run:
@@ -20,8 +21,14 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75   # 06:00 대기(최대 약 40분) + 업로드
     steps:
+      - name: 혜택알람 06:00 (KST) 까지 대기
+        if: github.event.schedule == '23 20 * * *'
+        run: |
+          target=$(date -u -d "21:00:20" +%s); now=$(date -u +%s)
+          if [ "$now" -lt "$target" ]; then echo "$((target-now))초 대기"; sleep $((target-now)); fi
+
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}   # 앞선 실행이 올린 커밋까지 받기 (충돌 방지)
