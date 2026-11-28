@@ -13,8 +13,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://commons.wikimedia.org/wiki/File:Fried_Chicken_(Unsplash).jpg
-cover_candidates: true
+cover_image: img/cover.jpg   # Wikimedia Commons 'Fried Chicken (Unsplash).jpg' (Brian Chan, CC0), 치킨, 얼굴 없음 (뒤쪽 흐린 사람 다리만)
 theme: dark
 title: "세븐일레븐\n앱 픽업 치킨\n2,000원 할인"
 items:
@@ -22,7 +21,7 @@ items:
     title: 혜택 받는 법
     desc: |
       세븐일레븐 앱 당일픽업 (12/1~12/31)
-      옛날통닭한마리·크리스피순살치킨버켓 선택
+      옛날통닭·순살치킨버켓 골라 주문
       2,000원 할인 쿠폰 적용 후 매장에서 픽업
 caption: |
   세븐일레븐 앱 당일픽업 치킨 2,000원 할인 쿠폰 (12월 한 달)
