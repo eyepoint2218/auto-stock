@@ -1,5 +1,5 @@
 ep: 47
-status: draft
+status: done
 
 quiz: ["그는", "[누구]일까요?"]
 
@@ -19,6 +19,10 @@ slides:
   4:
     lines: ["982년 [시무 28조]를 올려", "유교 정치와 지방관 파견을", "건의했어요."]
     note: 재구성 연출
+    size: 84
+    top: 80
+    crop: 0
+    shade: 170
   5:
     intro: 그의 이름은
     name: 최승로
