@@ -1,0 +1,18 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.inews24.com/view/2031677",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://image.inews24.com/v1/ce80e0ecade804.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.inews24.com/view/2031677",
+    "page_url": "https://www.inews24.com/view/2031677",
+    "image": "img/cover_web.jpg",
+    "src": "https://image.inews24.com/v1/ce80e0ecade804.jpg"
+  }
+}
