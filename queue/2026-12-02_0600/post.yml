@@ -15,8 +15,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.inews24.com/view/2031677
-cover_candidates: true
+cover_url: https://commons.wikimedia.org/wiki/File:Bakery_bread_in_Boston.jpg   # Wikimedia Commons (Kurt Kaiser, CC0), 빵 진열, 사람 없는 사진 후보
 theme: dark
 title: "KT멤버십\n파리바게뜨·뚜레쥬르\n4,000원 할인"
 items:
