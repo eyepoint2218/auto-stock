@@ -1,10 +1,9 @@
 {
   "by_title": {},
   "cover": {
-    "key": "https://commons.wikimedia.org/wiki/File:Bakery_bread_in_Boston.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Bakery_bread_in_Boston.jpg",
     "credit": "사진 출처 · Kurt Kaiser · CC0 · Wikimedia Commons",
-    "image": "img/cover_web.jpg",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Bakery_bread_in_Boston.jpg/1280px-Bakery_bread_in_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "image": "img/cover.jpg",
+    "note": "원본 1280px 썸네일에서 (400,682)-(1220,1707) 영역만 잘라 씀 (배경 직원 얼굴 제외)"
   }
 }

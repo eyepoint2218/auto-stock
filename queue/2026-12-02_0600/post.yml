@@ -15,7 +15,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://commons.wikimedia.org/wiki/File:Bakery_bread_in_Boston.jpg   # Wikimedia Commons (Kurt Kaiser, CC0), 빵 진열, 사람 없는 사진 후보
+cover_image: img/cover.jpg   # Wikimedia Commons "Bakery bread in Boston.jpg" (Kurt Kaiser, CC0) 아래쪽 페이스트리 선반만 잘라 씀 (위쪽 배경 직원 얼굴 제외), 사람 없음
 theme: dark
 title: "KT멤버십\n파리바게뜨·뚜레쥬르\n4,000원 할인"
 items:
