@@ -1,0 +1,18 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://zdnet.co.kr/view/?no=20261130093720",
+    "files": [
+      {
+        "image": "img/cand_10.png",
+        "src": "https://image.zdnet.co.kr/2026/11/30/508ff63de5b5544d21caeb3bead6bb49.png"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://zdnet.co.kr/view/?no=20261130093720",
+    "page_url": "https://zdnet.co.kr/view/?no=20261130093720",
+    "image": "img/cover_web.png",
+    "src": "https://image.zdnet.co.kr/2026/11/30/508ff63de5b5544d21caeb3bead6bb49.png"
+  }
+}
