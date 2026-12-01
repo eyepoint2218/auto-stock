@@ -14,8 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://zdnet.co.kr/view/?no=20261130093720
-cover_candidates: true
+cover_image: img/cover.png   # 배달의민족 '천원딜' 공식 홍보 이미지 (zdnet.co.kr 11/30 기사 게재, image.zdnet.co.kr/2026/11/30/508ff63de5b5544d21caeb3bead6bb49.png), 사람 없음
 theme: dark
 title: "배민 배짱할인\n토스트·핫도그·버거\n1,000원"
 items:
