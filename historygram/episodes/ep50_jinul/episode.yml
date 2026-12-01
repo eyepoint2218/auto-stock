@@ -1,5 +1,5 @@
 ep: 50
-status: draft
+status: done
 
 quiz: ["그는", "[누구]일까요?"]
 
@@ -19,6 +19,10 @@ slides:
   4:
     lines: ["송광산에 [수선사]를 열어", "고려 선종을", "다시 일으켰어요."]
     note: 재구성 연출
+    size: 84
+    top: 80
+    crop: 0
+    shade: 170
   5:
     intro: 그의 이름은
     name: 지눌
