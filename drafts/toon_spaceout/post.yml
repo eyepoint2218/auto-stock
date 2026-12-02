@@ -9,8 +9,6 @@ cover_style: toon
 cover_image: img/p1.jpg
 title: "아무것도 안 했는데\n머리가 맑아졌다"
 subtitle: "식빵의 멍때리기 수업"
-bubble: "할 게 너무 많아"
-bubble_pos: left-top
 items:
   - type: toon
     title: "그런데 식빵은 하루 종일"
@@ -23,13 +21,11 @@ items:
     desc: "생각이 자꾸 떠올라요"
     image: img/p3.jpg
     bubble: "아 맞다!"
-    bubble_pos: left-top
+    bubble_pos: right-top
   - type: toon
     title: "떠오르면 그냥 흘려보내기"
     desc: "구름처럼 둥둥 떠가게"
     image: img/p4.jpg
-    bubble: "안녕~"
-    bubble_pos: left-top
   - type: toon
     title: "그러다 정말 멍해졌어요"
     desc: "머릿속이 맑게 비워졌어요"
