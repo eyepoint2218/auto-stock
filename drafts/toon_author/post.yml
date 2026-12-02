@@ -16,7 +16,7 @@ items:
     title: "작가는 평범한 직장인이에요"
     desc: "출근길만 1시간 40분"
     image: img/p2.jpg
-    bubble: "아직 반도 안 왔네"
+    bubble: "하암~"
     bubble_pos: left-top
   - type: toon
     title: "흔들리는 지하철에서"
