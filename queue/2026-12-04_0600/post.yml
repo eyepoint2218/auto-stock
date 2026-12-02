@@ -12,7 +12,7 @@
 publish_at: "2026-12-04 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # Wikimedia Commons "Shabu-shabu-01.jpg" (jimg944, CC BY 2.0), 사람 얼굴 없음 (좌상단 옷 일부만). 기사 사진(newstap 앱 홍보 이미지)은 600px·글자 많아 제외
 theme: dark
