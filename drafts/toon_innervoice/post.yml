@@ -1,0 +1,56 @@
+# 인스타툰 캐러셀 시안: 마음의 소리 듣기 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "괜찮다고 말할수록\n안 괜찮아졌다"
+subtitle: "찐빵의 마음이 하는 말"
+bubble: "괜찮아!"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "부탁이 쌓여도"
+    desc: "늘 괜찮다고 웃었어요"
+    image: img/p2.jpg
+    bubble: "다 할 수 있어!"
+    bubble_pos: left-top
+  - type: toon
+    title: "그런데 밤이 되면"
+    desc: "마음속에서 작은 소리가 들렸어요"
+    image: img/p3.jpg
+    bubble: "사실 힘들어..."
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 가만히 귀를 대 봤어요"
+    desc: "마음이 하는 말을 같이 들어 줬어요"
+    image: img/p4.jpg
+    bubble: "들려...?"
+    bubble_pos: left-top
+  - type: toon
+    title: "다음 날 처음으로"
+    desc: "오늘은 어렵다고 말했어요"
+    image: img/p5.jpg
+    bubble: "오늘은 쉴래"
+    bubble_pos: left-top
+  - type: toon
+    title: "요즘 마음이 뭐라고 하나요?"
+    desc: "댓글로 들려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "요즘 마음이 뭐라고 하나요?"
+caption: |
+  괜찮다고 말하는 게 습관이 되면
+  정말 안 괜찮은 날에도 괜찮다고 하게 돼요.
+
+  하루에 한 번은 조용히 물어봐 주세요.
+  "나 지금 어때?"
+
+  마음이 힘들다고 하면, 오늘은 쉬어도 괜찮아요.
+
+  요즘 마음이 뭐라고 하나요? 댓글로 들려주세요.
+hashtags: [식빵찐빵, 마음챙김]
