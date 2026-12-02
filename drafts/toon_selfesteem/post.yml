@@ -28,8 +28,6 @@ items:
     title: "식빵이 하나씩 짚어 줬어요"
     desc: "잘 웃고, 잘 들어 주고, 따뜻하다고"
     image: img/p4.jpg
-    bubble: "정말?"
-    bubble_pos: left-top
   - type: toon
     title: "남의 하루 말고"
     desc: "어제의 나랑만 비교하기로 했어요"
