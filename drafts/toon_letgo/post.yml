@@ -1,0 +1,56 @@
+# 인스타툰 캐러셀 시안: 내려놓기 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "꽉 쥔 걸 내려놓았더니\n손이 가벼워졌다"
+subtitle: "찐빵의 내려놓기"
+bubble: "절대 못 놔"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "놓으면 다 잃을 것 같아서"
+    desc: "더 꽉 끌어안았어요"
+    image: img/p2.jpg
+    bubble: "무거워ㅠ"
+    bubble_pos: left-top
+  - type: toon
+    title: "그때 식빵이 옆에 와서"
+    desc: "빈 앞발을 쏙 내밀었어요"
+    image: img/p3.jpg
+    bubble: "응?"
+    bubble_pos: left-top
+  - type: toon
+    title: "찐빵도 살짝 놓아 봤어요"
+    desc: "쿵. 그런데 생각보다 괜찮았어요"
+    image: img/p4.jpg
+    bubble: "어? 가볍다"
+    bubble_pos: left-top
+  - type: toon
+    title: "빈손이 되니까"
+    desc: "소중한 걸 안을 수 있었어요"
+    image: img/p5.jpg
+    bubble: "이제 안을 수 있어"
+    bubble_pos: left-top
+  - type: toon
+    title: "여러분이 내려놓고 싶은 건?"
+    desc: "댓글에 살짝 내려놓고 가요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "여러분이 내려놓고 싶은 건?"
+caption: |
+  놓으면 다 잃을 것 같아서
+  더 꽉 쥐고 있던 것들이 있어요.
+
+  지나간 일, 안 되는 관계, 완벽하고 싶은 마음.
+  살짝 내려놓아도 생각보다 괜찮더라고요.
+
+  손이 비어야 소중한 걸 안을 수 있어요.
+
+  여러분이 내려놓고 싶은 건? 댓글에 살짝 내려놓고 가요.
+hashtags: [식빵찐빵, 내려놓기]
