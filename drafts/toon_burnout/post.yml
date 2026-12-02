@@ -16,8 +16,6 @@ items:
     title: "쉬지 않고 달리다 보니"
     desc: "배터리가 바닥났어요"
     image: img/p2.jpg
-    bubble: "아무것도 하기 싫어"
-    bubble_pos: left-top
   - type: toon
     title: "그런 내가 한심해 보였는데"
     desc: "식빵이 담요를 덮어 줬어요"
@@ -29,7 +27,7 @@ items:
     desc: "충전하는 것도 해야 할 일이에요"
     image: img/p4.jpg
     bubble: "그런가...?"
-    bubble_pos: left-top
+    bubble_pos: right-top
   - type: toon
     title: "천천히, 조금씩"
     desc: "다시 채워지고 있어요"
