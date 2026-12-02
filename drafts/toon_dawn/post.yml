@@ -1,0 +1,58 @@
+# 인스타툰 캐러셀 시안: 가장 어두운 시간은 새벽 직전 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "포기하고 싶은 밤,\n새벽은 거의 다 왔어"
+subtitle: "가장 어두운 시간은 새벽 직전"
+bubble: "그만할래..."
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "밤이 너무 길어서"
+    desc: "이제 그만두고 싶었어요"
+    image: img/p2.jpg
+    bubble: "더는 못 하겠어"
+    bubble_pos: left-top
+  - type: toon
+    title: "그때 식빵이 저 멀리를 가리켰어요"
+    desc: "하늘 끝이 아주 조금 밝아지고 있었어요"
+    image: img/p3.jpg
+    bubble: "어...?"
+    bubble_pos: left-top
+  - type: toon
+    title: "가장 어두운 시간은"
+    desc: "새벽 바로 직전이래요"
+    image: img/p4.jpg
+    bubble: "조금만 더..."
+    bubble_pos: left-top
+  - type: toon
+    title: "그리고 정말로"
+    desc: "해가 떠올랐어요"
+    image: img/p5.jpg
+    bubble: "버티길 잘했다"
+    bubble_pos: left-top
+  - type: toon
+    title: "포기하고 싶을 때 힘이 된 말은?"
+    desc: "댓글로 나눠 주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "포기하고 싶을 때 힘이 된 말은?"
+caption: |
+  "가장 어두운 시간은 새벽 직전이다."
+  영국 속담 (The darkest hour is just before the dawn)
+
+  더는 못 버틸 것 같아서 포기하고 싶은 순간,
+  그 순간이 오히려 전환점에 가장 가까운 때일 수 있어요.
+
+  물론 늘 그런 건 아니에요.
+  그래도 포기하고 싶은 밤에 이 말을 한 번 떠올려 보면
+  조금 더 버틸 힘이 생길지도 몰라요.
+
+  포기하고 싶을 때 힘이 된 말은? 댓글로 나눠 주세요.
+hashtags: [식빵찐빵, 힘이되는말]
