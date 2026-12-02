@@ -14,7 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: "Shabu-shabu"   # 기사 사진(newstap 공식 앱 홍보 이미지)은 600px·글자 많아 제외, 사람 없는 샤브샤브 사진
+cover_image: img/cover.jpg   # Wikimedia Commons "Shabu-shabu-01.jpg" (jimg944, CC BY 2.0), 사람 얼굴 없음 (좌상단 옷 일부만). 기사 사진(newstap 앱 홍보 이미지)은 600px·글자 많아 제외
 theme: dark
 title: "샤브올데이\n앱 가입하면\n5,000원 쿠폰"
 items:
