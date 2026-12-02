@@ -1,0 +1,57 @@
+# 인스타툰 캐러셀 시안: 감사하기 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "잠들기 전 1분,\n감사한 것 3개 적기"
+subtitle: "최악인 날에도"
+bubble: "오늘 최악이야"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "식빵이 수첩을 내밀었어요"
+    desc: "감사한 것 3개만 적어 보래요"
+    image: img/p2.jpg
+    bubble: "3개나?"
+    bubble_pos: left-top
+  - type: toon
+    title: "첫째, 따뜻한 밥"
+    desc: "점심에 먹은 찌개가 맛있었지"
+    image: img/p3.jpg
+    bubble: "맛있었지..."
+    bubble_pos: left-top
+  - type: toon
+    title: "둘째, 오후의 햇볕"
+    desc: "잠깐이었지만 따뜻했어요"
+    image: img/p4.jpg
+    bubble: "그것도 있네"
+    bubble_pos: left-top
+  - type: toon
+    title: "셋째는 바로"
+    desc: "옆에 있어 주는 식빵"
+    image: img/p5.jpg
+    bubble: "너!"
+    bubble_pos: left-top
+  - type: toon
+    title: "오늘 감사한 것 하나, 뭐예요?"
+    desc: "댓글로 하나만 적어 주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "오늘 감사한 것 하나, 뭐예요?"
+caption: |
+  최악이라고 생각한 날에도
+  찾아보면 감사한 게 하나쯤은 있더라고요.
+
+  따뜻한 밥 한 끼,
+  잠깐 비친 햇볕,
+  옆에 있어 주는 누군가.
+
+  잠들기 전 1분, 감사한 것 3개만 적어 보세요.
+
+  오늘 감사한 것 하나, 뭐예요? 댓글로 하나만 적어 주세요.
+hashtags: [식빵찐빵, 감사일기]
