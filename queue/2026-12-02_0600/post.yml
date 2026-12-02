@@ -13,7 +13,7 @@
 publish_at: "2026-12-02 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # Wikimedia Commons "Bakery bread in Boston.jpg" (Kurt Kaiser, CC0) 아래쪽 페이스트리 선반만 잘라 씀 (위쪽 배경 직원 얼굴 제외), 사람 없음
 theme: dark
