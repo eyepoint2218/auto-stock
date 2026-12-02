@@ -1,0 +1,55 @@
+# 인스타툰 캐러셀 시안: 받아들이기 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "소풍 날 비가 오면\n찐빵은 어떻게 할까"
+subtitle: "받아들이기 연습"
+bubble: "소풍 가자!"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "그런데 창밖엔"
+    desc: "비가 쏟아지고 있었어요"
+    image: img/p2.jpg
+    bubble: "안 돼!!!"
+    bubble_pos: left-top
+  - type: toon
+    title: "비를 멈추려고 애썼지만"
+    desc: "하늘은 들어주지 않았어요"
+    image: img/p3.jpg
+    bubble: "그쳐라!"
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵은 창가에 누워"
+    desc: "빗소리를 듣고 있었어요"
+    image: img/p4.jpg
+    bubble: "나도 들어 볼래"
+    bubble_pos: left-top
+  - type: toon
+    title: "그래서 거실에서"
+    desc: "둘만의 소풍을 열었어요"
+    image: img/p5.jpg
+    bubble: "여기도 좋다!"
+    bubble_pos: left-top
+  - type: toon
+    title: "여러분은 어떻게 받아들여요?"
+    desc: "댓글로 이야기해 주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "여러분은 어떻게 받아들여요?"
+caption: |
+  아무리 애써도 바꿀 수 없는 일이 있어요.
+  비를 멈출 수는 없으니까요.
+
+  그럴 땐 그냥 받아들이고,
+  그 안에서 할 수 있는 걸 찾아보기.
+  거실 소풍도 생각보다 꽤 괜찮더라고요.
+
+  바꿀 수 없는 일, 여러분은 어떻게 받아들여요? 댓글로 이야기해 주세요.
+hashtags: [식빵찐빵, 받아들이기]
