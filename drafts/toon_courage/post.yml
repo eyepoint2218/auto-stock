@@ -1,0 +1,54 @@
+# 인스타툰 캐러셀 시안: 용기내기 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "딱 10초만\n용기를 내 봤더니"
+subtitle: "찐빵의 첫인사"
+bubble: "말 걸어 볼까..."
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "새로 이사 온 이웃이 궁금했지만"
+    desc: "문 앞에서 몇 번이나 돌아섰어요"
+    image: img/p2.jpg
+    bubble: "내일 할까..."
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 등을 콕 밀어 줬어요"
+    desc: "딱 10초만 용기 내 보라고"
+    image: img/p3.jpg
+    bubble: "알았어!"
+    bubble_pos: left-top
+  - type: toon
+    title: "떨리는 앞발로 똑똑"
+    desc: "안녕하세요, 옆집 찐빵이에요"
+    image: img/p4.jpg
+    bubble: "두근두근"
+    bubble_pos: left-top
+  - type: toon
+    title: "그랬더니"
+    desc: "새 친구가 생겼어요"
+    image: img/p5.jpg
+    bubble: "해냈다!"
+    bubble_pos: left-top
+  - type: toon
+    title: "요즘 용기 내고 싶은 일 있나요?"
+    desc: "댓글로 응원해 드릴게요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "요즘 용기 내고 싶은 일 있나요?"
+caption: |
+  큰 용기가 필요한 게 아니었어요.
+  딱 10초만 눈 질끈 감고 해 보는 것.
+
+  망설이는 동안 걱정은 점점 커지지만,
+  막상 해 보면 생각보다 별거 아닐 때가 많아요.
+
+  요즘 용기 내고 싶은 일 있나요? 댓글로 응원해 드릴게요.
+hashtags: [식빵찐빵, 용기]
