@@ -1,0 +1,58 @@
+# 인스타툰 캐러셀 시안: 자존감 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "남과 비교할수록\n작아지는 찐빵에게"
+subtitle: "식빵의 자존감 처방"
+bubble: "다들 잘 사네..."
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "비교할 때마다"
+    desc: "찐빵은 점점 작아졌어요"
+    image: img/p2.jpg
+    bubble: "난 왜 이럴까"
+    bubble_pos: left-top
+  - type: toon
+    title: "그때 식빵이 거울을 내밀었어요"
+    desc: "거울 속 찐빵은 그대로였어요"
+    image: img/p3.jpg
+    bubble: "나...?"
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 하나씩 짚어 줬어요"
+    desc: "잘 웃고, 잘 들어 주고, 따뜻하다고"
+    image: img/p4.jpg
+    bubble: "정말?"
+    bubble_pos: left-top
+  - type: toon
+    title: "남의 하루 말고"
+    desc: "어제의 나랑만 비교하기로 했어요"
+    image: img/p5.jpg
+    bubble: "나 괜찮네!"
+    bubble_pos: left-top
+  - type: toon
+    title: "나를 칭찬하고 싶은 점 하나는?"
+    desc: "댓글로 자랑해 주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "나를 칭찬하고 싶은 점 하나는?"
+caption: |
+  남의 잘된 하루를 보고 있으면
+  나만 자꾸 작아지는 것 같을 때가 있어요.
+
+  그런데 남의 가장 빛나는 순간과
+  나의 평범한 하루를 비교하고 있었던 거예요.
+
+  비교는 어제의 나랑만.
+  잘 웃는 것, 잘 들어 주는 것, 따뜻한 것.
+  나는 이미 꽤 괜찮은 사람이에요.
+
+  나를 칭찬하고 싶은 점 하나는? 댓글로 자랑해 주세요.
+hashtags: [식빵찐빵, 자존감]
