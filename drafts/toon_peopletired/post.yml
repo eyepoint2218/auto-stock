@@ -1,0 +1,57 @@
+# 인스타툰 캐러셀 시안: 사람이 싫어질 때 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "사람이 싫어지는 날\n찐빵은 상자에 숨었다"
+subtitle: "잠깐 숨어도 괜찮아"
+bubble: "다 싫어..."
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "오늘따라 다들 날카로웠어요"
+    desc: "말 한마디에 마음이 콕콕"
+    image: img/p2.jpg
+    bubble: "아야..."
+    bubble_pos: left-top
+  - type: toon
+    title: "그래서 상자 속으로 쏙"
+    desc: "아무도 안 만나고 싶었어요"
+    image: img/p3.jpg
+    bubble: "나 없다고 해"
+    bubble_pos: left-top
+  - type: toon
+    title: "그런데 식빵도 옆 상자에 쏙"
+    desc: "말없이 같이 숨어 줬어요"
+    image: img/p4.jpg
+    bubble: "너도?"
+    bubble_pos: left-top
+  - type: toon
+    title: "사람에게 지친 날엔"
+    desc: "잠깐 숨어서 쉬어도 괜찮아요"
+    image: img/p5.jpg
+    bubble: "조금만 쉬자"
+    bubble_pos: left-top
+  - type: toon
+    title: "사람에게 지칠 때, 어떻게 쉬어요?"
+    desc: "댓글로 알려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "사람에게 지칠 때, 어떻게 쉬어요?"
+caption: |
+  유난히 사람이 버거운 날이 있어요.
+  말 한마디에 마음이 콕콕 찔리고,
+  아무도 만나고 싶지 않은 날.
+
+  그런 날엔 잠깐 숨어도 괜찮아요.
+  사람을 싫어하는 게 아니라, 마음이 쉬고 싶은 거니까요.
+
+  충분히 쉬고 나면 다시 웃으며 나올 수 있을 거예요.
+
+  사람에게 지칠 때, 어떻게 쉬어요? 댓글로 알려주세요.
+hashtags: [식빵찐빵, 인간관계]
