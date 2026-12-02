@@ -1,0 +1,26 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.newstap.co.kr/news/articleView.html?idxno=338889",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://cdn.newstap.co.kr/news/photo/202612/338889_450385_3250.jpg"
+      },
+      {
+        "image": "img/cand_03.jpg",
+        "src": "https://cdn.newstap.co.kr/news/thumbnail/202611/338483_449883_225_v150.jpg"
+      },
+      {
+        "image": "img/cand_04.jpg",
+        "src": "https://cdn.newstap.co.kr/news/thumbnail/202611/338446_449820_1156_v150.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.newstap.co.kr/news/articleView.html?idxno=338889",
+    "page_url": "https://www.newstap.co.kr/news/articleView.html?idxno=338889",
+    "image": "img/cover_web.jpg",
+    "src": "https://cdn.newstap.co.kr/news/photo/202612/338889_450385_3250.jpg"
+  }
+}
