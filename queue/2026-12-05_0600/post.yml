@@ -13,8 +13,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.webeconomy.co.kr/news/articleView.html?idxno=2401542
-cover_candidates: true
+cover_wiki: Jokbal
 theme: dark
 title: "경기도 배달특급\n매일 5,000원\n할인 쿠폰"
 items:
