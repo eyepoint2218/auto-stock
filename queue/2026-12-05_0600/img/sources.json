@@ -6,5 +6,18 @@
     "credit": "사진 출처 · by ayustety · CC BY-SA 2.0 · Wikimedia Commons",
     "image": "img/cover.jpg",
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Korean.food-Jokbal-01.jpg/1280px-Korean.food-Jokbal-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "cover_candidates": {
+    "page_url": "https://www.hkilbo.kr/news/articleView.html?idxno=150038",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://cdn.hkilbo.kr/news/photo/202612/150038_111369_2016.jpg"
+      },
+      {
+        "image": "img/cand_02.jpg",
+        "src": "https://www.hkilbo.kr/image/company/com1-img250710.jpg"
+      }
+    ]
   }
 }
