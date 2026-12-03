@@ -1,0 +1,60 @@
+# 인스타툰 캐러셀 시안: 사과 없는 용서 (식빵찐빵 채널)
+# 근거: Luchies, Finkel, McNulty, Kumashiro (2010), Journal of Personality and Social Psychology, "The doormat effect"
+#   상대가 사과·변화(amends)를 보였을 때 용서하면 자존감 유지·상승, 그렇지 않을 때 용서하면 자존감·자기개념 명확성 저하
+# 다른 계정 게시물에서 주제만 가져옴 (사진·문구·디자인 사용 안 함)
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "사과도 없는 사람을\n억지로 용서하지 마세요"
+subtitle: "용서는 숙제가 아니에요"
+bubble: "괜찮아, 용서해야지"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "사과 한마디 없었는데"
+    desc: "착한 아이는 용서해야 한대서"
+    image: img/p2.jpg
+    bubble: "웃어야 해..."
+    bubble_pos: left-top
+  - type: toon
+    title: "억지로 용서할수록"
+    desc: "현관 매트가 된 기분이었어요"
+    image: img/p3.jpg
+    bubble: "나 매트야...?"
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 찐빵을 일으켜 세웠어요"
+    desc: "용서는 숙제가 아니래요"
+    image: img/p4.jpg
+    bubble: "안 해도 돼?"
+    bubble_pos: left-top
+  - type: toon
+    title: "사과와 변화가 있을 때"
+    desc: "그때 용서해도 늦지 않아요"
+    image: img/p5.jpg
+    bubble: "내 마음 먼저"
+    bubble_pos: left-top
+  - type: toon
+    title: "용서가 어려웠던 적 있나요?"
+    desc: "댓글로 들려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "용서가 어려웠던 적 있나요?"
+caption: |
+  "그래도 용서해야지" 하고 억지로 웃은 적 있나요?
+
+  2010년 미국의 한 심리학 연구에서는
+  상대가 사과하고 달라진 모습을 보였을 때 용서하면 자존감이 지켜졌지만,
+  사과도 변화도 없는 상대를 용서하면
+  오히려 자존감이 낮아질 수 있다는 결과가 나왔어요.
+
+  용서는 꼭 해야 하는 숙제가 아니에요.
+  상처 준 사람보다 내 마음을 먼저 챙겨도 괜찮아요.
+
+  용서가 어려웠던 적 있나요? 댓글로 들려주세요.
+hashtags: [식빵찐빵, 용서]
