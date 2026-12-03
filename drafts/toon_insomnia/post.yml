@@ -1,0 +1,58 @@
+# 인스타툰 캐러셀 시안: 불면증 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "새벽 3시,\n눈이 말똥말똥할 때"
+subtitle: "잠 못 드는 찐빵에게"
+bubble: "왜 잠이 안 와"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "양을 세다 보니"
+    desc: "양이 걱정으로 바뀌었어요"
+    image: img/p2.jpg
+    bubble: "양 백 마리..."
+    bubble_pos: left-top
+  - type: toon
+    title: "폰을 보다 보니"
+    desc: "시간만 훌쩍 지났어요"
+    image: img/p3.jpg
+    bubble: "벌써 3시..."
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 폰을 쏙 가져가고"
+    desc: "따뜻한 우유를 건넸어요"
+    image: img/p4.jpg
+    bubble: "고마워"
+    bubble_pos: left-top
+  - type: toon
+    title: "꼭 잠들지 않아도 괜찮아"
+    desc: "눈 감고 쉬는 것도 쉼이에요"
+    image: img/p5.jpg
+    bubble: "그냥 쉬자"
+    bubble_pos: left-top
+  - type: toon
+    title: "잠 안 올 때 나만의 방법은?"
+    desc: "댓글로 알려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "잠 안 올 때 나만의 방법은?"
+caption: |
+  자야 하는데 눈은 말똥말똥,
+  누워 있을수록 걱정만 늘어나는 밤이 있어요.
+
+  "빨리 자야 해" 하고 스스로를 다그치기보다
+  폰은 잠깐 내려놓고, 따뜻한 걸 한 잔 마시고,
+  눈 감고 쉬는 것만으로도 괜찮다고 말해 주세요.
+
+  잠 못 드는 밤이 오래 이어진다면
+  전문가와 상담해 보는 것도 나를 돌보는 방법이에요.
+
+  잠 안 올 때 나만의 방법은? 댓글로 알려주세요.
+hashtags: [식빵찐빵, 불면증]
