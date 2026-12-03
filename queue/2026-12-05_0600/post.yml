@@ -7,13 +7,14 @@
 #   정안뉴스 https://www.jungannews.com/news/article.html?no=918619 · 인사이드피플 https://www.insidepeople.co.kr/news/article.html?no=821992
 #   확인된 내용: 4일부터 10일까지 7일간 '통큰세일', 행사 기간 매일 1인 1회 사용 5,000원 할인 쿠폰 발급, 최소 주문 2만원,
 #   자담치킨·청년피자 등 12월 제휴 외식업체 주문 시 중복 혜택 가능, 지역화폐 결제·신규 이용자 대상 할인 쿠폰 별도 지급, 세부는 배달특급 앱.
+#   공식 배너(경기도시장상권진흥원, 웹이코노미 게재): "2026년 하반기 경기 살리기 통큰 세일 행사기간 12.4.(금)~12.10.(목)", "배달특급 주문시 5천원 할인쿠폰", "지역화폐 결제시 최대 20% 페이백"
 # 미확인(카드에 쓰지 않음): 쿠폰 발급 방식(자동/다운로드), 사용 가능 지역·가맹점 범위, 쿠폰 총 수량·선착순 여부, 지역화폐·신규 쿠폰 금액, 중복 혜택 금액
 publish_at: "2026-12-05 06:00"
 format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: Jokbal
+cover_image: img/cover.jpg   # Wikimedia Commons "Korean.food-Jokbal-01.jpg" (ayustety, CC BY-SA 2.0), 사람 얼굴 없음 (우상단 팔 일부만). 기사 사진(경기도시장상권진흥원 배너)은 글자 많아 제외
 theme: dark
 title: "경기도 배달특급\n매일 5,000원\n할인 쿠폰"
 items:
