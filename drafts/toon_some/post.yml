@@ -1,0 +1,55 @@
+# 인스타툰 캐러셀 시안: 썸 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "썸 타는 찐빵이\n깨달은 한 가지"
+subtitle: "답장 기다리는 중"
+bubble: "답장 왔을까?"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "답장 하나에"
+    desc: "하루 기분이 오르락내리락"
+    image: img/p2.jpg
+    bubble: "꺄아!"
+    bubble_pos: left-top
+  - type: toon
+    title: "답장이 늦어지면"
+    desc: "별생각을 다 하게 돼요"
+    image: img/p3.jpg
+    bubble: "나 싫어졌나?"
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 휴대폰 위에 털썩"
+    desc: "너 하루부터 챙기래요"
+    image: img/p4.jpg
+    bubble: "아 맞다..."
+    bubble_pos: left-top
+  - type: toon
+    title: "내 하루를 즐겁게 보내니"
+    desc: "답장은 알아서 와 있었어요"
+    image: img/p5.jpg
+    bubble: "어, 답장 왔다"
+    bubble_pos: left-top
+  - type: toon
+    title: "썸 탈 때 제일 설렜던 순간은?"
+    desc: "댓글로 들려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "썸 탈 때 제일 설렜던 순간은?"
+caption: |
+  답장 하나에 하루 기분이 오르락내리락,
+  답장이 늦으면 별생각을 다 하게 되는 시기.
+
+  그럴수록 휴대폰은 잠깐 내려놓고
+  내 하루를 즐겁게 보내 보세요.
+  내가 나답게 웃고 있을 때가 제일 매력적이니까요.
+
+  썸 탈 때 제일 설렜던 순간은? 댓글로 들려주세요.
+hashtags: [식빵찐빵, 썸]
