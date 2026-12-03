@@ -1,0 +1,57 @@
+# 인스타툰 캐러셀 시안: 오늘 하루도 무사히 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "별일 없던 오늘이\n제일 고마운 날"
+subtitle: "오늘 하루도 무사히"
+bubble: "오늘도 무사히"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "아침엔 알람을 다섯 번 껐지만"
+    desc: "그래도 지각은 안 했어요"
+    image: img/p2.jpg
+    bubble: "휴, 세이프!"
+    bubble_pos: left-top
+  - type: toon
+    title: "점심엔 따뜻한 밥 한 끼"
+    desc: "그거면 충분했어요"
+    image: img/p3.jpg
+    bubble: "든든하다"
+    bubble_pos: left-top
+  - type: toon
+    title: "퇴근길 1시간 40분"
+    desc: "오늘도 무사히 집으로"
+    image: img/p4.jpg
+    bubble: "집이다!"
+    bubble_pos: left-top
+  - type: toon
+    title: "별일 없던 하루가"
+    desc: "사실은 제일 고마운 하루예요"
+    image: img/p5.jpg
+    bubble: "고마워, 오늘"
+    bubble_pos: left-top
+  - type: toon
+    title: "오늘 하루, 어땠어요?"
+    desc: "댓글로 들려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "오늘 하루, 어땠어요?"
+caption: |
+  오늘 하루도 무사히 잘 보냈습니다.
+
+  알람을 몇 번이나 껐지만 늦지 않았고,
+  따뜻한 밥 한 끼를 먹었고,
+  긴 퇴근길 끝에 집에 돌아왔어요.
+
+  별일 없던 하루가 사실은 제일 고마운 하루예요.
+  오늘도 수고 많으셨어요.
+
+  오늘 하루, 어땠어요? 댓글로 들려주세요.
+hashtags: [식빵찐빵, 오늘하루]
