@@ -1,0 +1,59 @@
+# 인스타툰 캐러셀 시안: 관계 정리 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "관계 정리 전에\n물어볼 3가지"
+subtitle: "찐빵의 풍선 정리"
+bubble: "다 놓칠 수 없어"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "1. 만나고 나면 지치나요?"
+    desc: "기운이 빠지는 관계는 잠시 쉬어도 돼요"
+    image: img/p2.jpg
+    bubble: "왜 이렇게 무겁지"
+    bubble_pos: left-top
+  - type: toon
+    title: "2. 나만 애쓰고 있나요?"
+    desc: "한쪽만 당기는 줄은 금방 지쳐요"
+    image: img/p3.jpg
+    bubble: "나만 당기네..."
+    bubble_pos: left-top
+  - type: toon
+    title: "3. 있는 그대로의 나로 있을 수 있나요?"
+    desc: "편안한 관계가 오래가요"
+    image: img/p4.jpg
+    bubble: "너랑은 편해"
+    bubble_pos: left-top
+  - type: toon
+    title: "몇 개를 놓아주고 나니"
+    desc: "소중한 줄이 더 잘 보였어요"
+    image: img/p5.jpg
+    bubble: "안녕, 고마웠어"
+    bubble_pos: left-top
+  - type: toon
+    title: "관계 정리, 해 본 적 있나요?"
+    desc: "댓글로 들려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "관계 정리, 해 본 적 있나요?"
+caption: |
+  모든 관계를 다 붙잡고 있으면
+  정작 소중한 사람을 챙길 힘이 남지 않아요.
+
+  1. 만나고 나면 지치나요?
+  2. 나만 애쓰고 있나요?
+  3. 있는 그대로의 나로 있을 수 있나요?
+
+  관계를 정리하는 건 누군가를 미워해서가 아니라
+  나를 지키기 위해서예요.
+  함께했던 시간에 대한 고마움은 그대로 남겨 두어도 괜찮아요.
+
+  관계 정리, 해 본 적 있나요? 댓글로 들려주세요.
+hashtags: [식빵찐빵, 인간관계]
