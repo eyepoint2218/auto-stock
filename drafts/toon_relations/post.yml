@@ -9,8 +9,6 @@ cover_style: toon
 cover_image: img/p1.jpg
 title: "관계 정리 전에\n물어볼 3가지"
 subtitle: "찐빵의 풍선 정리"
-bubble: "다 놓칠 수 없어"
-bubble_pos: left-top
 items:
   - type: toon
     title: "1. 만나고 나면 지치나요?"
@@ -35,7 +33,7 @@ items:
     desc: "소중한 줄이 더 잘 보였어요"
     image: img/p5.jpg
     bubble: "안녕, 고마웠어"
-    bubble_pos: left-top
+    bubble_pos: center-top
   - type: toon
     title: "관계 정리, 해 본 적 있나요?"
     desc: "댓글로 들려주세요"
