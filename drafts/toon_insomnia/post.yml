@@ -16,8 +16,6 @@ items:
     title: "양을 세다 보니"
     desc: "양이 걱정으로 바뀌었어요"
     image: img/p2.jpg
-    bubble: "양 백 마리..."
-    bubble_pos: left-top
   - type: toon
     title: "폰을 보다 보니"
     desc: "시간만 훌쩍 지났어요"
