@@ -1,0 +1,57 @@
+# 인스타툰 캐러셀 시안: 자기 돌봄 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "남은 잘 챙기면서\n나는 왜 안 챙겼을까"
+subtitle: "찐빵의 자기 돌봄"
+bubble: "다 챙겨야지!"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "그런데 정작 내 밥그릇은"
+    desc: "텅 비어 있었어요"
+    image: img/p2.jpg
+    bubble: "꼬르륵..."
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 밥그릇을 밀어 줬어요"
+    desc: "너도 챙겨야 할 사람이래요"
+    image: img/p3.jpg
+    bubble: "나도...?"
+    bubble_pos: left-top
+  - type: toon
+    title: "따뜻한 밥, 따뜻한 물"
+    desc: "작은 것부터 나를 챙겨요"
+    image: img/p4.jpg
+    bubble: "맛있다!"
+    bubble_pos: left-top
+  - type: toon
+    title: "그리고 나를 꼭 안아 주기"
+    desc: "오늘도 수고 많았어"
+    image: img/p5.jpg
+    bubble: "수고했어, 나"
+    bubble_pos: left-top
+  - type: toon
+    title: "오늘 나를 위해 한 일 하나는?"
+    desc: "댓글로 알려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "오늘 나를 위해 한 일 하나는?"
+caption: |
+  가족, 친구, 동료는 잘 챙기면서
+  정작 나는 밥 한 끼도 대충 넘길 때가 있어요.
+
+  나도 챙김받아야 할 사람이에요.
+  따뜻한 밥 한 끼, 물 한 잔, 일찍 눕기처럼
+  작은 것부터 나를 돌봐 주세요.
+
+  오늘도 수고 많았어요.
+
+  오늘 나를 위해 한 일 하나는? 댓글로 알려주세요.
+hashtags: [식빵찐빵, 자기돌봄]
