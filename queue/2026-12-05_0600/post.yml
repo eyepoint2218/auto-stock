@@ -14,6 +14,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
+cover_url: https://www.hkilbo.kr/news/articleView.html?idxno=150038
+cover_candidates: true
 cover_image: img/cover.jpg   # Wikimedia Commons "Korean.food-Jokbal-01.jpg" (ayustety, CC BY-SA 2.0), 사람 얼굴 없음 (우상단 팔 일부만). 기사 사진(경기도시장상권진흥원 배너)은 글자 많아 제외
 theme: dark
 title: "경기도 배달특급\n매일 5,000원\n할인 쿠폰"
