@@ -14,8 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_image: img/cover.jpg   # 배달특급 공식 홍보 일러스트 ("경기 살리는 배달특급", 사용자 제공 이미지), 사람 없음
-cover_fit: contain
+cover_image: img/cover.jpg   # 사용자가 ChatGPT로 만든 일러스트 (배달특급 공식 일러스트 느낌, 글자·사람 없음)
 theme: dark
 title: "경기도 배달특급\n매일 5,000원\n할인 쿠폰"
 items:
