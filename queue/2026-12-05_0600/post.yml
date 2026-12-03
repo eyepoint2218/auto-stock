@@ -14,7 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_image: img/cover.jpg   # 경기도시장상권진흥원 통큰세일 공식 배너 (웹이코노미·한경일보 기사 게재, cdn.hkilbo.kr/news/photo/202612/150038_111369_2016.jpg), 사람 없음. 사용자 요청으로 기사 이미지 사용
+cover_image: img/cover.jpg   # 배달특급 공식 홍보 일러스트 ("경기 살리는 배달특급", 사용자 제공 이미지), 사람 없음
 cover_fit: contain
 theme: dark
 title: "경기도 배달특급\n매일 5,000원\n할인 쿠폰"
