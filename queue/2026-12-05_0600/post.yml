@@ -1,0 +1,39 @@
+# 혜택알람: 경기도 공공배달앱 배달특급 12월 '통큰세일' — 12/4~12/10 매일 1인 1회 5,000원 할인 쿠폰 (최소 주문 2만원)
+# 확인 2026-12-04 05:40 (KST) — 출처(검색 결과로 확인, 이 세션에서 기사 본문 직접 열람은 네트워크 차단), 기사 모두 12/3:
+#   웹이코노미 https://www.webeconomy.co.kr/news/articleView.html?idxno=2401542
+#   서프라이즈뉴스 http://www.surprisenews.kr/news/articleView.html?idxno=735415
+#   한경일보 https://www.hkilbo.kr/news/articleView.html?idxno=150038
+#   서울경제뉴스 https://www.senews.kr/43494 · 부천포커스 https://www.efocus.co.kr/news/articleView.html?idxno=57765
+#   정안뉴스 https://www.jungannews.com/news/article.html?no=918619 · 인사이드피플 https://www.insidepeople.co.kr/news/article.html?no=821992
+#   확인된 내용: 4일부터 10일까지 7일간 '통큰세일', 행사 기간 매일 1인 1회 사용 5,000원 할인 쿠폰 발급, 최소 주문 2만원,
+#   자담치킨·청년피자 등 12월 제휴 외식업체 주문 시 중복 혜택 가능, 지역화폐 결제·신규 이용자 대상 할인 쿠폰 별도 지급, 세부는 배달특급 앱.
+# 미확인(카드에 쓰지 않음): 쿠폰 발급 방식(자동/다운로드), 사용 가능 지역·가맹점 범위, 쿠폰 총 수량·선착순 여부, 지역화폐·신규 쿠폰 금액, 중복 혜택 금액
+publish_at: "2026-12-05 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://www.webeconomy.co.kr/news/articleView.html?idxno=2401542
+cover_candidates: true
+theme: dark
+title: "경기도 배달특급\n매일 5,000원\n할인 쿠폰"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      경기도 공공배달앱 배달특급 접속
+      12/4~12/10 매일 1인 1회 5,000원 쿠폰
+      2만원 이상 주문할 때 쿠폰 사용
+caption: |
+  배달특급 통큰세일 매일 5,000원 할인 쿠폰
+
+  기간: 2026년 12월 4일(금)~12월 10일(목), 7일간
+  대상: 경기도 공공배달앱 배달특급 이용자
+  혜택: 행사 기간 매일 1인 1회 쓸 수 있는 5,000원 할인 쿠폰 (최소 주문 금액 2만원)
+  함께 진행: 자담치킨·청년피자 등 12월 제휴 외식업체 주문 시 중복 혜택, 지역화폐 결제·신규 이용자 할인 쿠폰 별도 지급
+  방법: 배달특급 앱에서 쿠폰 확인 후 2만원 이상 주문할 때 사용
+
+  쿠폰 받는 법과 사용 가능 지역 등 세부 조건은 배달특급 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [배달특급, 통큰세일, 배달할인, 할인쿠폰]
