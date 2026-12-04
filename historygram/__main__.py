@@ -140,6 +140,7 @@ def main(argv: list[str]) -> None:
 
     if cmd == "shorts":
         from historygram import shorts
+        shorts.images(ep, folder, caption_of(ep))
         print(shorts.build(folder, float(rest[1]) if len(rest) > 1 else 3.0))
         return
 

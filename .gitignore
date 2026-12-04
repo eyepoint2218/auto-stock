@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 historygram/episodes/*/out/
 historygram/episodes/*/out/*_shorts.mp4
+historygram/episodes/*/out_shorts/*.mp4
+historygram/episodes/*/out_shorts/*.zip

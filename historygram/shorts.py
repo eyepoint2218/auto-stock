@@ -1,6 +1,8 @@
-"""캐러셀(1080×1350) → 유튜브 쇼츠·인스타 릴스용 세로 영상(1080×1920, 30fps).
+"""같은 회차를 유튜브 쇼츠(9:16, 1080×1920)용으로 다시 그린다.
 
-장마다 같은 장을 흐리게 키운 배경 위에 원본 장을 가운데 두고, 천천히 확대하며 넘긴다.
+- out_shorts/01~08.png : 9:16 이미지 8장 (쇼츠 하단·상단 UI를 피해 글자 배치)
+- out_shorts/epNN_shorts.zip : 이미지 8장 + caption.txt
+- out_shorts/epNN_shorts.mp4 : 이미지 8장을 장당 3초로 넘기는 영상
 python -m historygram shorts epNN [장당 초]
 """
 import subprocess
@@ -27,13 +29,36 @@ def frame_of(slide: Path) -> Image.Image:
     return bg
 
 
+def images(ep: dict, folder: Path, caption: str) -> list[Path]:
+    import copy
+    import zipfile
+    from historygram import render as R
+    saved_wh = (R.H, R.BOTTOM, R.TOP_PAD)
+    R.H, R.BOTTOM, R.TOP_PAD = H, 470, 170
+    try:
+        e = copy.deepcopy(ep)
+        for k, c in e["slides"].items():   # 1350용 개별 위치 조정(top/size)은 9:16에선 기본값으로
+            if k != 5:
+                c.pop("top", None)
+        saved = R.render_episode(e, folder, "out_shorts")
+    finally:
+        R.H, R.BOTTOM, R.TOP_PAD = saved_wh
+    out = folder / "out_shorts"
+    z = out / f"{folder.name}_shorts.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        for p in saved:
+            f.write(p, p.name)
+        f.writestr("caption.txt", caption)
+    return saved
+
+
 def build(folder: Path, sec: float = 3.0) -> Path:
-    out = folder / "out"
+    out = folder / "out_shorts"
     slides = sorted(p for p in out.glob("[0-9][0-9].png"))
     tmp = out / "shorts_tmp"
     tmp.mkdir(exist_ok=True)
     for i, s in enumerate(slides, 1):
-        frame_of(s).save(tmp / f"f{i:02d}.png")
+        Image.open(s).convert("RGB").save(tmp / f"f{i:02d}.png")
     n = len(slides)
     fade = 0.3
     inputs, filters = [], []

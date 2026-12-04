@@ -12,6 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1350
+BOTTOM, TOP_PAD = 140, 0   # 쇼츠(1080×1920)용은 하단 UI·상단 UI 피하려고 늘림
 SIDE = 90                       # 좌우 안전 여백
 WHITE, YELLOW, GRAY = (255, 255, 255), (255, 229, 0), (170, 170, 170)
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,16 +109,17 @@ def corner_note(img: Image.Image, text: str) -> None:
     """'재구성 연출'·'상상화' 같은 표기: 오른쪽 위 작게."""
     d = ImageDraw.Draw(img)
     f = font(BOLD_F, 24)
-    d.text((W - 38, 40), text, font=f, fill=(0, 0, 0), anchor="ra", stroke_width=3, stroke_fill=(0, 0, 0))
-    d.text((W - 38, 40), text, font=f, fill=(235, 235, 235), anchor="ra")
+    d.text((W - 38, 40 + TOP_PAD), text, font=f, fill=(0, 0, 0), anchor="ra", stroke_width=3, stroke_fill=(0, 0, 0))
+    d.text((W - 38, 40 + TOP_PAD), text, font=f, fill=(235, 235, 235), anchor="ra")
 
 
 def stamp(img: Image.Image) -> None:
     """채널명: 오른쪽 아래 작게."""
     d = ImageDraw.Draw(img)
     f = font(BOLD_F, 26)
-    d.text((W - 40, H - 40), HANDLE, font=f, fill=(0, 0, 0), anchor="rs", stroke_width=3, stroke_fill=(0, 0, 0))
-    d.text((W - 40, H - 40), HANDLE, font=f, fill=(230, 230, 230), anchor="rs")
+    hy = H - 40 - (BOTTOM - 140)
+    d.text((W - 40, hy), HANDLE, font=f, fill=(0, 0, 0), anchor="rs", stroke_width=3, stroke_fill=(0, 0, 0))
+    d.text((W - 40, hy), HANDLE, font=f, fill=(230, 230, 230), anchor="rs")
 
 
 def placeholder(stem: str) -> Image.Image:
@@ -142,7 +144,7 @@ def slide1(ep: dict) -> Image.Image:
     if cfg.get("note"):
         corner_note(img, cfg["note"])
     if ep.get("badge"):
-        badge(img, ep["badge"])
+        badge(img, ep["badge"], 150 + TOP_PAD)
     stamp(img)
     return img
 
@@ -181,7 +183,7 @@ def slide_story(ep: dict, folder: Path, no) -> tuple[Image.Image, bool]:
     img, has_art = slide_art(ep, folder, no)
     size = fit_size(cfg["lines"], BLACK_F, cfg["size"])
     rows = [(l, size, BLACK_F) for l in cfg["lines"]]
-    y = H - 140 - block_height(rows) if cfg["pos"] == "bottom" else cfg.get("top", 120)
+    y = H - BOTTOM - block_height(rows) if cfg["pos"] == "bottom" else cfg.get("top", 120) + TOP_PAD
     img = draw_block(img, rows, y)
     if cfg.get("note"):
         corner_note(img, cfg["note"])
@@ -198,7 +200,7 @@ def slide5(ep: dict, folder: Path) -> tuple[Image.Image, bool]:
             (f"[{name}]", fit_size([name], BLACK_F, 168), BLACK_F),
             (f"{name} ({cfg['years']})", 44, BOLD_F),
             (cfg["desc"], fit_size([cfg["desc"]], BOLD_F, 44, 32), BOLD_F)]
-    top = H - 140 - block_height(rows)
+    top = H - BOTTOM - block_height(rows)
     img = draw_block(img, rows, top)
     if ep.get("reveal_badge"):  # 인물 공개 장 이름 위 배지 (예: 삼국지)
         badge(img, ep["reveal_badge"], top - 104)
@@ -234,10 +236,10 @@ def slide6(copy: tuple[str, ...] = ("매일 한 장", "[역사]")) -> Image.Imag
         mask = Image.new("L", (size, size))
         ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
         im.putalpha(Image.composite(im.getchannel("A"), Image.new("L", (size, size)), mask))
-        img.alpha_composite(im, ((W - size) // 2, 170))
-    img = draw_block(img.convert("RGB"), [(c, 128, BLACK_F) for c in copy], 560, shadow=False, leading=1.2)
+        img.alpha_composite(im, ((W - size) // 2, 170 + (H - 1350) // 2))
+    img = draw_block(img.convert("RGB"), [(c, 128, BLACK_F) for c in copy], 560 + (H - 1350) // 2, shadow=False, leading=1.2)
     d = ImageDraw.Draw(img)
-    hy = H - 260
+    hy = H - 260 - (BOTTOM - 140)
     d.text((W / 2, hy), HANDLE, font=font(BLACK_F, 50), fill=WHITE, anchor="ma")
     ff = font(BLACK_F, 36)
     fw = ff.getlength("팔로우") + 120
@@ -248,9 +250,9 @@ def slide6(copy: tuple[str, ...] = ("매일 한 장", "[역사]")) -> Image.Imag
 
 # ------------------------------------------------------------------ 묶음
 
-def render_episode(ep: dict, folder: Path) -> list[Path]:
+def render_episode(ep: dict, folder: Path, out_name: str = "out") -> list[Path]:
     """완성 PNG 를 out/ 에 저장. 삽화가 없는 장은 *_layout.png (배치 미리보기)."""
-    out = folder / "out"
+    out = folder / out_name
     out.mkdir(exist_ok=True)
     for old in out.glob("*.png"):
         old.unlink()
