@@ -6,49 +6,50 @@ publish_at: "2026-12-28 18:00"
 format: carousel
 label: MOOD
 theme: dark
+cover_image: img/cover_still.jpg
 title: "브래드 피트와 군견 오딘,\n둘만 살아남았다"
 subtitle: "끝까지 넘기면, 이 영화가 보고 싶어질 거예요"
 outro_question: "반려견이 내 곁을 지켜준 순간, 있나요?"
 items:
   - type: story
     tmdb: "movie:하트 오브 비스트"
-    still: 1
+    still: 3
     stage: 두 전우
     title: 함께 전장을 누빈 사이
     desc: 전직 특수부대원 제임스, 그리고 그와 함께 전장을 누빈 군견 오딘. 전쟁은 끝났지만, 둘은 여전히 서로의 유일한 전우였습니다.
   - type: story
     tmdb: "movie:하트 오브 비스트"
-    still: 2
+    still: 28
     stage: 끝나지 않은 전쟁
     title: 같은 상처를 안고
     desc: 제대한 뒤에도 전쟁은 끝나지 않았어요. 제임스도, 오딘도 전장의 기억에 시달리고 있었죠.
   - type: story
     tmdb: "movie:하트 오브 비스트"
-    still: 3
+    still: 2
     stage: 추락
     title: 알래스카 오지로 떨어진 비행기
     desc: 그러던 어느 날, 둘을 태운 비행기가 알래스카 오지에 추락합니다. 잔해 속에서 눈을 뜬 건 제임스와 오딘, 둘뿐이었어요.
   - type: story
     tmdb: "movie:하트 오브 비스트"
-    still: 4
+    still: 18
     stage: 고립
     title: 오지 않는 구조
     desc: 끝없는 숲, 얼어붙는 밤. 전장에서 몸에 밴 생존 본능만으로 버텨야 합니다. 하지만 대자연은 전쟁터보다 더 냉정했어요.
   - type: story
     tmdb: "movie:하트 오브 비스트"
-    still: 5
+    still: 15
     stage: 다시 찾아온 기억
     title: 추위보다 무서운 것
     desc: 가장 무서운 건 추위가 아니었습니다. 불쑥불쑥 찾아오는 전쟁의 기억. 둘은 서로에게 기대 그 시간을 버텨 냅니다.
   - type: story
     tmdb: "movie:하트 오브 비스트"
-    still: 6
+    still: 17
     stage: 서로를 지키는 법
     title: "명령이 아니라,\n마음으로"
     desc: 사람과 개가 아니라 전우로서. 오딘은 제임스 곁을 떠나지 않았고, 제임스는 오딘을 끝까지 책임지려 했어요.
   - type: story
     tmdb: "movie:하트 오브 비스트"
-    still: 7
+    still: 19
     stage: 마지막 명령
     title: 그리고 제임스는
     desc: 오딘에게 마지막 명령을 내립니다. 평생 명령을 따라온 오딘은, 이번에도 따를 수 있을까요?
