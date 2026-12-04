@@ -15,7 +15,7 @@
 publish_at: "2026-12-06 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # 공식 홍보 배너(푸드투데이 기사 게재, 680px), 사람 얼굴 없음(디즈니 캐릭터 일러스트·제품만)
 theme: dark
