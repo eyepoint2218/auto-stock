@@ -138,6 +138,11 @@ def main(argv: list[str]) -> None:
             print(dst)
         return
 
+    if cmd == "shorts":
+        from historygram import shorts
+        print(shorts.build(folder, float(rest[1]) if len(rest) > 1 else 3.0))
+        return
+
     if cmd == "render":
         for w in check(ep):
             print(f"경고: {w}")
