@@ -152,9 +152,10 @@ class TMDB:
 
     def backdrops(self, kind: str, tid: int) -> list[str]:
         """글자 없는 스틸 목록 (평점순). 이야기 카드가 장마다 다른 장면을 쓰도록."""
-        d = self.get(f"{kind}/{tid}/images", include_image_language="null")
-        xs = [x for x in d.get("backdrops", []) if not x.get("iso_639_1")]
-        xs.sort(key=lambda x: (-(x.get("vote_average") or 0), -(x.get("width") or 0)))
+        d = self.get(f"{kind}/{tid}/images")
+        xs = d.get("backdrops", [])
+        # 글자 없는 스틸 먼저, 그다음 평점순
+        xs.sort(key=lambda x: (bool(x.get("iso_639_1")), -(x.get("vote_average") or 0), -(x.get("width") or 0)))
         return [x["file_path"] for x in xs]
 
     def images(self, kind: str, tid: int) -> tuple[str | None, str | None]:
@@ -413,6 +414,9 @@ def fetch_for_post(slot_dir: Path, refresh: bool = False) -> list[str]:
             if ov not in still_cache:
                 f = tmdb.find(ov.split(":", 1)[-1], ov)
                 still_cache[ov] = [f"{f[0]}/{f[1]}", f[2]] if f else []
+                if f:  # 동명 작품 확인용: 공개일 함께 출력
+                    info = tmdb.get(f"{f[0]}/{f[1]}", language="ko-KR")
+                    still_cache[ov].append(info.get("release_date") or info.get("first_air_date") or "")
                 print(f"  ✓ TMDB {ov} → {still_cache[ov]}")
             if not still_cache[ov]:
                 continue
