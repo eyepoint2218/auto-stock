@@ -239,7 +239,8 @@ def render_cover(post: Post, config: dict) -> Image.Image:
         canvas = placeholder_bg((W, H), accent, theme)
 
     d = ImageDraw.Draw(canvas)
-    d.text((M, 60), brand, font=font(EB, 28), fill=theme["fg"] + (230,))
+    if config.get("top_brand", True):
+        d.text((M, 60), brand, font=font(EB, 28), fill=theme["fg"] + (230,))
     date = post.publish_at.strftime("%m.%d")
     d.text((W - M, 60), date, font=font(B, 28), fill=theme["fg"] + (200,), anchor="ra")
     if post.actor_image and not post.cover_image:
@@ -331,7 +332,8 @@ def render_item(post: Post, item: Item, idx: int, total: int, config: dict) -> I
     canvas.alpha_composite(vgrad((W, H), (0, 0, 0), 0, 160, 90, 0))
 
     d = ImageDraw.Draw(canvas)
-    d.text((M, 60), brand, font=font(EB, 28), fill=(255, 255, 255, 230))
+    if config.get("top_brand", True):  # 스크린데일리는 아래 가운데 한 번만 (config.yml top_brand)
+        d.text((M, 60), brand, font=font(EB, 28), fill=(255, 255, 255, 230))
     if item.credit:
         d.text((W - M, 64), item.credit, font=font(R, 22), fill=(255, 255, 255, 200), anchor="ra",
                stroke_width=2, stroke_fill=(0, 0, 0, 120))
@@ -384,7 +386,8 @@ def render_outro(post: Post, config: dict) -> Image.Image:
         canvas.alpha_composite(Image.new("RGBA", (W, H), theme["bg"] + (90,)))
     d = ImageDraw.Draw(canvas)
 
-    d.text((W / 2, 250), brand, font=font(EB, 34), fill=accent, anchor="ma")
+    if config.get("top_brand", True):
+        d.text((W / 2, 250), brand, font=font(EB, 34), fill=accent, anchor="ma")
     tf, tl = fit(post.outro_title or o.get("title", "매일 한 편"), EB, W - M * 2, 4, 96, 60)
     y = draw_lines(d, tl, tf, 0, 330, theme["fg"], anchor_center=True) + 60
 
@@ -587,7 +590,8 @@ def render_story(post: Post, item: Item, idx: int, total: int, config: dict) -> 
     else:
         canvas = _story_bg(post, theme, accent, idx)
     d = ImageDraw.Draw(canvas)
-    d.text((M, 60), brand, font=font(EB, 28), fill=(255, 255, 255, 230))
+    if config.get("top_brand", True):  # 스크린데일리는 아래 가운데 한 번만 (config.yml top_brand)
+        d.text((M, 60), brand, font=font(EB, 28), fill=(255, 255, 255, 230))
     if bcfg:
         d.text((W - M, 64), bcfg.get("name", item.brand), font=font(EB, 28), fill=(255, 255, 255, 235), anchor="ra")
     elif post.reveal:
@@ -652,7 +656,8 @@ def render_reveal(post: Post, idx: int, total: int, config: dict) -> Image.Image
     else:
         canvas = placeholder_bg((W, H), accent, theme, idx)
     d = ImageDraw.Draw(canvas)
-    d.text((M, 60), brand, font=font(EB, 28), fill=(255, 255, 255, 230))
+    if config.get("top_brand", True):  # 스크린데일리는 아래 가운데 한 번만 (config.yml top_brand)
+        d.text((M, 60), brand, font=font(EB, 28), fill=(255, 255, 255, 230))
     credit = post.reveal_credit if post.reveal_image else "사진 © TMDB"
     if im and credit:
         d.text((W - M, 64), credit, font=font(R, 22), fill=(255, 255, 255, 200), anchor="ra",
@@ -691,7 +696,8 @@ def render_recommend(post: Post, idx: int, total: int, config: dict) -> Image.Im
     brand = config.get("brand", "SCREEN DAILY")
     canvas = _story_bg(post, theme, accent, idx, blur=40, dark=215)
     d = ImageDraw.Draw(canvas)
-    d.text((M, 60), brand, font=font(EB, 28), fill=(255, 255, 255, 230))
+    if config.get("top_brand", True):  # 스크린데일리는 아래 가운데 한 번만 (config.yml top_brand)
+        d.text((M, 60), brand, font=font(EB, 28), fill=(255, 255, 255, 230))
     name = post.actor_name or post.actor
     title = post.recommend_title or f"{name},\n이 작품에서 만나요"
     tf, tl = fit(title, EB, W - M * 2, 2, 76, 56)
