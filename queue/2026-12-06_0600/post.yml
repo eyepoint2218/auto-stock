@@ -1,0 +1,42 @@
+# 혜택알람: 컴포즈커피 x 디즈니 굿즈 세트 2종 배달의민족 1,500원 할인 (~12/13, 배달·포장, 하루 1회)
+# 확인 2026-12-05 05:40 (KST) — 출처(검색 결과로 확인, 이 세션에서 기사 본문 직접 열람은 네트워크 차단), 기사 모두 12/1:
+#   뉴스1 https://www.news1.kr/industry/distribution/6371308 (네이트 https://m.news.nate.com/view/20261201n05522)
+#   푸드투데이 https://www.foodtoday.or.kr/news/article.html?no=210248
+#   싱글리스트 https://www.slist.kr/news/articleView.html?idxno=786157
+#   로이슈 https://www.lawissue.co.kr/view.php?ud=202612011636457421204ead0791_12
+#   스페셜타임스 https://www.specialtimes.co.kr/news/articleView.html?idxno=492538
+#   베타뉴스 https://www.betanews.net/article/view/beta202612010035
+#   공식 https://composecoffee.com/news/368270
+#   확인된 내용: 이달 13일까지 배민 앱 컴포즈커피 매장에서 '프로모션 세트 메뉴' 주문 시 1,500원 자동 할인, 배달·포장 모두,
+#   할인 쿠폰 하루 1회. 세트 2종 = 앨리스 드립백 세트(드립백 8개 + 키링 6종 중 랜덤 1) + 아메리카노,
+#   디즈니 랜덤 스퀴시(토이 스토리·미키와 친구들 8종 중 랜덤 1) + 아메리카노.
+# 미확인(카드에 쓰지 않음): 시작일(기사 12/1, 카드엔 '지금~12/13'), 세트 정가·할인가, 최소 주문 금액, 참여 매장 범위, 재고 소진 여부
+publish_at: "2026-12-06 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://www.foodtoday.or.kr/news/article.html?no=210248
+cover_candidates: true
+theme: dark
+title: "컴포즈커피\n배민 디즈니 세트\n1,500원 할인"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      배달의민족 앱에서 컴포즈커피 매장 선택
+      디즈니 굿즈 프로모션 세트 주문하면 1,500원 자동 할인
+      지금~12/13 배달·포장 모두, 하루 1회
+caption: |
+  컴포즈커피 디즈니 굿즈 세트 배민 1,500원 할인
+
+  기간: 2026년 12월 13일까지
+  대상: 배달의민족 앱 이용 고객
+  혜택: 디즈니 굿즈 프로모션 세트 2종 주문 시 1,500원 자동 할인 (하루 1회)
+  세트: 앨리스 드립백 세트(드립백 8개 + 키링 6종 중 1종 랜덤) + 아메리카노, 디즈니 랜덤 스퀴시(8종 중 1종 랜덤) + 아메리카노
+  방법: 배달의민족 앱에서 컴포즈커피 매장 선택 후 프로모션 세트 메뉴 주문 (배달·포장 모두 가능)
+
+  세트 가격과 매장별 판매 여부는 배달의민족 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [컴포즈커피, 디즈니굿즈, 배민할인, 할인쿠폰]
