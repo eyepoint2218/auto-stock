@@ -140,8 +140,10 @@ def main(argv: list[str]) -> None:
 
     if cmd == "shorts":
         from historygram import shorts
-        shorts.images(ep, folder, caption_of(ep))
-        print(shorts.build(folder, float(rest[1]) if len(rest) > 1 else 3.0))
+        saved = shorts.images(ep, folder, caption_of(ep))
+        print(saved[0].parent / f"{folder.name}_shorts.zip")
+        if len(rest) > 1 and rest[1] == "video":      # 영상은 요청할 때만: shorts epNN video
+            print(shorts.build(folder))
         return
 
     if cmd == "render":

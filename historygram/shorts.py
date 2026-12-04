@@ -13,6 +13,17 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, FPS = 1080, 1920, 30
 ROOT = Path(__file__).resolve().parent.parent
 BOLD = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
+BGM = ROOT / "assets/music/shorts_bgm.m4a"     # 유튜브 쇼츠 배경음악(운영자 제공)
+
+
+def add_music(video: Path, out: Path, music: Path = BGM) -> Path:
+    """영상 길이에 맞춰 음악을 자르고 끝 1.5초 페이드아웃."""
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(video)], capture_output=True, text=True, check=True).stdout)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(music), "-map", "0:v", "-map", "1:a",
+                    "-af", f"afade=t=in:d=0.3,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5", "-t", f"{dur:.3f}",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
+    return out
 
 
 def frame_of(slide: Path) -> Image.Image:
@@ -72,10 +83,15 @@ def build(folder: Path, sec: float = 3.0) -> Path:
         chain.append(f"[{last}][v{i}]xfade=transition=fade:duration={fade}:offset={off}[x{i}]")
         last = f"x{i}"
     fc = ";".join(filters + chain) + f";[{last}]format=yuv420p[out]"
+    silent = out / "shorts_tmp" / "silent.mp4"
     final = out / f"{folder.name}_shorts.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[out]",
                     "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-                    "-movflags", "+faststart", str(final)], check=True)
+                    "-movflags", "+faststart", str(silent)], check=True)
+    if BGM.exists():
+        add_music(silent, final)
+    else:
+        silent.replace(final)
     for f in tmp.iterdir():
         f.unlink()
     tmp.rmdir()

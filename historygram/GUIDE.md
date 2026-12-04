@@ -63,5 +63,5 @@
 
 ## 인스타·유튜브 두 가지 크기 (EP.56 태종부터)
 - 그림을 넣어 완성하면 `python -m historygram render epNN` 뒤에 `python -m historygram shorts epNN` 도 실행한다.
-- 전달물: 인스타 `out/epNN_*.zip`(1080×1350 8장+caption) + 유튜브 `out_shorts/epNN_*_shorts.zip`(1080×1920 8장+caption) + `out_shorts/epNN_*_shorts.mp4`(장당 3초 영상).
+- 전달물: 인스타 `out/epNN_*.zip`(1080×1350 8장+caption) + 유튜브 `out_shorts/epNN_*_shorts.zip`(1080×1920 8장+caption). 쇼츠 영상(mp4)은 운영자가 요청할 때만 `shorts epNN video`.
 - 쇼츠 이미지는 하단 470px·상단 170px 안쪽에 글자를 둔다(자동). 글자가 인물을 가리면 9:16 결과도 확인한다.
