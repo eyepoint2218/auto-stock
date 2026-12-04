@@ -1,6 +1,8 @@
 # 스크린데일리 자동 업로드 설정
 brand: SCREEN DAILY
 handle: "@screendaily.mag"
+# 카드 왼쪽 위 브랜드 글자. false 면 장마다 아래 가운데 한 번만 표시 (사용자 요청 2026-12-04)
+top_brand: false
 timezone: Asia/Seoul          # post.yml 의 publish_at 은 이 시간대 기준
 
 # 모든 게시글(caption) 끝, 해시태그 앞에 붙는 채널 소개 (이모지 없이)
@@ -79,6 +81,7 @@ channels:
   deals:                        # 혜택알람 (@hyetaek.alarm): 모든 혜택·할인 정보 채널 (통신사·카드·브랜드 이벤트·쿠폰 등)
     brand: "혜택알람"            # 카드 위쪽·마지막 장에 찍히는 이름
     handle: "@hyetaek.alarm"    # 카드 아래 워터마크·마지막 장
+    top_brand: true             # 혜택알람 카드 구성은 그대로
     ig_secret_suffix: DEALS
     channel_intro: |
       혜택알람 @hyetaek.alarm
