@@ -573,6 +573,12 @@ def render_story(post: Post, item: Item, idx: int, total: int, config: dict) -> 
         accent = hex2rgb(bcfg.get("accent", "#FF4D4D"))
         glows = [hex2rgb(c) for c in (bcfg.get("glow") or [bcfg.get("accent", "#FF4D4D")])][:2]
         canvas = _brand_bg(glows)
+    elif item.image and not post.actor and open_img(post.asset(item.image)):
+        # 한 작품 이야기: 장마다 다른 장면 스틸을 선명하게 깔고, 아래쪽을 어둡게 해 글을 얹음
+        canvas = Image.new("RGBA", (W, H), theme["bg"] + (255,))
+        canvas.paste(cover_crop(open_img(post.asset(item.image)), (W, int(H * 0.62)), (0.5, 0.4)), (0, 0))
+        canvas.alpha_composite(vgrad((W, H), (0, 0, 0), 0, 200, 120, 0))
+        canvas.alpha_composite(vgrad((W, H), theme["bg"], H * 0.42, H * 0.62, 0, 255))
     elif post.reveal:
         # 넘길수록 점점 선명해짐 (정답 공개 직전까지 알아보기 어렵게)
         n = max(1, len(post.items))
@@ -608,10 +614,13 @@ def render_story(post: Post, item: Item, idx: int, total: int, config: dict) -> 
         yf, sf_ = font(EB, 170), font(EB, 28)
         hf, hl = fit(item.title, EB, W - M * 2, 3, 80, 56)
         df = font(R, 42)
-        room = bottom - top - (210 if item.year else 0) - (80 if item.stage else 0) - block_h(hf, hl) - 36
+        scene = bool(item.image and not post.actor and not bcfg)
+        room = bottom - (int(H * 0.46) if scene else top) - (210 if item.year else 0) - (80 if item.stage else 0) - block_h(hf, hl) - 36
         dl = fit(item.desc, R, W - M * 2, max(2, room // line_h(df)), 42, 42)[1] if item.desc else []
         h = (210 if item.year else 0) + (80 if item.stage else 0) + block_h(hf, hl) + (36 + block_h(df, dl) if dl else 0)
         y = max(top, top + (bottom - top - h) // 2)
+        if scene:
+            y = max(int(H * 0.46), bottom - h)  # 장면 사진 아래쪽에 글
         if item.year:
             d.text((M - 4, y - 20), item.year, font=yf, fill=(255, 255, 255) if bcfg else accent)
             y += 210

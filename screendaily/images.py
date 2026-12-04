@@ -150,6 +150,14 @@ class TMDB:
                     titles.setdefault(_norm(t), key)
         return roles, titles
 
+    def backdrops(self, kind: str, tid: int) -> list[str]:
+        """글자 없는 스틸 목록 (평점순). 이야기 카드가 장마다 다른 장면을 쓰도록."""
+        d = self.get(f"{kind}/{tid}/images")
+        xs = d.get("backdrops", [])
+        # 글자 없는 스틸 먼저, 그다음 평점순
+        xs.sort(key=lambda x: (bool(x.get("iso_639_1")), -(x.get("vote_average") or 0), -(x.get("width") or 0)))
+        return [x["file_path"] for x in xs]
+
     def images(self, kind: str, tid: int) -> tuple[str | None, str | None]:
         """(스틸컷 경로, 포스터 경로)"""
         d = self.get(f"{kind}/{tid}/images", include_image_language="ko,null,en")
@@ -395,6 +403,44 @@ def fetch_for_post(slot_dir: Path, refresh: bool = False) -> list[str]:
                 roles, credit_titles = tmdb.person_credits(int(cur["tmdb"].split("/")[-1]))
         except Exception as e:  # noqa: BLE001
             print(f"  ⚠ TMDB 배우 정보 실패: {actor}: {e}")
+
+    # 0) 이야기 카드 장면 스틸: type: story/quote + tmdb: "movie/ID" + still: N → 그 작품의 N번째 스틸
+    still_cache: dict[str, list[str]] = {}
+    for it in items:
+        title, ov, n = str(it["title"]), str(it.get("tmdb") or ""), str(it.get("still") or "")
+        if not (tmdb and n.isdigit() and ov and str(it.get("type") or "") in ("story", "quote")):
+            continue
+        if "/" not in ov:  # tmdb: "movie:영문 제목" → 검색으로 번호 찾기 (같은 글이면 한 번만)
+            if ov not in still_cache:
+                f = tmdb.find(ov.split(":", 1)[-1], ov)
+                still_cache[ov] = [f"{f[0]}/{f[1]}", f[2]] if f else []
+                if f:  # 동명 작품 확인용: 공개일 함께 출력
+                    info = tmdb.get(f"{f[0]}/{f[1]}", language="ko-KR")
+                    still_cache[ov].append(info.get("release_date") or info.get("first_air_date") or "")
+                print(f"  ✓ TMDB {ov} → {still_cache[ov]}")
+            if not still_cache[ov]:
+                continue
+            ov = still_cache[ov][0]
+        cur = by_title.get(title, {})
+        if cur.get("tmdb") == ov and cur.get("still") == n and not refresh \
+                and (slot_dir / cur.get("image", "_")).is_file():
+            continue
+        try:
+            if ov not in still_cache:
+                kind, tid = ov.split("/")[0], int(ov.split("/")[-1])
+                still_cache[ov] = tmdb.backdrops(kind, tid)
+                time.sleep(0.3)
+            paths = still_cache[ov]
+            if not paths:
+                print(f"  ⚠ TMDB 스틸 없음: {ov}")
+                continue
+            path = paths[(int(n) - 1) % len(paths)]
+            by_title[title] = {"source": "tmdb", "tmdb": ov, "still": n, "layout": "cover",
+                               "page_url": f"https://www.themoviedb.org/{ov}",
+                               "image": save(f"{TMDB_IMG}/w1280{path}", f"still_{ov.replace('/', '_')}_{n}")}
+            print(f"  ✓ 이야기 장면 {n}: {title[:20]} ({ov}, 스틸 {len(paths)}장 중)")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ⚠ TMDB 스틸 실패: {title}: {e}")
 
     # 1) TMDB
     for it in items:
