@@ -1,0 +1,37 @@
+publish_at: "2026-12-31 18:00"
+draft: true
+format: carousel
+title: "스틸 고르기용 임시"
+items:
+  - type: story
+    tmdb: "movie/1263337"
+    still: 17
+    title: "장면 17"
+  - type: story
+    tmdb: "movie/1263337"
+    still: 18
+    title: "장면 18"
+  - type: story
+    tmdb: "movie/1263337"
+    still: 19
+    title: "장면 19"
+  - type: story
+    tmdb: "movie/1263337"
+    still: 20
+    title: "장면 20"
+  - type: story
+    tmdb: "movie/1263337"
+    still: 21
+    title: "장면 21"
+  - type: story
+    tmdb: "movie/1263337"
+    still: 22
+    title: "장면 22"
+  - type: story
+    tmdb: "movie/1263337"
+    still: 23
+    title: "장면 23"
+  - type: story
+    tmdb: "movie/1263337"
+    still: 24
+    title: "장면 24"
