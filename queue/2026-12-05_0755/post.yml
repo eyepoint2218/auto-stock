@@ -45,11 +45,13 @@ recommend_title: "라미란,\n이 작품에서 만나요"
 recommend:
   - title: 응답하라 1988
     ott: 드라마
+    role: 라미란
   - title: 정직한 후보
     ott: 영화
     role: 주상숙
   - title: 친절한 금자씨
     ott: 영화
+    role: 오수희
 caption: |
   만삭의 몸으로 벼룩시장에 돗자리를 폈던 배우가 있어요
   10년 가까운 단역 생활, 물건을 팔아 반찬값을 벌던 시간. 이 배우는 누굴까요?
