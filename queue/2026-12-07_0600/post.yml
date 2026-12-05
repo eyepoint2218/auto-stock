@@ -13,16 +13,16 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: "Lotte World"   # 뉴스룸 후보는 글자 많은 인포그래픽뿐이라 위키 대표 사진 시도
+cover_image: img/cover.jpg   # Wikimedia Commons Lotte_World_day_view_4_(cropped) (kallerna, CC BY-SA 4.0), 사람 얼굴 없음 (원문 img/sources.json)
 theme: dark
 title: "SKT T day\n롯데월드\n최대 55% 할인"
 items:
   - type: steps
     title: 혜택 받는 법
     desc: |
-      12/7~12/11 T 멤버십 앱 T day Week 접속
+      12/7~12/11 T 멤버십 앱 T day Week
       롯데월드 어드벤처 서울·부산 혜택 선택
-      종합이용권 최대 55% 할인 (본인+동반 3명)
+      본인+동반 3명 종합이용권 최대 55%
 caption: |
   SKT T day Week 롯데월드 어드벤처 종합이용권 최대 55% 할인
 
