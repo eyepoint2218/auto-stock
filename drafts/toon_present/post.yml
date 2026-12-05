@@ -17,8 +17,6 @@ items:
     title: "밥을 먹으면서도"
     desc: "내일 걱정까지 몰려왔어요"
     image: img/p2.jpg
-    bubble: "내일 어떡하지"
-    bubble_pos: left-top
   - type: toon
     title: "식빵은 그냥"
     desc: "밥 한 숟갈에만 집중해요"
