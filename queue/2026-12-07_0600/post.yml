@@ -11,7 +11,7 @@
 publish_at: "2026-12-07 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # 사용자가 ChatGPT로 만든 겨울 테마파크 일러스트 (성·호수·초고층 타워 + 너구리 캐릭터 2), 글자·실제 사람 얼굴 없음
 theme: dark
