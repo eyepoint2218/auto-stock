@@ -1,0 +1,57 @@
+# 인스타툰 캐러셀 시안: 결혼이란 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "달라도 너무 다른 둘이\n같이 산다는 것"
+subtitle: "결혼이란"
+bubble: "결혼이란 뭘까?"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "아침형 찐빵, 저녁형 식빵"
+    desc: "생활 리듬부터 달라요"
+    image: img/p2.jpg
+    bubble: "일어나!"
+    bubble_pos: left-top
+  - type: toon
+    title: "찐빵은 덥고, 식빵은 춥고"
+    desc: "이불 하나로 매일 줄다리기"
+    image: img/p3.jpg
+    bubble: "이불 내놔!"
+    bubble_pos: left-top
+  - type: toon
+    title: "그래도 비 오는 날엔"
+    desc: "우산을 자꾸 내 쪽으로 기울여요"
+    image: img/p4.jpg
+    bubble: "어깨 다 젖었잖아"
+    bubble_pos: left-top
+  - type: toon
+    title: "다른 점을 하나씩 맞춰 가며"
+    desc: "서로의 집이 되어 가는 것"
+    image: img/p5.jpg
+    bubble: "같이 먹자"
+    bubble_pos: left-top
+  - type: toon
+    title: "여러분이 생각하는 결혼이란?"
+    desc: "댓글로 들려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "여러분이 생각하는 결혼이란?"
+caption: |
+  일어나는 시간도, 좋아하는 온도도 다른 두 사람이
+  한 지붕 아래에서 같이 산다는 것.
+
+  매일 이불을 두고 줄다리기를 해도
+  비 오는 날엔 우산을 슬쩍 내 쪽으로 기울여 주는 사람.
+
+  결혼은 똑같아지는 게 아니라
+  다른 점을 하나씩 맞춰 가며 서로의 집이 되어 가는 일인 것 같아요.
+
+  여러분이 생각하는 결혼이란? 댓글로 들려주세요.
+hashtags: [식빵찐빵, 결혼]
