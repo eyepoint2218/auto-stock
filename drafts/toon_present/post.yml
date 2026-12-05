@@ -1,0 +1,59 @@
+# 인스타툰 캐러셀 시안: 마음이 현재에 있어야 행복하다 (식빵찐빵 채널)
+# 근거: Killingsworth & Gilbert (2010), Science, "A wandering mind is an unhappy mind"
+#   깨어 있는 시간의 약 47%를 딴생각, 딴생각할 때 덜 행복하다고 응답 (올리기 전 재확인)
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "몸은 여기 있는데\n마음은 딴 데 가 있을 때"
+subtitle: "지금 여기의 행복"
+bubble: "어제 그 말..."
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "밥을 먹으면서도"
+    desc: "어제 일, 내일 일 생각뿐"
+    image: img/p2.jpg
+    bubble: "내일 어떡하지"
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵은 그냥"
+    desc: "밥 한 숟갈에만 집중해요"
+    image: img/p3.jpg
+    bubble: "맛있어?"
+    bubble_pos: left-top
+  - type: toon
+    title: "찐빵도 따라 해 봤어요"
+    desc: "밥 냄새, 따뜻한 온기, 바삭한 소리"
+    image: img/p4.jpg
+    bubble: "어, 맛있다!"
+    bubble_pos: left-top
+  - type: toon
+    title: "마음이 지금에 머무니"
+    desc: "평범한 순간이 행복해졌어요"
+    image: img/p5.jpg
+    bubble: "지금 좋다"
+    bubble_pos: left-top
+  - type: toon
+    title: "지금 이 순간, 뭐가 좋아요?"
+    desc: "댓글로 하나만 적어 주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "지금 이 순간, 뭐가 좋아요?"
+caption: |
+  밥을 먹으면서도 어제 일을 곱씹고,
+  쉬면서도 내일 걱정을 하고 있지 않나요?
+
+  2010년 하버드 연구진의 조사에서는
+  사람들이 깨어 있는 시간의 절반 가까이를 딴생각을 하며 보내고,
+  딴생각을 할 때 덜 행복하다고 느낀다는 결과가 나왔어요.
+
+  행복은 멀리 있지 않고
+  마음이 지금 여기에 머물 때 찾아오는 것 같아요.
+
+  지금 이 순간, 뭐가 좋아요? 댓글로 하나만 적어 주세요.
+hashtags: [식빵찐빵, 마음챙김]
