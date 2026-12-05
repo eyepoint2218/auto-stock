@@ -8,8 +8,8 @@ draft: true
 label: MOOD
 cover_style: toon
 cover_image: img/p1.jpg
-title: "마음이 과거면 우울,\n미래면 불안"
-subtitle: "그럼 행복은 어디에?"
+title: "마음이 현재에 있어야\n행복해요"
+subtitle: "과거면 우울, 미래면 불안"
 bubble: "어제 왜 그랬지"
 bubble_pos: left-top
 items:
