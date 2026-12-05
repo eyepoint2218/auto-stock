@@ -13,7 +13,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_image: img/cover.jpg   # Wikimedia Commons Lotte_World_day_view_4_(cropped) (kallerna, CC BY-SA 4.0), 사람 얼굴 없음 (원문 img/sources.json)
+cover_image: img/cover.jpg   # 사용자가 ChatGPT로 만든 겨울 테마파크 일러스트 (성·호수·초고층 타워 + 너구리 캐릭터 2), 글자·실제 사람 얼굴 없음
 theme: dark
 title: "SKT T day\n롯데월드\n최대 55% 할인"
 items:
