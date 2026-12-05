@@ -22,7 +22,7 @@ items:
     title: "찐빵은 덥고, 식빵은 춥고"
     desc: "이불 하나로 매일 줄다리기"
     image: img/p3.jpg
-    bubble: "이불 내놔!"
+    bubble: "더워 더워!"
     bubble_pos: left-top
   - type: toon
     title: "그래도 비 오는 날엔"
