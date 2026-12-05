@@ -198,7 +198,8 @@ def slide5(ep: dict, folder: Path) -> tuple[Image.Image, bool]:
     name = cfg["name"]
     rows = [(cfg.get("intro", "그의 이름은"), 60, BLACK_F),
             (f"[{name}]", fit_size([name], BLACK_F, 168), BLACK_F),
-            (f"{name} ({cfg['years']})", 44, BOLD_F),
+            (f"{name} (본명 {cfg['real_name']}, {cfg['years']})" if cfg.get("real_name")
+             else f"{name} ({cfg['years']})", 44, BOLD_F),
             (cfg["desc"], fit_size([cfg["desc"]], BOLD_F, 44, 32), BOLD_F)]
     top = H - BOTTOM - block_height(rows)
     img = draw_block(img, rows, top)
