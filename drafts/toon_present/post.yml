@@ -8,14 +8,14 @@ draft: true
 label: MOOD
 cover_style: toon
 cover_image: img/p1.jpg
-title: "몸은 여기 있는데\n마음은 딴 데 가 있을 때"
-subtitle: "지금 여기의 행복"
-bubble: "어제 그 말..."
+title: "마음이 과거면 우울,\n미래면 불안"
+subtitle: "그럼 행복은 어디에?"
+bubble: "어제 왜 그랬지"
 bubble_pos: left-top
 items:
   - type: toon
     title: "밥을 먹으면서도"
-    desc: "어제 일, 내일 일 생각뿐"
+    desc: "내일 걱정까지 몰려왔어요"
     image: img/p2.jpg
     bubble: "내일 어떡하지"
     bubble_pos: left-top
@@ -45,6 +45,9 @@ items:
     bubble_pos: left-top
 outro_question: "지금 이 순간, 뭐가 좋아요?"
 caption: |
+  마음이 과거에 머물면 우울해지고,
+  마음이 미래에 가 있으면 불안해진대요.
+
   밥을 먹으면서도 어제 일을 곱씹고,
   쉬면서도 내일 걱정을 하고 있지 않나요?
 
