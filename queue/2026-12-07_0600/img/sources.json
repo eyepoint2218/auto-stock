@@ -66,9 +66,10 @@
     ]
   },
   "cover": {
-    "key": "https://news.sktelecom.com/233398",
-    "page_url": "https://news.sktelecom.com/233398",
+    "key": "wiki:Lotte World",
+    "page_url": "https://en.wikipedia.org/wiki/Lotte_World",
+    "credit": "사진 출처 · kallerna · CC-BY-SA-4.0 · Wikimedia Commons",
     "image": "img/cover_web.jpg",
-    "src": "https://news-static.sktelecom.com/wp-content/uploads/2026/11/SKT-%EB%89%B4%EC%8A%A4%EB%A3%B8_12%EC%9B%94-T-%EB%A9%A4%EB%B2%84%EC%8B%AD-%ED%98%9C%ED%83%9D_Thumb_FB.jpg"
+    "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/be/Lotte_World_day_view_4_%28cropped%29.jpg/1280px-Lotte_World_day_view_4_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   }
 }
