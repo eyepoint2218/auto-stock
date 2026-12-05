@@ -27,7 +27,7 @@ items:
     bubble_pos: left-top
   - type: toon
     title: "찐빵도 따라 해 봤어요"
-    desc: "밥 냄새, 따뜻한 온기, 바삭한 소리"
+    desc: "밥 냄새, 따뜻한 김, 씹는 맛"
     image: img/p4.jpg
     bubble: "어, 맛있다!"
     bubble_pos: left-top
