@@ -12,7 +12,7 @@
 publish_at: "2026-12-08 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # Wikimedia Commons Pizza-3007395 (igorovsyannykov, CC0), 사람 없음. 기사·공식 배너 사진은 모델 얼굴이 있어 제외
 theme: dark
