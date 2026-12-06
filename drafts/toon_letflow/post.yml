@@ -1,0 +1,56 @@
+# 인스타툰 캐러셀 시안: 흘려보내기 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "속상한 마음,\n나뭇잎에 태워 보내기"
+subtitle: "찐빵의 흘려보내기"
+bubble: "자꾸 생각나..."
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "붙잡을수록"
+    desc: "마음이 더 무거워졌어요"
+    image: img/p2.jpg
+    bubble: "놓기 싫어"
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 냇가로 데려가"
+    desc: "나뭇잎 하나를 건넸어요"
+    image: img/p3.jpg
+    bubble: "이걸로?"
+    bubble_pos: left-top
+  - type: toon
+    title: "속상한 마음을 나뭇잎에 올려"
+    desc: "물 위에 살짝 띄웠어요"
+    image: img/p4.jpg
+    bubble: "잘 가"
+    bubble_pos: left-top
+  - type: toon
+    title: "억지로 밀어내지 않아도"
+    desc: "마음은 흘러가요"
+    image: img/p5.jpg
+    bubble: "가벼워졌다"
+    bubble_pos: left-top
+  - type: toon
+    title: "오늘 흘려보내고 싶은 마음은?"
+    desc: "댓글에 살짝 띄워 보세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "오늘 흘려보내고 싶은 마음은?"
+caption: |
+  속상한 마음은 붙잡을수록 더 무거워지더라고요.
+
+  억지로 밀어내거나 없애려 하지 않아도 괜찮아요.
+  "이런 마음이 있구나" 하고 바라본 뒤
+  나뭇잎에 태워 냇물에 띄우듯 천천히 흘려보내기.
+
+  마음은 머물다가도 결국 흘러가요.
+
+  오늘 흘려보내고 싶은 마음은? 댓글에 살짝 띄워 보세요.
+hashtags: [식빵찐빵, 흘려보내기]
