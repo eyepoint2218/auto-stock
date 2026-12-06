@@ -63,7 +63,7 @@ def images(ep: dict, folder: Path, caption: str) -> list[Path]:
     return saved
 
 
-def build(folder: Path, sec: float = 3.0) -> Path:
+def build(folder: Path, sec: float = 3.0, music: Path = BGM) -> Path:
     out = folder / "out_shorts"
     slides = sorted(p for p in out.glob("[0-9][0-9].png"))
     tmp = out / "shorts_tmp"
@@ -88,8 +88,8 @@ def build(folder: Path, sec: float = 3.0) -> Path:
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[out]",
                     "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                     "-movflags", "+faststart", str(silent)], check=True)
-    if BGM.exists():
-        add_music(silent, final)
+    if music.exists():
+        add_music(silent, final, music)
     else:
         silent.replace(final)
     for f in tmp.iterdir():

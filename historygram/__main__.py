@@ -142,8 +142,9 @@ def main(argv: list[str]) -> None:
         from historygram import shorts
         saved = shorts.images(ep, folder, caption_of(ep))
         print(saved[0].parent / f"{folder.name}_shorts.zip")
-        if len(rest) > 1 and rest[1] == "video":      # 영상은 요청할 때만: shorts epNN video
-            print(shorts.build(folder))
+        if len(rest) > 1 and rest[1] == "video":      # 영상은 요청할 때만: shorts epNN video [음악파일]
+            music = Path(rest[2]) if len(rest) > 2 else shorts.BGM
+            print(shorts.build(folder, music=music))
         return
 
     if cmd == "render":
