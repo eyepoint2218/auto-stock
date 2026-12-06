@@ -1,0 +1,32 @@
+# 후킹: 숫자 약속 (letterbox 릴스) / 최신작 2 + 명작 2
+publish_at: "2027-01-01 18:00"
+format: reel
+layout: letterbox
+label: WEEKEND
+theme: dark
+title: "새해 첫 주말,\n설렘 충전 시리즈 4편"
+items:
+  - title: 오만과 편견
+    ott: 넷플릭스
+    tmdb: tv/288672
+    desc: "엘리자베스와 다아시, 고전 로맨스의 새 시리즈"
+  - title: 메리 베리 러브
+    ott: 디즈니+
+    tmdb: tv/305551
+    desc: "일본의 딸기 섬에서 만난 두 남녀, 지창욱 주연"
+  - title: 경도를 기다리며
+    ott: 쿠팡플레이
+    tmdb: tv/281005
+    desc: "두 번 헤어진 첫사랑, 10년 뒤 기자와 스캔들로 재회"
+  - title: 사랑의 불시착
+    ott: 넷플릭스
+    tmdb: "tv:Crash Landing on You"
+    desc: "북한에 불시착한 재벌 상속녀와 북한 장교"
+outro_question: "새해 첫 정주행, 어떤 작품으로 할래요?"
+caption: |
+  새해 첫 주말, 설렘으로 시작해 볼까요
+  고전 로맨스부터 딸기 섬 로맨스, 다시 만난 첫사랑까지 4편이에요.
+
+  새해 첫 정주행 작품을 댓글로 알려주세요
+hashtags: [오만과편견, 메리베리러브, 사랑의불시착]
+credits: "이미지 출처: 각 OTT 공식 포스터·스틸 (via TMDB). 모든 이미지의 저작권은 각 제작사에 있습니다."
