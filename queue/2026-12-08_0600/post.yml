@@ -14,7 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: "Pizza"   # 기사·공식 배너 사진은 모델 얼굴이 있어 제외, 사람 없는 피자 사진(자유 라이선스)
+cover_image: img/cover.jpg   # Wikimedia Commons Pizza-3007395 (igorovsyannykov, CC0), 사람 없음. 기사·공식 배너 사진은 모델 얼굴이 있어 제외
 theme: dark
 title: "도미노피자\n피자 포장\n40% 할인"
 items:
