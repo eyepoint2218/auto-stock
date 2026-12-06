@@ -1,0 +1,18 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.seoulfn.com/news/articleView.html?idxno=624392",
+    "files": [
+      {
+        "image": "img/cand_02.jpg",
+        "src": "https://cdn.seoulfn.com/news/photo/202603/624392_423797_245.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.seoulfn.com/news/articleView.html?idxno=624392",
+    "page_url": "https://www.seoulfn.com/news/articleView.html?idxno=624392",
+    "image": "img/cover_web.jpg",
+    "src": "https://cdn.seoulfn.com/news/photo/202603/624392_423797_245.jpg"
+  }
+}
