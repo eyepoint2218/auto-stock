@@ -16,8 +16,6 @@ items:
     title: "붙잡을수록"
     desc: "마음이 더 무거워졌어요"
     image: img/p2.jpg
-    bubble: "놓기 싫어"
-    bubble_pos: left-top
   - type: toon
     title: "식빵이 냇가로 데려가"
     desc: "나뭇잎 하나를 건넸어요"
