@@ -13,7 +13,7 @@
 publish_at: "2026-12-09 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # Wikimedia Commons Buffalo_wings-01 (Clotee Pridgen Allochuku, CC BY 2.0), 사람 없음. 공식 배너(더쎈뉴스 게재)는 "요기패스 Plus 30% 적립" 문구가 커서 제외, Chimaek 위키 사진은 11/21과 같아 제외
 theme: dark
