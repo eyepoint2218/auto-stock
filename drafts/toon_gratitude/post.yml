@@ -1,0 +1,58 @@
+# 인스타툰 캐러셀 시안: 고마움 - 힘들 때 챙겨 준 사람들 (식빵찐빵 채널, 작가 경험)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "제일 힘들 때\n곁에 있어 준 사람들"
+subtitle: "찐빵의 고마움"
+bubble: "다 그만하고 싶다"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "문 앞에 놓인 따뜻한 죽 한 그릇"
+    desc: "누가 두고 간 걸까요"
+    image: img/p2.jpg
+    bubble: "어...?"
+    bubble_pos: left-top
+  - type: toon
+    title: "괜찮냐는 짧은 메시지"
+    desc: "별말 아닌데 눈물이 났어요"
+    image: img/p3.jpg
+    bubble: "괜찮냐고..."
+    bubble_pos: left-top
+  - type: toon
+    title: "그리고 말없이 곁을 지켜 준 식빵"
+    desc: "그 덕분에 버틸 수 있었어요"
+    image: img/p4.jpg
+    bubble: "고마워"
+    bubble_pos: left-top
+  - type: toon
+    title: "이번엔 찐빵이"
+    desc: "누군가의 문 앞에 죽을 두고 왔어요"
+    image: img/p5.jpg
+    bubble: "힘내요"
+    bubble_pos: left-top
+  - type: toon
+    title: "힘들 때 고마웠던 사람, 있나요?"
+    desc: "댓글로 고마움을 전해 보세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "힘들 때 고마웠던 사람, 있나요?"
+caption: |
+  내가 힘들 때 주변에서 챙겨 주는 분들이 있었어요.
+
+  따뜻한 밥 한 끼, 괜찮냐는 짧은 메시지,
+  아무 말 없이 곁에 있어 준 시간.
+  그때는 고맙다는 말도 제대로 못 했는데
+  그 덕분에 버틸 수 있었어요.
+
+  받은 고마움은 잊지 않고,
+  이번엔 제가 누군가에게 작은 힘이 되어 주고 싶어요.
+
+  힘들 때 고마웠던 사람, 있나요? 댓글로 고마움을 전해 보세요.
+hashtags: [식빵찐빵, 고마움]
