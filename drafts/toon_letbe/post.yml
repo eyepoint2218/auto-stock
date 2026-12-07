@@ -1,0 +1,58 @@
+# 인스타툰 캐러셀 시안: 애쓰지 말기 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "힘을 빼야\n둥둥 뜬다"
+subtitle: "너무 애쓰지 않아도 돼"
+bubble: "가라앉으면 안 돼!"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "허우적댈수록"
+    desc: "몸은 자꾸 가라앉았어요"
+    image: img/p2.jpg
+    bubble: "어푸어푸!"
+    bubble_pos: left-top
+  - type: toon
+    title: "옆을 보니 식빵은"
+    desc: "튜브 위에서 둥둥"
+    image: img/p3.jpg
+    bubble: "어떻게 해?"
+    bubble_pos: left-top
+  - type: toon
+    title: "힘을 쭉 빼고"
+    desc: "물에 몸을 맡겨 봤어요"
+    image: img/p4.jpg
+    bubble: "어...?"
+    bubble_pos: left-top
+  - type: toon
+    title: "애쓰지 않으니"
+    desc: "저절로 떠올랐어요"
+    image: img/p5.jpg
+    bubble: "편하다~"
+    bubble_pos: left-top
+  - type: toon
+    title: "요즘 너무 애쓰고 있는 일 있나요?"
+    desc: "댓글에 살짝 내려놓고 가요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "요즘 너무 애쓰고 있는 일 있나요?"
+caption: |
+  물에 빠지지 않으려고 허우적댈수록 더 가라앉고,
+  힘을 빼고 몸을 맡기면 오히려 둥둥 뜨잖아요.
+
+  잘하려고, 잘 보이려고, 버티려고
+  온 힘을 주고 있었다면
+  오늘은 조금만 힘을 빼 보세요.
+
+  너무 애쓰지 않아도 괜찮아요.
+  당신은 이미 충분히 잘하고 있어요.
+
+  요즘 너무 애쓰고 있는 일 있나요? 댓글에 살짝 내려놓고 가요.
+hashtags: [식빵찐빵, 애쓰지않기]
