@@ -10,10 +10,10 @@
     ]
   },
   "cover": {
-    "key": "wiki:Chimaek",
-    "page_url": "https://en.wikipedia.org/wiki/Chimaek",
-    "credit": "사진 출처 · KOREA.NET · CC BY-SA 2.0 · Wikimedia Commons",
+    "key": "wiki:Buffalo wing",
+    "page_url": "https://en.wikipedia.org/wiki/Buffalo_wing",
+    "credit": "사진 출처 · Clotee Pridgen Allochuku · CC BY 2.0 · Wikimedia Commons",
     "image": "img/cover_web.jpg",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Iksan_City_48_Korean_Style_Fried_chicken.jpg/1280px-Iksan_City_48_Korean_Style_Fried_chicken.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/51/Buffalo_wings-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   }
 }
