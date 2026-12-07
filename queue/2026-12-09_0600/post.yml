@@ -13,7 +13,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: "Chimaek"   # 공식 배너(더쎈뉴스 게재)는 "요기패스 Plus 30% 적립" 문구가 커서 표지 문구와 엇갈려 제외, 사람 없는 치킨 사진(자유 라이선스)
+cover_wiki: "Dakgangjeong"   # 공식 배너(더쎈뉴스 게재)는 "요기패스 Plus 30% 적립" 문구가 커서 표지 문구와 엇갈려 제외, 사람 없는 치킨 사진(자유 라이선스)
 theme: dark
 title: "자담치킨\n요기요 주문\n3,500원 할인"
 items:
