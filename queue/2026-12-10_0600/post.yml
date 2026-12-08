@@ -14,8 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://view.asiae.co.kr/article/2026113009434166570
-cover_candidates: true
+cover_wiki: Chicken sandwich   # 기사 사진은 1주차 천원딜 배너·무관 사진뿐이라 제외
 theme: dark
 title: "배민 배짱할인\nKFC 징거버거\n1+1"
 items:
