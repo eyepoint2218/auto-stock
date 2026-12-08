@@ -201,6 +201,8 @@ def slide5(ep: dict, folder: Path) -> tuple[Image.Image, bool]:
             (f"{name} (본명 {cfg['real_name']}, {cfg['years']})" if cfg.get("real_name")
              else f"{name} ({cfg['years']})", 44, BOLD_F),
             (cfg["desc"], fit_size([cfg["desc"]], BOLD_F, 44, 32), BOLD_F)]
+    if cfg.get("reign"):  # 왕 회차: 생몰년 아래 재위 기간 한 줄
+        rows.insert(3, (f"재위 {cfg['reign']}", 44, BOLD_F))
     top = H - BOTTOM - block_height(rows)
     img = draw_block(img, rows, top)
     if ep.get("reveal_badge"):  # 인물 공개 장 이름 위 배지 (예: 삼국지)
