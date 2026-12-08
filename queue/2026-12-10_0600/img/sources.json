@@ -38,10 +38,10 @@
     ]
   },
   "cover": {
-    "key": "wiki:Chicken sandwich",
-    "page_url": "https://en.wikipedia.org/wiki/Chicken_sandwich",
-    "credit": "사진 출처 · Lara604 · CC BY-SA 2.0 · Wikimedia Commons",
+    "key": "https://commons.wikimedia.org/wiki/File:Fried_chicken_Burger_in_Milan,_Italy.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Fried_chicken_Burger_in_Milan,_Italy.jpg",
+    "credit": "사진 출처 · Pava · CC BY-SA 3.0 it · Wikimedia Commons",
     "image": "img/cover_web.jpg",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Chicken_salad_sandwich_01.jpg/1280px-Chicken_salad_sandwich_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Fried_chicken_Burger_in_Milan%2C_Italy.jpg/1280px-Fried_chicken_Burger_in_Milan%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   }
 }
