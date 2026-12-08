@@ -1,0 +1,40 @@
+# 혜택알람: 배달의민족 '배짱할인' 2주차 1+1 딜 — KFC 징거버거·파리바게뜨 추억의 소세지빵 등 2개 사면 1개 가격 (12/7~12/13, 선착순)
+# 확인 2026-12-09 05:40 (KST) — 출처(검색 결과로 확인, 이 세션에서 기사 본문 직접 열람은 네트워크 차단), 기사 모두 11/30:
+#   파이낸셜뉴스 https://www.fnnews.com/news/202611301444297714
+#   아시아경제 https://view.asiae.co.kr/article/2026113009434166570
+#   뉴스탑코리아 https://www.newstopkorea.com/ko-kr/articles/49385
+#   비즈니스포스트 https://www.businesspost.co.kr/BP?command=article_view&num=453256
+#   디지털투데이(영문) https://www.digitaltoday.co.kr/en/view/132409/baemin-launches-year-biggest-baejang-discount-promotion-through-december
+#   잡포스트 · 뉴스웰 · 디지털포스트 · 네이트 뉴스
+#   확인된 내용: 우아한형제들 '배짱할인' 12/31까지, 주차별 테마딜은 선착순. 2주차(12/7~13) KFC 징거버거, 파리바게뜨 추억의
+#   소세지빵 등 2개 구매 시 1개 가격에 할인하는 1+1 딜.
+# 미확인(카드에 쓰지 않음): 1+1 대상 전체 메뉴 목록, 판매 가격, 하루 수량·오픈 시간, 1인 구매 수량, 배달팁·최소주문금액, 배달/포장 구분
+publish_at: "2026-12-10 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://view.asiae.co.kr/article/2026113009434166570
+cover_candidates: true
+theme: dark
+title: "배민 배짱할인\nKFC 징거버거\n1+1"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      배민 앱 '배짱할인' 1+1 딜 들어가기
+      KFC 징거버거 등 2개를 1개 가격에
+      12/7~12/13 선착순 판매
+caption: |
+  배달의민족 배짱할인, KFC 징거버거 1+1 (선착순)
+
+  기간: 2026년 12월 7일 ~ 12월 13일 (배짱할인 2주차, 선착순)
+  대상: 배달의민족 이용 고객
+  혜택: KFC 징거버거, 파리바게뜨 추억의 소세지빵 등을 2개 사면 1개 가격에 판매하는 1+1 딜
+  방법: 배민 앱 '배짱할인' 행사에서 1+1 딜 메뉴 주문
+  이어서: 12월 14일~31일 반값 딜 (배짱할인은 12월 31일까지)
+
+  대상 메뉴·수량·배달팁 등 세부 조건은 배달의민족 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [배달의민족, 배짱할인, KFC, 징거버거]
