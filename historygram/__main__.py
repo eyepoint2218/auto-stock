@@ -142,9 +142,14 @@ def main(argv: list[str]) -> None:
         from historygram import shorts
         saved = shorts.images(ep, folder, caption_of(ep))
         print(saved[0].parent / f"{folder.name}_shorts.zip")
-        if len(rest) > 1 and rest[1] == "video":      # 영상은 요청할 때만: shorts epNN video [음악파일]
-            music = Path(rest[2]) if len(rest) > 2 else shorts.BGM
-            print(shorts.build(folder, music=music))
+        if len(rest) > 1 and rest[1] == "video":      # 영상은 요청할 때만: shorts epNN video [음악파일|분위기]
+            arg = rest[2] if len(rest) > 2 else None
+            if arg and Path(arg).exists():
+                music, start = Path(arg), 0.0           # 곡을 직접 지정
+            else:
+                music, start = shorts.pick_music(ep, arg)  # episode.yml 의 mood(또는 '슬픔' 같은 분위기 이름)로 자동 선택
+            print(f"배경음악: {music.name} ({start:g}초부터)")
+            print(shorts.build(folder, music=music, start=start))
         return
 
     if cmd == "render":

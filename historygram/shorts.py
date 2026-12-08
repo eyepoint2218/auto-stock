@@ -16,11 +16,26 @@ BOLD = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
 BGM = ROOT / "assets/music/shorts_bgm.m4a"     # 유튜브 쇼츠 배경음악(운영자 제공)
 
 
-def add_music(video: Path, out: Path, music: Path = BGM) -> Path:
-    """영상 길이에 맞춰 음악을 자르고 끝 1.5초 페이드아웃."""
+LIBRARY = ROOT / "assets/music/library.yml"   # 분위기별 곡 목록
+
+
+def pick_music(ep: dict, mood: str | None = None) -> tuple[Path, float]:
+    """회차 분위기(mood)에 맞는 곡과 시작 초. 같은 분위기 곡이 여럿이면 회차 번호로 돌아가며 고른다."""
+    import yaml
+    lib = yaml.safe_load(LIBRARY.read_text(encoding="utf-8"))
+    mood = mood or ep.get("mood") or lib.get("default")
+    tracks = [t for t in lib["tracks"] if t["mood"] == mood and (LIBRARY.parent / t["file"]).exists()]
+    if not tracks:
+        tracks = [t for t in lib["tracks"] if t["mood"] == lib.get("default")]
+    t = tracks[int(ep.get("ep", 0)) % len(tracks)]
+    return LIBRARY.parent / t["file"], float(t.get("start", 0))
+
+
+def add_music(video: Path, out: Path, music: Path = BGM, start: float = 0) -> Path:
+    """영상 길이에 맞춰 음악을 start 초부터 자르고, 끝 1.5초 페이드아웃."""
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                 str(video)], capture_output=True, text=True, check=True).stdout)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(music), "-map", "0:v", "-map", "1:a",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-ss", f"{start}", "-i", str(music), "-map", "0:v", "-map", "1:a",
                     "-af", f"afade=t=in:d=0.3,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5", "-t", f"{dur:.3f}",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
     return out
@@ -63,7 +78,7 @@ def images(ep: dict, folder: Path, caption: str) -> list[Path]:
     return saved
 
 
-def build(folder: Path, sec: float = 3.0, music: Path = BGM) -> Path:
+def build(folder: Path, sec: float = 3.0, music: Path = BGM, start: float = 0) -> Path:
     out = folder / "out_shorts"
     slides = sorted(p for p in out.glob("[0-9][0-9].png"))
     tmp = out / "shorts_tmp"
@@ -89,7 +104,7 @@ def build(folder: Path, sec: float = 3.0, music: Path = BGM) -> Path:
                     "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                     "-movflags", "+faststart", str(silent)], check=True)
     if music.exists():
-        add_music(silent, final, music)
+        add_music(silent, final, music, start)
     else:
         silent.replace(final)
     for f in tmp.iterdir():

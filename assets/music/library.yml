@@ -1,0 +1,12 @@
+# 쇼츠 배경음악 목록. 회차 episode.yml 의 mood 와 같은 분위기 곡을 자동으로 고른다.
+# 같은 분위기 곡이 여럿이면 회차 번호에 따라 돌아가며 쓴다(매일 같은 곡 반복 방지).
+# start: 곡에서 잘라 쓰기 시작할 초(조용한 도입부 건너뛰기)
+# 분위기: 웅장(전투·건국·승리), 슬픔(죽음·유배·실패), 평온(학문·예술·일상), 반전(위기에서 역전)
+default: 반전
+tracks:
+  - {file: mood/battle_1.m4a, mood: 웅장, start: 76, note: 운영자 제공 '전투_웅장'}
+  - {file: mood/sad_1.m4a, mood: 슬픔, start: 24, note: 운영자 제공 '슬픔'}
+  - {file: mood/calm_1.m4a, mood: 평온, start: 4, note: 운영자 제공 '평온'}
+  - {file: mood/calm_2.m4a, mood: 평온, start: 8, note: 운영자 제공 '평온' 두 번째}
+  - {file: suno_crisis_reversal.m4a, mood: 반전, start: 4, note: 운영자 제공 Suno 위기→반전}
+  - {file: shorts_bgm.m4a, mood: 반전, start: 2, note: 운영자 제공 기본 배경음악}
