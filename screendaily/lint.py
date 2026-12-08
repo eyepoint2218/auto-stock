@@ -72,15 +72,18 @@ def lint_post(p: Post, config: dict | None = None) -> list[str]:
         w.append("게시글(caption)에는 이모지를 넣지 않아요.")
     toon = bool(p.items) and all(it.type == "toon" for it in p.items)
     reel_max = TOON_REEL_MAX if toon else REEL_ITEMS_MAX
-    if p.format == "reel" and len(p.items) > reel_max:
+    long_reel = p.seconds_per_slide > 3.0  # 1분 이야기 릴스: 장면 수·자막 길이 기준을 늘림
+    if p.format == "reel" and len(p.items) > reel_max and not long_reel:
         what = "인스타툰 칸" if toon else "릴스 작품"
         w.append(f"{what}이 {len(p.items)}개예요. {reel_max}개 이하면 15~18초 안에 끝나요.")
     if p.layout == "letterbox":
         if len(p.title.splitlines()) > 2:
             w.append("letterbox 후킹 문구는 2줄 이하가 좋아요 (영상 내내 위에 고정됨).")
         for i, it in enumerate(p.items, 1):
-            if _len(it.desc) > 30:
-                w.append(f"items[{i}].desc 자막이 {_len(it.desc)}자예요. 3초 안에 읽히게 30자 이하로 줄이세요.")
+            sec = p.seconds_per_slide or 3.0
+            lim = int(10 * sec)  # 1초에 약 10자
+            if _len(it.desc) > lim:
+                w.append(f"items[{i}].desc 자막이 {_len(it.desc)}자예요. {sec:g}초 안에 읽히게 {lim}자 이하로 줄이세요.")
     if config is not None:
         _, dropped = p.hashtag_split(config)
         own = {str(t).strip().lstrip("#") for t in p.hashtags}

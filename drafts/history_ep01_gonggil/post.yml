@@ -1,0 +1,91 @@
+# 역사 야사 시리즈 「실록 한 줄」 1편: 광대 공길 × 〈왕의 남자〉 (1분 이야기 릴스)
+# 후킹: 통념 깨기 + 결과 먼저 / 작품 한 편 집중형 (기획: drafts/history_yasa/PLAN.md)
+# 길이: 장면 13 + 마지막 장 = 14장 × 4.5초 - 전환 = 약 58초
+# 사실 근거: 연산군일기 11년(1505) 12월 29일 기사 (한국민족문화대백과 '노유희' 항목 등에서 확인).
+#   업로드 전 국사편찬위원회 조선왕조실록 원문으로 한 번 더 대조할 것.
+publish_at: "2027-01-08 18:00"   # 금요일. draft: true 라 자동 업로드 안 됨
+format: reel
+layout: letterbox
+draft: true
+label: HISTORY
+seconds_per_slide: 4.5
+title: "왕 앞에서 왕을 꾸짖은\n광대, 실록에 있다"
+items:
+  - title: "〈왕의 남자〉 (2005)"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 1
+    desc: "1,230만 명이 본 영화 속 광대, 공길"
+  - title: "조선왕조실록"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 2
+    desc: "그런데 공길은 지어낸 인물이 아니에요"
+  - title: "연산군일기 11년"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 3
+    desc: "1505년 12월 29일, 연산군 앞 놀이판"
+  - title: "노유희(老儒戱)"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 4
+    desc: "공길은 늙은 선비 흉내를 내는 놀이를 했어요"
+  - title: "요·순"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 5
+    desc: "먼저 왕을 요·순 같은 성군에 빗대고"
+  - title: "고요"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 6
+    desc: "자신은 어진 신하 고요에 빗댔어요"
+  - title: "여기까지는 칭찬"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 7
+    desc: "문제는 그다음 한마디였어요"
+  - title: "『논어』의 한 구절"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 8
+    desc: "임금이 임금답지 못하고\n신하가 신하답지 못하면"
+  - title: "왕 앞에서 읊은 말"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 9
+    desc: "곡식이 있어도 먹을 수 없다"
+  - title: "연산군의 처분"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 10
+    desc: "불경하다며 매질하고 유배를 보냈어요"
+  - title: "연극 〈이(爾)〉"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 11
+    desc: "이 기록에서 연극 〈이〉가 나왔고"
+  - title: "〈왕의 남자〉 이준익 감독"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 12
+    desc: "2005년 영화 〈왕의 남자〉가 됐어요"
+  - title: "영화의 상상"
+    type: story
+    tmdb: "movie:The King and the Clown"
+    still: 13
+    desc: "단, 장생은 실록에 없는 영화 속 인물이에요"
+outro_question: "다음엔 어떤 왕 이야기가 궁금해요?"
+caption: |
+  왕 앞에서 왕을 꾸짖은 광대, 공길은 실록에 실제로 나오는 인물이에요.
+
+  연산군일기 11년(1505) 12월 29일, 공길은 늙은 선비 흉내를 내는 놀이(노유희)에서 왕을 요·순에, 자신을 고요에 빗댄 뒤
+  『논어』의 '임금이 임금답지 못하고 신하가 신하답지 못하면 곡식이 있어도 먹을 수 없다'는 구절을 읊었어요.
+  연산군은 이를 불경하다 하여 공길을 매질하고 유배 보냈습니다.
+
+  이 짧은 기록이 연극 〈이(爾)〉를 거쳐 영화 〈왕의 남자〉(2005)가 됐어요. 장생은 영화가 더한 인물입니다.
+
+  다음엔 어떤 왕 이야기가 궁금한지 댓글로 알려주세요
+hashtags: [왕의남자, 연산군, 조선왕조실록, 역사]
+credits: "장면 출처: 영화 〈왕의 남자〉(2005) 스틸 (via TMDB). 기록 출처: 『연산군일기』 11년 12월 29일."

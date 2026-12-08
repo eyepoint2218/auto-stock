@@ -57,7 +57,7 @@ def generate(post: Post, config: dict, force: bool = False) -> list[Path]:
             bgm = next((c for c in cand if c.is_file()), None)
             if bgm is None:
                 raise FileNotFoundError(f"[{post.name}] 배경음악 파일이 없습니다: {bgm_rel}")
-        build_reel(frames, out / "reel.mp4", float(rc.get("seconds_per_slide", 3.0)),
+        build_reel(frames, out / "reel.mp4", post.seconds_per_slide or float(rc.get("seconds_per_slide", 3.0)),
                    float(rc.get("transition", 0.4)), bgm, float(rc.get("bgm_volume", 0.8)),
                    zoom=0.0 if letterbox else 0.05)  # letterbox: 후킹 문구가 흔들리지 않게 확대 없음
 

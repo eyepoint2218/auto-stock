@@ -78,6 +78,7 @@ class Post:
     credits: str = ""
     draft: bool = False
     bgm: str = ""
+    seconds_per_slide: float = 0.0  # 릴스 장당 노출 시간(초). 비우면 config.yml reel.seconds_per_slide (1분 이야기 릴스 등)
     actor: str = ""            # 배우 소개 게시물: 배우 이름
     actor_tmdb: str = ""       # 동명이인일 때 person/ID
     actor_image: str = ""      # (자동) 배우 프로필 사진
@@ -274,6 +275,7 @@ def load_post(slot_dir: Path, config: dict) -> Post:
         credits=str(raw.get("credits", "") or ""),
         draft=bool(raw.get("draft", False)),
         bgm=str(raw.get("bgm", "") or ""),
+        seconds_per_slide=float(raw.get("seconds_per_slide") or 0),
         actor=str(raw.get("actor", "") or ""),
         actor_tmdb=str(raw.get("actor_tmdb", "") or ""),
         outro_question=str(raw.get("outro_question", "") or ""),
@@ -317,7 +319,7 @@ def load_post(slot_dir: Path, config: dict) -> Post:
         if not post.title:
             raise ValueError(f"[{slot_dir.name}] title 이 없습니다")
         slides = 1 + len(items) + (1 if post.outro else 0) + (1 if post.reveal else 0) + (1 if recommend else 0)
-        if slides > 10:
+        if slides > 10 and fmt != "reel":  # 10장 제한은 인스타 캐러셀 제한 (릴스 영상은 해당 없음)
             raise ValueError(f"[{slot_dir.name}] 표지+작품+마지막장이 {slides}장입니다. 최대 10장(작품 최대 8개)")
         if post.format == "carousel" and slides < 2:
             raise ValueError(f"[{slot_dir.name}] 캐러셀은 최소 2장이 필요합니다")
