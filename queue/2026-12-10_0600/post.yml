@@ -14,7 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: Chicken sandwich   # 기사 사진은 1주차 천원딜 배너·무관 사진뿐이라 제외
+cover_url: https://commons.wikimedia.org/wiki/File:Fried_chicken_Burger_in_Milan,_Italy.jpg   # 기사 사진은 1주차 천원딜 배너·무관 사진뿐이라 제외, 위키 Chicken sandwich 대표 사진은 샐러드 샌드위치라 제외
 theme: dark
 title: "배민 배짱할인\nKFC 징거버거\n1+1"
 items:
