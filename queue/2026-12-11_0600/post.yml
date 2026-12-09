@@ -12,7 +12,7 @@
 publish_at: "2026-12-11 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # 인더스트리뉴스 기사 사진(cdn.industrynews.co.kr 91116_113273_3024.jpg), 온누리상품권 다발 + 가맹점 안내판, 사람 얼굴 없음(손만)
 theme: dark
