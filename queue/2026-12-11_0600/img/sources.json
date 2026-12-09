@@ -6,45 +6,13 @@
       {
         "image": "img/cand_05.jpg",
         "src": "https://cdn.industrynews.co.kr/news/photo/202612/91116_113273_3024.jpg"
-      },
-      {
-        "image": "img/cand_07.jpg",
-        "src": "https://cdn.industrynews.co.kr/news/thumbnail/semi/202610/202610271708070540473800_semi_v150.jpg"
-      },
-      {
-        "image": "img/cand_08.jpg",
-        "src": "https://cdn.industrynews.co.kr/news/thumbnail/semi/202610/2026102717080711804455961_semi_v150.jpg"
-      },
-      {
-        "image": "img/cand_10.jpg",
-        "src": "https://cdn.industrynews.co.kr/news/thumbnail/semi/202610/202610271708443849642601_semi_v150.jpg"
-      },
-      {
-        "image": "img/cand_11.jpg",
-        "src": "https://cdn.industrynews.co.kr/news/thumbnail/custom/20261210/90747_112827_5023_1796266226_320.jpg"
-      },
-      {
-        "image": "img/cand_12.jpg",
-        "src": "https://cdn.industrynews.co.kr/news/thumbnail/custom/20261210/88934_110432_5729_1793840252_320.jpg"
-      },
-      {
-        "image": "img/cand_13.jpg",
-        "src": "https://cdn.industrynews.co.kr/news/thumbnail/custom/20261210/88922_110407_4427_1793835870_320.jpg"
-      },
-      {
-        "image": "img/cand_14.jpg",
-        "src": "https://cdn.industrynews.co.kr/news/thumbnail/custom/20261210/88923_110410_588_1793836691_320.jpg"
-      },
-      {
-        "image": "img/cand_15.jpg",
-        "src": "https://cdn.industrynews.co.kr/news/thumbnail/custom/20261210/88926_110416_735_1793837258_320.jpg"
       }
     ]
   },
   "cover": {
-    "key": "https://www.industrynews.co.kr/news/articleView.html?idxno=91116",
     "page_url": "https://www.industrynews.co.kr/news/articleView.html?idxno=91116",
-    "image": "img/cover_web.jpg",
-    "src": "https://cdn.industrynews.co.kr/news/photo/202612/91116_113273_3024.jpg"
+    "src": "https://cdn.industrynews.co.kr/news/photo/202612/91116_113273_3024.jpg",
+    "image": "img/cover.jpg",
+    "credit": "사진 출처 · 인더스트리뉴스 기사 사진"
   }
 }

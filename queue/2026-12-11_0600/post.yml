@@ -14,8 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.industrynews.co.kr/news/articleView.html?idxno=91116
-cover_candidates: true
+cover_image: img/cover.jpg   # 인더스트리뉴스 기사 사진(cdn.industrynews.co.kr 91116_113273_3024.jpg), 온누리상품권 다발 + 가맹점 안내판, 사람 얼굴 없음(손만)
 theme: dark
 title: "온누리상품권\n10% 특별할인\n12/31까지"
 items:
@@ -23,8 +22,8 @@ items:
     title: 혜택 받는 법
     desc: |
       디지털온누리 앱에서 상품권 구매
-      신청 없이 10% 자동 할인 (1인 100만원까지)
-      12/10~12/31 판매, 예산 소진 시 조기 종료
+      10% 자동 할인, 1인 100만원까지
+      12/10~12/31, 예산 소진 시 조기 종료
 caption: |
   디지털 온누리상품권 10% 특별 할인, 12월 31일까지
 
