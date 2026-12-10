@@ -145,12 +145,13 @@ def cmd_lint(a, config):
     from .lint import lint_post
     gha = bool(os.environ.get("GITHUB_ACTIONS"))
     n = 0
-    for p in list_posts(QUEUE_DIR, config):
+    base = DRAFTS_DIR if a.drafts else QUEUE_DIR
+    for p in list_posts(base, config):
         if a.slots and p.name not in a.slots:
             continue
         for msg in lint_post(p, config):
             n += 1
-            print(f"::warning file=queue/{p.name}/post.yml::{msg}" if gha else f"[{p.name}] {msg}")
+            print(f"::warning file={base.name}/{p.name}/post.yml::{msg}" if gha else f"[{p.name}] {msg}")
     print(f"후킹 규칙 경고 {n}개" if n else "후킹 규칙: 모두 통과")
 
 
@@ -340,8 +341,9 @@ def main(argv=None):
 
     sub.add_parser("list", help="예약 목록")
 
-    s = sub.add_parser("lint", help="후킹 규칙 검사 (경고만)")
+    s = sub.add_parser("lint", help="후킹 규칙·내용 검수 (경고만)")
     s.add_argument("slots", nargs="*")
+    s.add_argument("--drafts", action="store_true", help="drafts/ 초안 검사")
 
     s = sub.add_parser("fetch-images", help="wiki 항목의 작품 이미지 내려받기")
     s.add_argument("slots", nargs="*")

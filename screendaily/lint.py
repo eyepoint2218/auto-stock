@@ -121,4 +121,38 @@ def lint_shorts(p: Post) -> list[str]:
         w.append(f"영상이 약 {total:.0f}초예요. 90초 안쪽이 끝까지 보기 좋아요.")
     if EMOJI.search(p.caption or ""):
         w.append("설명(caption)에는 이모지를 넣지 않아요.")
+    if p.channel == "history":
+        w += lint_history(p)
+    return w
+
+
+def lint_history(p: Post) -> list[str]:
+    """역사야사그램 내용 검수: 표현 목록(data/history_terms.yml) + 편마다 검수표(REVIEW.md)."""
+    import yaml
+    from . import ROOT
+    from .shorts import plain
+    w: list[str] = []
+    terms_file = ROOT / "data" / "history_terms.yml"
+    terms = yaml.safe_load(terms_file.read_text(encoding="utf-8")) if terms_file.exists() else []
+    texts = [("제목", plain(p.title)), ("설명", p.caption or "")]
+    for i, sh in enumerate(p.shots, 1):
+        for j, b in enumerate(sh.get("beats") or [], 1):
+            texts.append((f"shots[{i}] 자막 {j}", plain(str(b.get("text", "")))))
+            if b.get("bubble"):
+                texts.append((f"shots[{i}] 말풍선 {j}", str(b["bubble"])))
+    for t in terms or []:
+        rx = re.compile(t["pattern"])
+        for where, text in texts:
+            m = rx.search(text)
+            if m:
+                w.append(f"[내용 검수] {where} '{m.group(0)}': {t['msg']}")
+    review = p.dir / "REVIEW.md"
+    if not review.exists():
+        w.append("[내용 검수] REVIEW.md(자막별 출처·판정 검수표)가 없어요. 업로드 전에 만들어요.")
+    else:
+        todo = [ln.strip() for ln in review.read_text(encoding="utf-8").splitlines() if ln.strip().startswith("- [ ]")]
+        for ln in todo:
+            w.append(f"[내용 검수] 검수표에 끝나지 않은 항목: {ln[5:].strip()}")
+        if review.stat().st_mtime + 1 < (p.dir / "post.yml").stat().st_mtime:
+            w.append("[내용 검수] post.yml 이 검수표(REVIEW.md)보다 나중에 바뀌었어요. 바뀐 자막도 검수표에 반영하세요.")
     return w
