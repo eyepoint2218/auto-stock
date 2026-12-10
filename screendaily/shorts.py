@@ -314,7 +314,14 @@ def build_shorts(post, config: dict, out: Path) -> float:
     bgm = next((c for c in (post.dir / bgm_rel, Path(bgm_rel)) if bgm_rel and c.is_file()), None)
     if bgm:
         start = ["-ss", f"{post.bgm_start:.2f}"] if post.bgm_start else []
-        cmd += ["-stream_loop", "-1", *start, "-i", str(bgm)]
+        try:  # 곡 길이: 영상보다 짧으면 반복하지 않고 곡 끝에서 줄인다
+            bgm_len = float(subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(bgm)],
+                capture_output=True, text=True).stdout.strip()) - (post.bgm_start or 0)
+        except ValueError:
+            bgm_len = 0.0
+        loop = [] if bgm_len > 0 else ["-stream_loop", "-1"]
+        cmd += [*loop, *start, "-i", str(bgm)]
     else:
         cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]  # 길이는 출력 -t 로 자름
 
@@ -352,8 +359,9 @@ def build_shorts(post, config: dict, out: Path) -> float:
         last = "vend"
         length = length - 0.5 + ec_sec + 0.5
     if bgm:
-        parts.append(f"[{ai}:a]atrim=0:{length:.3f},asetpts=PTS-STARTPTS,volume=0.8,"
-                     f"afade=t=in:d=0.5,afade=t=out:st={max(0, length - 1.5):.3f}:d=1.5[aout]")
+        end = min(length, bgm_len) if bgm_len > 0 else length
+        parts.append(f"[{ai}:a]atrim=0:{end:.3f},asetpts=PTS-STARTPTS,volume=0.8,"
+                     f"afade=t=in:d=0.5,afade=t=out:st={max(0, end - 2.0):.3f}:d=2.0,apad[aout]")
     else:
         parts.append(f"[{ai}:a]anull[aout]")
     script = work / "filter.txt"
