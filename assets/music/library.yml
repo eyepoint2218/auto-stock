@@ -4,7 +4,7 @@
 # 분위기: 웅장(전투·건국·승리), 슬픔(죽음·유배·실패), 평온(학문·예술·일상), 반전(위기에서 역전)
 default: 반전
 tracks:
-  - {file: mood/battle_1.m4a, mood: 웅장, start: 76, note: 운영자 제공 '전투_웅장'}
+  - {file: mood/grand_1.m4a, mood: 웅장, start: 4, note: 운영자 제공 '웅장함' (battle_1 교체)}
   - {file: mood/sad_1.m4a, mood: 슬픔, start: 24, note: 운영자 제공 '슬픔'}
   - {file: mood/calm_1.m4a, mood: 평온, start: 4, note: 운영자 제공 '평온'}
   - {file: mood/calm_2.m4a, mood: 평온, start: 8, note: 운영자 제공 '평온' 두 번째}
