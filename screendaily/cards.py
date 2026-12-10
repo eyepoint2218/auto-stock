@@ -1495,8 +1495,17 @@ def _toon_card(top: str, bottom: str, im: Image.Image | None, bubble: str, idx: 
         if bl:
             _toon_box(d, bl, y_bot)
         img_box = (ix0, iy0, ix1, iy1)
+    # 말풍선 여러 개: bubble "대사1|대사2", bubble_pos "left-top|right-bottom" (역사 만화처럼 두 사람의 대화)
+    texts = [t.strip() for t in (bubble or "").split("|") if t.strip()]
+    poss = (pos or "").split("|")
+    for k, text in enumerate(texts):
+        _toon_place_bubble(canvas, text, (poss[k] if k < len(poss) else "").lower(), idx + k, img_box, tl, bl, foot)
+    d.text((W / 2, H - 62), config.get("brand", "SCREEN DAILY"), font=font(B, 24), fill=(150, 150, 150), anchor="ma")
+    return canvas.convert("RGB")
+
+
+def _toon_place_bubble(canvas, bubble: str, pos: str, idx: int, img_box, tl, bl, foot: int):
     if bubble:
-        pos = (pos or "").lower()
         right = "right" in pos if ("right" in pos or "left" in pos) else idx % 2 == 0
         b = toon_bubble(bubble, tail="left" if right else "right")
         if img_box:
@@ -1509,8 +1518,6 @@ def _toon_card(top: str, bottom: str, im: Image.Image | None, bubble: str, idx: 
             cy = (foot - h) // 2 + 20 - b.height // 2 + 30
             cx = W - first - b.width // 3 if right else first + b.width // 3
         paste_center(canvas, b, int(cx), int(cy))
-    d.text((W / 2, H - 62), config.get("brand", "SCREEN DAILY"), font=font(B, 24), fill=(150, 150, 150), anchor="ma")
-    return canvas.convert("RGB")
 
 
 def render_toon(post: Post, item: Item, idx: int, total: int, config: dict) -> Image.Image:
