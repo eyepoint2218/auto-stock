@@ -562,6 +562,41 @@ def render_panel_story(post: Post, item: Item, idx: int, total: int, config: dic
     return canvas.convert("RGB")
 
 
+QUOTES = ("\u201c", '"', "\u300c")  # “ " 「 로 시작하는 줄 = 대사
+
+
+def _has_dialogue(text: str) -> bool:
+    return any(ln.strip().startswith(QUOTES) for ln in (text or "").splitlines())
+
+
+def _storybook(text: str, room: int):
+    """이야기책 본문: 줄(문단)마다 나레이션/대사를 나눠 배치. ([(줄들, 폰트, 대사여부)], 높이) 반환.
+    자리가 모자라면 글자를 줄인다."""
+    paras = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    for size in (42, 40, 38, 36):  # 36 보다 작으면 폰에서 안 읽힘: 넘치면 글을 줄일 것
+        blocks, h = [], 0
+        for i, para in enumerate(paras):
+            talk = para.startswith(QUOTES)
+            f = font(B if talk else R, size)
+            lines = wrap(para, f, W - M * 2 - (28 if talk else 0))
+            blocks.append((lines, f, talk))
+            h += block_h(f, lines) + (22 if i else 0)
+        if h <= room:
+            break
+    return blocks, h
+
+
+def _draw_storybook(d, blocks, y: int, theme, accent) -> int:
+    for i, (lines, f, talk) in enumerate(blocks):
+        y += 22 if i else 0
+        if talk:  # 대사: 왼쪽 색 막대 + 흰 굵은 글씨
+            d.rectangle((M, y + 6, M + 6, y + block_h(f, lines) - 8), fill=accent)
+            y = draw_lines(d, lines, f, M + 28, y, theme["fg"])
+        else:     # 나레이션: 회색
+            y = draw_lines(d, lines, f, M, y, theme["sub"])
+    return y
+
+
 def render_story(post: Post, item: Item, idx: int, total: int, config: dict) -> Image.Image:
     """연도 + 헤드라인 + 본문으로 읽히는 이야기 카드. item.type == "quote" 면 인용 카드."""
     theme = THEMES["dark"]
@@ -620,8 +655,10 @@ def render_story(post: Post, item: Item, idx: int, total: int, config: dict) -> 
         df = font(R, 42)
         scene = bool(item.image and not post.actor and not bcfg)
         room = bottom - (int(H * 0.46) if scene else top) - (210 if item.year else 0) - (80 if item.stage else 0) - block_h(hf, hl) - 36
-        dl = fit(item.desc, R, W - M * 2, max(2, room // line_h(df)), 42, 42)[1] if item.desc else []
-        h = (210 if item.year else 0) + (80 if item.stage else 0) + block_h(hf, hl) + (36 + block_h(df, dl) if dl else 0)
+        story = _storybook(item.desc, room) if _has_dialogue(item.desc) or "\n" in (item.desc or "").strip() else None
+        dl = [] if story else (fit(item.desc, R, W - M * 2, max(2, room // line_h(df)), 42, 42)[1] if item.desc else [])
+        desc_h = story[1] if story else (block_h(df, dl) if dl else 0)
+        h = (210 if item.year else 0) + (80 if item.stage else 0) + block_h(hf, hl) + (36 + desc_h if desc_h else 0)
         y = max(top, top + (bottom - top - h) // 2)
         if scene:
             y = max(int(H * 0.46), bottom - h)  # 장면 사진 아래쪽에 글
@@ -632,7 +669,9 @@ def render_story(post: Post, item: Item, idx: int, total: int, config: dict) -> 
             box = pill(d, M, y, item.stage, sf_, accent, _ink(accent) if bcfg else (15, 15, 15))
             y = box[3] + 30
         y = draw_lines(d, hl, hf, M, y, theme["fg"])
-        if dl:
+        if story:
+            _draw_storybook(d, story[0], y + 36, theme, accent)
+        elif dl:
             draw_lines(d, dl, df, M, y + 36, theme["sub"])
 
     if item.bubble:
