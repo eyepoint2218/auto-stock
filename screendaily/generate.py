@@ -80,5 +80,14 @@ def generate(post: Post, config: dict, force: bool = False) -> list[Path]:
                    zoom=0.0, durations=durs[:len(sframes)])
 
     (out / "caption.txt").write_text(post.full_caption(config), encoding="utf-8")
+    if post.format == "carousel" and any(it.type == "scene" for it in post.items):
+        # 한 번에 받기: 캐러셀 장(01.jpg~) + 게시글 + 쇼츠 영상을 zip 하나로 (직접 업로드용)
+        import zipfile
+        with zipfile.ZipFile(out / f"{post.name}.zip", "w", zipfile.ZIP_STORED) as z:
+            for p in sorted(out.glob("[0-9][0-9].jpg")):
+                z.write(p, f"carousel/{p.name}")
+            z.write(out / "caption.txt", "caption.txt")
+            if (out / "shorts.mp4").exists():
+                z.write(out / "shorts.mp4", "shorts.mp4")
     (out / ".hash").write_text(post.source_hash())
     return outputs(post)
