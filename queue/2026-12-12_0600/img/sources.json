@@ -1,0 +1,18 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.dailian.co.kr/news/view/1724322/",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://cdnimage.dailian.co.kr/news/202612/news_1796686273044_1724322_m_1.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.dailian.co.kr/news/view/1724322/",
+    "page_url": "https://www.dailian.co.kr/news/view/1724322/",
+    "image": "img/cover_web.jpg",
+    "src": "https://cdnimage.dailian.co.kr/news/202612/news_1796686273044_1724322_m_1.jpg"
+  }
+}
