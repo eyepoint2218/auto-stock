@@ -1,6 +1,6 @@
 # 역사야사그램 유튜브 쇼츠 4편: 처용랑 (format: shorts)
 # 반전: 아내 방의 역신 앞에서 화 대신 춤 → 문에 붙인 처용 얼굴 → 처용은 용의 아들일까, 바다 건너 온 이방인일까
-# 그림: PROMPT_SHEET.md 로 GPT 두 장(3x3) → split-sheet 로 img/s01~s18. 말풍선 위치(bubble_pos)는 그림이 오면 잡는다.
+# 그림: PROMPT_SHEET.md 로 GPT 두 장(3x3) → split-sheet 로 img/s01~s18.
 # 배경음악: SUNO.md / 내용·텍스트 검수표: REVIEW.md
 publish_at: "2027-02-12 18:00"
 channel: history
@@ -9,6 +9,7 @@ draft: true
 title: "아내 방에 *귀신*이,\n남편은 춤을 췄다"
 youtube_title: "아내 방에 귀신이, 남편은 춤을 췄다 | 삼국유사 처용랑"
 video_name: "처용_역신과처용가_처용무"   # 영상 파일 이름 (인물·내용)
+bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (처용.m4a, 167초)
 shots:
   - image: img/s01.jpg
     beats:
@@ -21,6 +22,7 @@ shots:
     beats:
       - text: "천문을 보는 관리가 아뢴다"
         bubble: "동해 용의\n조화이옵니다!"
+        bubble_pos: "0.26,0.20>0.36,0.44"
       - text: "왕이 용을 위해\n*절*을 지어 주기로 하자"
   - image: img/s04.jpg
     beats:
@@ -55,10 +57,12 @@ shots:
     beats:
       - text: "이 노래가 바로 *처용가*"
         bubble: "둘은 내 것인데\n둘은 누구 것인고"
+        bubble_pos: "0.30,0.47>0.62,0.28"
   - image: img/s13.jpg
     beats:
       - text: "역신이 모습을 드러내\n*무릎을 꿇는다*"
         bubble: "노하지 않으시니\n감복했습니다"
+        bubble_pos: "0.62,0.15>0.52,0.40"
   - image: img/s14.jpg
     beats:
       - text: "처용의 얼굴 그림만 보아도\n그 문에 *들지 않겠다*고 한다"
