@@ -188,6 +188,47 @@ def beat_layer(post, shot: dict, beat: dict) -> Image.Image:
     return lay
 
 
+def end_card(config: dict) -> Image.Image | None:
+    """마지막 구독·좋아요 장면 (config shorts.end_card: logo, handle). 없으면 None."""
+    from . import ROOT
+    ec = (config.get("shorts") or {}).get("end_card") or {}
+    if not ec:
+        return None
+    im = Image.new("RGB", (W, H), (0, 0, 0))
+    # 위는 따뜻한 갈색, 아래로 검게
+    top = (58, 36, 18)
+    grad = Image.new("RGB", (1, H))
+    for y in range(H):
+        k = max(0.0, 1 - y / (H * 0.75))
+        grad.putpixel((0, y), tuple(int(c * k) for c in top))
+    im = grad.resize((W, H))
+    d = ImageDraw.Draw(im)
+    cy = 640
+    logo = ROOT / str(ec.get("logo", ""))
+    if ec.get("logo") and logo.is_file():
+        size = 560
+        lg = Image.open(logo).convert("RGB").resize((size, size), Image.LANCZOS)
+        mask = Image.new("L", (size * 4, size * 4), 0)
+        ImageDraw.Draw(mask).ellipse((8, 8, size * 4 - 8, size * 4 - 8), fill=255)
+        im.paste(lg, ((W - size) // 2, cy - size // 2), mask.resize((size, size), Image.LANCZOS))
+    name = str(ec.get("name") or config.get("brand", ""))
+    handle = str(ec.get("handle") or config.get("handle", ""))
+    d.text((W / 2, cy + 380), name, font=font(BLACK, 100), fill=(255, 255, 255), anchor="mm")
+    d.text((W / 2, cy + 480), handle, font=font("Pretendard-Bold.otf", 44), fill=(200, 200, 200), anchor="mm")
+    # 버튼 두 개: 구독(빨강) · 좋아요(회색)
+    bw, bh, gap, by = 380, 130, 40, cy + 660
+    x0 = (W - (bw * 2 + gap)) / 2
+    for i, (label, fill, fg) in enumerate([("구독", (255, 0, 51), (255, 255, 255)),
+                                           ("좋아요", (255, 255, 255), (15, 15, 15))]):
+        bx = x0 + i * (bw + gap)
+        d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2, fill=fill)
+        d.text((bx + bw / 2, by + bh / 2), label, font=font(BLACK, 62), fill=fg, anchor="mm")
+    msg = str(ec.get("text", ""))
+    if msg:
+        d.text((W / 2, by + bh + 110), msg, font=font("Pretendard-Bold.otf", 46), fill=(230, 200, 140), anchor="mm")
+    return im
+
+
 def beat_seconds(beat: dict) -> float:
     if beat.get("sec"):
         return float(beat["sec"])
@@ -275,7 +316,7 @@ def build_shorts(post, config: dict, out: Path) -> float:
         start = ["-ss", f"{post.bgm_start:.2f}"] if post.bgm_start else []
         cmd += ["-stream_loop", "-1", *start, "-i", str(bgm)]
     else:
-        cmd += ["-f", "lavfi", "-t", f"{length:.3f}", "-i", "anullsrc=r=44100:cl=stereo"]
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]  # 길이는 출력 -t 로 자름
 
     parts = []
     ns = len(shot_files)
@@ -298,6 +339,18 @@ def build_shorts(post, config: dict, out: Path) -> float:
     parts.append("[t0][sub]overlay=0:0:eof_action=pass[vout]")
     last = "vout"
     ai = ti + 2
+    card = end_card(config)
+    if card is not None:  # 마지막 구독·좋아요 장면을 페이드로 붙인다
+        ec_sec = float((config.get("shorts") or {}).get("end_card", {}).get("seconds", 3.0))
+        card.save(work / "end.png")
+        card.save(fdir / f"{n + 1:02d}.jpg", quality=88)
+        ei = ai + 1
+        cmd += ["-loop", "1", "-t", f"{ec_sec + 0.5:.3f}", "-i", str(work / "end.png")]
+        parts.append(f"[{ei}:v]fps={FPS},scale={W}:{H},setsar=1,format=yuv420p[end]")
+        parts.append(f"[vout]fps={FPS},setsar=1,format=yuv420p[vm]")
+        parts.append(f"[vm][end]xfade=transition=fade:duration=0.5:offset={length - 0.5:.3f}[vend]")
+        last = "vend"
+        length = length - 0.5 + ec_sec + 0.5
     if bgm:
         parts.append(f"[{ai}:a]atrim=0:{length:.3f},asetpts=PTS-STARTPTS,volume=0.8,"
                      f"afade=t=in:d=0.5,afade=t=out:st={max(0, length - 1.5):.3f}:d=1.5[aout]")

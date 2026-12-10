@@ -141,3 +141,9 @@ channels:
       scene_seconds: 5.5        # 장면마다 (설명 두세 줄 읽는 시간)
       outro_seconds: 4.0
       bgm: ""                   # 저작권 없는 음원만 (예: assets/bgm/history.mp3). 비우면 무음
+      end_card:                 # 유튜브 쇼츠(format: shorts) 맨 끝 구독·좋아요 장면 (페이드로 붙음)
+        seconds: 3.0
+        logo: assets/brand/history_coin.png   # 유튜브 프로필과 같은 동전 로고
+        name: "역사야사그램"
+        handle: "@yasa.historygram"           # 유튜브 핸들 (인스타는 @history.yasagram)
+        text: "다음 야사도 함께해요"
