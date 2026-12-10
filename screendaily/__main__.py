@@ -227,7 +227,8 @@ def cmd_refresh(a, config):
 
 def cmd_publish_due(a, config):
     now = datetime.now(tz(config))
-    due = [p for p in list_posts(QUEUE_DIR, config) if not p.draft and p.publish_at <= now]
+    # format: shorts 는 유튜브용 (직접 업로드), 인스타 자동 업로드 대상 아님
+    due = [p for p in list_posts(QUEUE_DIR, config) if not p.draft and p.publish_at <= now and p.format != "shorts"]
     if not due:
         print("지금 올릴 게시물이 없습니다.")
         return 0

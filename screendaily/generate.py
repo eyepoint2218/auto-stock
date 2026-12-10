@@ -15,6 +15,8 @@ def outputs(post: Post) -> list[Path]:
     """업로드에 쓰는 파일 목록 (캐러셀: 이미지들, 릴스: 영상 1개)."""
     if post.format == "reel":
         return [post.out_dir / "reel.mp4"]
+    if post.format == "shorts":
+        return [post.out_dir / "shorts.mp4"]
     return sorted(post.out_dir.glob("[0-9][0-9].jpg"))
 
 
@@ -32,6 +34,17 @@ def generate(post: Post, config: dict, force: bool = False) -> list[Path]:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
+
+    if post.format == "shorts":  # 유튜브 쇼츠 이야기 영상
+        import zipfile
+        from .shorts import build_shorts, youtube_text
+        build_shorts(post, config, out)
+        (out / "youtube.txt").write_text(youtube_text(post, config), encoding="utf-8")
+        with zipfile.ZipFile(out / f"{post.name}.zip", "w", zipfile.ZIP_STORED) as z:
+            for n in ("shorts.mp4", "youtube.txt", "subtitles.srt", "script.txt"):
+                z.write(out / n, n)
+        (out / ".hash").write_text(post.source_hash())
+        return outputs(post)
 
     letterbox = post.layout == "letterbox"
     slides = render_letterbox(post, config) if letterbox else render_all(post, config)

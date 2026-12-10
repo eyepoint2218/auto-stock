@@ -25,6 +25,8 @@ def lint_post(p: Post, config: dict | None = None) -> list[str]:
         config = channel_config(config, p)
     if p.images:  # 직접 만든 이미지는 검사하지 않음
         return w
+    if p.format == "shorts":
+        return lint_shorts(p)
     if p.channel == "deals" and p.cover_style == "photo":  # docs/cover_guide.md 표지 고정 지침
         lines = [t for t in p.title.splitlines() if t.strip()]
         if len(lines) > 3:
@@ -94,4 +96,29 @@ def lint_post(p: Post, config: dict | None = None) -> list[str]:
                      + " ".join("#" + t for t in dropped) + " (중요한 태그를 hashtags 앞쪽에)")
     if p.reveal and not p.reveal_text:
         w.append("reveal: true 인데 reveal_text 가 없어요. 마지막 정답 카드로 약속을 지켜 주세요.")
+    return w
+
+
+def lint_shorts(p: Post) -> list[str]:
+    """유튜브 쇼츠 이야기 영상: 자막은 짧게, 한 화면에 한 문장."""
+    from .shorts import beat_seconds, plain
+    w: list[str] = []
+    if _len(plain(p.title)) > TITLE_MAX:
+        w.append(f"위쪽 고정 제목이 {_len(plain(p.title))}자예요. {TITLE_MAX}자 이하로.")
+    total = 0.0
+    for i, sh in enumerate(p.shots, 1):
+        for j, b in enumerate(sh.get("beats") or [], 1):
+            t = plain(str(b.get("text", "")))
+            total += beat_seconds(b)
+            if _len(t) > 24:
+                w.append(f"shots[{i}] 자막 {j} '{t[:12]}…' 이 {_len(t)}자예요. 24자 이하로 쪼개세요.")
+            if len(t.splitlines()) > 2:
+                w.append(f"shots[{i}] 자막 {j} 이 {len(t.splitlines())}줄이에요. 두 줄까지.")
+            for k in ("text", "bubble"):
+                if EMOJI.search(str(b.get(k, "") or "")):
+                    w.append(f"shots[{i}] 자막 {j} {k} 에 이모지가 있어요.")
+    if total > 90:
+        w.append(f"영상이 약 {total:.0f}초예요. 90초 안쪽이 끝까지 보기 좋아요.")
+    if EMOJI.search(p.caption or ""):
+        w.append("설명(caption)에는 이모지를 넣지 않아요.")
     return w

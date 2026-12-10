@@ -108,6 +108,8 @@ class Post:
     reveal_info: list[str] = field(default_factory=list)  # 정답 카드 작품 정보 "항목|내용" (예: "공개|12월 11일")
     recommend: list[Item] = field(default_factory=list)  # 정답 뒤 추천작 카드 (최대 4편)
     recommend_title: str = ""  # 추천작 카드 제목
+    shots: list = field(default_factory=list)   # format: shorts 의 그림·자막 (screendaily/shorts.py)
+    youtube_title: str = ""
     layout: str = ""           # letterbox = 위쪽 검은 칸 릴스 (format: reel 전용)
 
     @property
@@ -206,8 +208,8 @@ def load_post(slot_dir: Path, config: dict) -> Post:
     if "publish_at" not in raw:
         raise ValueError(f"[{slot_dir.name}] publish_at 이 없습니다")
     fmt = str(raw.get("format", "carousel")).lower()
-    if fmt not in ("carousel", "reel"):
-        raise ValueError(f"[{slot_dir.name}] format 은 carousel 또는 reel 이어야 합니다")
+    if fmt not in ("carousel", "reel", "shorts"):
+        raise ValueError(f"[{slot_dir.name}] format 은 carousel, reel, shorts 중 하나여야 합니다")
 
     sources_file = slot_dir / "img" / "sources.json"
     sources = json.loads(sources_file.read_text(encoding="utf-8")) if sources_file.exists() else {}
@@ -306,6 +308,8 @@ def load_post(slot_dir: Path, config: dict) -> Post:
         recommend=recommend,
         recommend_title=str(raw.get("recommend_title", "") or ""),
         layout=str(raw.get("layout", "") or "").lower(),
+        shots=list(raw.get("shots") or []),
+        youtube_title=str(raw.get("youtube_title", "") or ""),
     )
 
     act = sources.get("actor", {})
@@ -315,7 +319,13 @@ def load_post(slot_dir: Path, config: dict) -> Post:
     if post.reveal_image and not post.actor:  # 작품 맞히기: 흐린 표지·이야기 배경·정답 사진으로 사용
         post.actor_image = post.reveal_image
 
-    if not post.images:
+    if fmt == "shorts":  # 유튜브 쇼츠 이야기 영상 (screendaily/shorts.py, 인스타 자동 업로드 안 함)
+        if not post.shots:
+            raise ValueError(f"[{slot_dir.name}] format: shorts 는 shots(그림과 자막)가 필요합니다")
+        for i, sh in enumerate(post.shots, 1):
+            if sh.get("image") and not (slot_dir / sh["image"]).is_file():
+                raise ValueError(f"[{slot_dir.name}] shots {i}번 그림이 없습니다: {sh['image']}")
+    elif not post.images:
         if not post.title:
             raise ValueError(f"[{slot_dir.name}] title 이 없습니다")
         slides = 1 + len(items) + (1 if post.outro else 0) + (1 if post.reveal else 0) + (1 if recommend else 0)
