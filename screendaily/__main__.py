@@ -6,6 +6,7 @@
   python -m screendaily publish-due [--dry-run] [--no-git]  # 시간이 된 게시물 업로드
   python -m screendaily check                           # 토큰/계정 확인
   python -m screendaily refresh-token                   # 토큰 60일 연장
+  python -m screendaily split-sheet 시트.png --grid 3x3 --out drafts/<폴더>/img  # 한 판 그림 → 칸별 p1~p9
 """
 from __future__ import annotations
 
@@ -317,6 +318,15 @@ def cmd_trending(a, config):
                     break
 
 
+def cmd_split_sheet(a, config):
+    from pathlib import Path
+    from .sheet import split_sheet
+    rows, cols = (int(v) for v in a.grid.lower().split("x"))
+    names = [n.strip() for n in a.names.split(",")] if a.names else None
+    saved = split_sheet(Path(a.image), rows, cols, Path(a.out), names)
+    print(f"{len(saved)}칸 저장 → {a.out}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="screendaily", description="스크린데일리 자동 업로드")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -354,12 +364,18 @@ def main(argv=None):
     s.add_argument("--days", type=int, default=365)
     s.add_argument("--commit", action="store_true")
 
+    s = sub.add_parser("split-sheet", help="한 판에 그린 여러 칸 그림을 칸별 이미지로 나누기")
+    s.add_argument("image", help="ChatGPT 로 그린 한 판 이미지")
+    s.add_argument("--grid", default="3x3", help="줄x칸 (예: 3x3, 2x2)")
+    s.add_argument("--out", required=True, help="저장 폴더 (예: drafts/history_ep02_seodong_carousel/img)")
+    s.add_argument("--names", default="", help="파일 이름 쉼표로 (기본 p1,p2,...). 빈 이름은 건너뜀")
+
     a = ap.parse_args(argv)
     config = load_config()
     handler = {
         "new": cmd_new, "list": cmd_list, "due": cmd_due, "preview": cmd_preview, "check": cmd_check,
         "refresh-token": cmd_refresh, "fetch-images": cmd_fetch_images, "lint": cmd_lint, "publish-due": cmd_publish_due,
-        "trending": cmd_trending,
+        "trending": cmd_trending, "split-sheet": cmd_split_sheet,
     }[a.cmd]
     sys.exit(handler(a, config) or 0)
 
