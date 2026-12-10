@@ -26,11 +26,13 @@ shots:
     beats:
       - text: "그림을 본 여왕이 말한다"
         bubble: "이 꽃은 향기가 없겠구나"
+        bubble_pos: "0.60,0.08>0.22,0.29"
   - image: img/s05.jpg
     beats:
       - text: "씨를 심어 꽃이 피자"
       - text: "정말 *향기가 없었다*"
         bubble: "정말 향이 없사옵니다!"
+        bubble_pos: "0.28,0.07>0.41,0.32"
   - image: img/s06.jpg
     beats:
       - text: "비결은 그림에 있었다"
@@ -46,10 +48,11 @@ shots:
     beats:
       - text: "여왕이 급히 장수를 부른다"
         bubble: "서쪽 여근곡으로 가라!"
+        bubble_pos: "0.68,0.07>0.24,0.14"
       - text: "군사 2천을 이끌고\n서쪽 *여근곡*으로"
   - image: img/s10.jpg
     beats:
-      - text: "그곳엔 정말\n*백제 군사 500명*이 숨어 있었다"
+      - text: "그곳엔 정말\n*백제군 500명*이 숨어 있었다"
   - image: img/s11.jpg
     beats:
       - text: "신라군이 모두 물리치고"
@@ -62,13 +65,15 @@ shots:
       - text: "흰색은 곧 *서쪽*"
   - image: img/s13.jpg
     beats:
-      - text: "*세 번째*, 아무 병도 없던 어느 날"
+      - text: "*세 번째*\n아무 병도 없던 어느 날"
       - text: "여왕이 자기가 죽을\n*날짜*를 말한다"
-        bubble: "그날 나를 도리천에 묻어라"
+        bubble: "그날 나를\n도리천에 묻어라"
+        bubble_pos: "0.70,0.08>0.45,0.27"
   - image: img/s14.jpg
     beats:
       - text: "도리천이 어디냐 묻자"
         bubble: "도리천이 어디옵니까?"
+        bubble_pos: "0.34,0.12>0.26,0.41"
       - text: "낭산 남쪽이라 답한다"
   - image: img/s15.jpg
     beats:
