@@ -4,6 +4,7 @@
 # 사실 근거: 연산군일기 11년(1505) 12월 29일 기사 (한국민족문화대백과 '노유희' 항목 등에서 확인).
 #   업로드 전 국사편찬위원회 조선왕조실록 원문으로 한 번 더 대조할 것.
 publish_at: "2027-01-08 18:00"   # 금요일. draft: true 라 자동 업로드 안 됨
+channel: history
 format: reel
 layout: letterbox
 draft: true

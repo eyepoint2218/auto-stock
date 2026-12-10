@@ -4,6 +4,7 @@
 # 사실 근거: 『삼국유사』 권2 기이 '무왕' 조 / 2009년 1월 익산 미륵사지 석탑 해체 조사 중 발견된 금제 사리봉안기
 #   (한국경제·서울신문·주간경향 보도). 업로드 전 원문으로 한 번 더 대조할 것.
 publish_at: "2027-01-15 18:00"   # 금요일. draft: true 라 자동 업로드 안 됨
+channel: history
 format: reel
 layout: letterbox
 draft: true

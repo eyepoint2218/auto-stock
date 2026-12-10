@@ -1533,6 +1533,103 @@ def render_toon_cover(post: Post, config: dict) -> Image.Image:
                       focus=_focus(post), pos=post.bubble_pos)
 
 
+# ── 역사 삽화 만화 장면 (type: scene / cover_style: scene) ──
+# 세로 삽화를 카드 전체에 깔고: 왼쪽 위 = 나레이션 상자(stage, 예: "1776년 3월, 경희궁"),
+# 그림 위 = 말풍선(대사, "대사1|대사2"), 아래 어두운 부분 = 큰 제목(title) + 설명(desc, “ 로 시작하는 줄은 대사).
+SCENE_TEXT_TOP = 0.66  # 이 아래는 글 자리 (그림 아래쪽이 어둡게 사라지는 구간)
+
+
+def _scene_canvas(im: Image.Image | None, focus, accent, idx: int) -> Image.Image:
+    if im is None:
+        return placeholder_bg((W, H), accent, THEMES["dark"], idx).convert("RGBA")
+    canvas = cover_crop(im, (W, H), focus).convert("RGBA")
+    canvas.alpha_composite(vgrad((W, H), (14, 12, 12), H * (SCENE_TEXT_TOP - 0.12), H * (SCENE_TEXT_TOP + 0.06), 0, 235))
+    canvas.alpha_composite(vgrad((W, H), (0, 0, 0), 0, 160, 90, 0))  # 위쪽 상자·말풍선이 잘 보이게 살짝
+    return canvas
+
+
+def _scene_caption(d, text: str):
+    """만화 나레이션 상자: 왼쪽 위 크림색 네모."""
+    f = font(EB, 32)
+    lines = wrap(text, f, W - M * 2 - 60)
+    bw = max(_tw(f, ln) for ln in lines) + 52
+    bh = block_h(f, lines) + 34
+    x0, y0 = M - 16, 64
+    d.rectangle((x0 + 8, y0 + 8, x0 + bw + 8, y0 + bh + 8), fill=(0, 0, 0))  # 그림자
+    d.rectangle((x0, y0, x0 + bw, y0 + bh), fill=TOON_BOX, outline=TOON_INK, width=5)
+    draw_lines(d, lines, f, x0 + 26, y0 + 17, TOON_INK)
+    return y0 + bh
+
+
+def _scene_bubbles(canvas, bubble: str, pos: str, top: int):
+    texts = [s.strip() for s in (bubble or "").split("|") if s.strip()]
+    poss = (pos or "").split("|")
+    area0, area1 = top + 30, int(H * SCENE_TEXT_TOP) - 40
+    for k, text in enumerate(texts):
+        p = (poss[k] if k < len(poss) else "").lower()
+        right = "right" in p if ("right" in p or "left" in p) else k % 2 == 1
+        b = toon_bubble(text, size=40, tail="left" if right else "right")
+        cx = W - M - b.width // 2 + 40 if right else M + b.width // 2 - 40
+        if "center" in p:
+            cx = W // 2
+        ry = 0.0 if "top" in p else 0.75 if "bottom" in p else 0.4 if ("middle" in p or "center" in p) else (0.0 if k == 0 else 0.55)
+        cy = area0 + b.height // 2 + (area1 - area0 - b.height) * ry
+        paste_center(canvas, b, int(cx), int(cy))
+
+
+def _scene_text(d, head: str, body: str, accent, head_size: int, label: str = "", sub_accent: str = ""):
+    bottom = H - 130
+    room_top = int(H * SCENE_TEXT_TOP)
+    hf, hl = fit(head.replace("\\n", "\n"), EB, W - M * 2, 3, head_size, 44) if head else (None, [])
+    sf = font(B, 36)
+    sl = wrap(sub_accent, sf, W - M * 2) if sub_accent else []
+    lab_h = 70 if label else 0
+    room = bottom - room_top - lab_h - (block_h(hf, hl) if hl else 0) - (block_h(sf, sl) + 20 if sl else 0) - 30
+    story = _storybook(body, max(room, 80)) if body else None
+    h = lab_h + (block_h(hf, hl) if hl else 0) + (block_h(sf, sl) + 20 if sl else 0) + (30 + story[1] if story else 0)
+    y = max(room_top, bottom - h)
+    if label:
+        pill(d, M, y, label, font(EB, 26), accent, (15, 15, 15))
+        y += lab_h
+    if hl:
+        y = draw_lines(d, hl, hf, M, y, (255, 255, 255))
+    if sl:
+        y = draw_lines(d, sl, sf, M, y + 20, accent)
+    if story:
+        _draw_storybook(d, story[0], y + 30, THEMES["dark"], accent)
+
+
+def render_scene(post: Post, item: Item, idx: int, total: int, config: dict) -> Image.Image:
+    accent = hex2rgb(config.get("labels", {}).get(post.label, "#FF4D4D"))
+    canvas = _scene_canvas(open_img(post.asset(item.image)), _focus_str(getattr(item, "focus", "")) or (0.5, 0.15), accent, idx)
+    d = ImageDraw.Draw(canvas)
+    top = _scene_caption(d, item.stage) if item.stage else 60
+    _scene_bubbles(canvas, item.bubble, item.bubble_pos, top)
+    _scene_text(d, item.title, item.desc, accent, 60)
+    footer(canvas, THEMES["dark"], config.get("brand", "SCREEN DAILY"), f"{idx + 1} / {total}")
+    return canvas.convert("RGB")
+
+
+def render_scene_cover(post: Post, config: dict) -> Image.Image:
+    accent = hex2rgb(config.get("labels", {}).get(post.label, "#FF4D4D"))
+    im = open_img(post.asset(post.cover_image)) if post.cover_image else None
+    canvas = _scene_canvas(im, _focus(post) if post.cover_focus else (0.5, 0.15), accent, 0)
+    d = ImageDraw.Draw(canvas)
+    top = _scene_caption(d, post.alarm_sub) if post.alarm_sub else 60
+    _scene_bubbles(canvas, post.bubble, post.bubble_pos, top)
+    _scene_text(d, post.title, "", accent, 84, label=post.label_text or post.label, sub_accent=post.subtitle)
+    footer(canvas, THEMES["dark"], config.get("brand", "SCREEN DAILY"))
+    return canvas.convert("RGB")
+
+
+def _focus_str(s: str):
+    try:
+        x, y = (float(v) for v in s.split(","))
+        return (x, y)
+    except (ValueError, AttributeError):
+        return None
+
+
 def render_all(post: Post, config: dict) -> list[Image.Image]:
     if post.images:
         out = []
@@ -1546,7 +1643,7 @@ def render_all(post: Post, config: dict) -> list[Image.Image]:
         return out
     total = 1 + len(post.items) + (1 if post.outro else 0) + (1 if post.reveal else 0) + (1 if post.recommend else 0)
     covers = {"deal": render_deal_cover, "alarm": render_alarm_cover, "photo": render_photo_cover,
-              "toon": render_toon_cover}
+              "toon": render_toon_cover, "scene": render_scene_cover}
     if post.cover_slide:  # 직접 만든 완성 표지를 그대로 01장으로
         slides = [cover_crop(open_img(post.asset(post.cover_slide)), (W, H), (0.5, 0.5)).convert("RGB")]
     else:
@@ -1564,6 +1661,8 @@ def render_all(post: Post, config: dict) -> list[Image.Image]:
             slides.append(cover_crop(open_img(post.asset(it.image)), (W, H), (0.5, 0.5)).convert("RGB"))
         elif it.type == "toon":
             slides.append(render_toon(post, it, i, total, config))
+        elif it.type == "scene":  # 역사 삽화 만화 장면 (그림 전체 + 말풍선 + 아래 설명)
+            slides.append(render_scene(post, it, i, total, config))
         elif it.type in ("story", "quote"):
             slides.append(render_story(post, it, i, total, config))
         else:

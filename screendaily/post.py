@@ -51,7 +51,7 @@ class Item:
     role: str = ""    # 배우 소개: 배역 이름 (비우면 TMDB 출연 기록에서 자동)
     year: str = ""    # 배우 스토리: 큰 숫자 대신 연도 표시 (예: 1997)
     stage: str = ""   # 배우 스토리: 단계 표시 (예: 데뷔, 첫 주연, 전환점)
-    type: str = ""    # story = 글 중심 이야기 카드, quote = 인용 카드 (작품 사진 없음), deal = 사진 + 두 줄 할인 카드, coupon = 쿠폰 티켓 정보 카드, steps = 혜택 받는 법(STEP), list = 분야별 혜택 모음(사진 + 목록), toon = 인스타툰 칸(위 상자 title + 가운데 그림 + 아래 상자 desc)
+    type: str = ""    # story = 글 중심 이야기 카드, quote = 인용 카드 (작품 사진 없음), deal = 사진 + 두 줄 할인 카드, coupon = 쿠폰 티켓 정보 카드, steps = 혜택 받는 법(STEP), list = 분야별 혜택 모음(사진 + 목록), toon = 인스타툰 칸(위 상자 title + 가운데 그림 + 아래 상자 desc), scene = 역사 삽화 만화 장면(그림 전체 + stage 나레이션 상자 + 말풍선 + 아래 title·desc)
     note: str = ""    # list 카드 맨 아래 작은 안내 (줄바꿈으로 여러 줄)
     bubble_pos: str = ""  # 인스타툰 말풍선 위치: left / right + top / bottom (예: "left-top"). 비우면 장마다 번갈아
     still: str = ""   # 이야기 카드(story/quote) 배경으로 쓸 작품 스틸 번호 (tmdb: "movie/ID" 와 함께, 1부터). 한 작품을 여러 장에 걸쳐 이야기할 때
@@ -158,7 +158,7 @@ class Post:
         """인스타 검색 노출용 키워드 한 줄: 이 게시물 작품명 + 채널 키워드 (config search_keywords)."""
         words: list[str] = []
         for it in self.items:
-            if it.type not in ("deal", "coupon", "steps", "note", "photo", "list", "story", "quote", "toon") and it.title:
+            if it.type not in ("deal", "coupon", "steps", "note", "photo", "list", "story", "quote", "toon", "scene") and it.title:
                 words.append(it.title.replace("\n", " ").strip())
         words += [str(k).strip() for k in (config.get("search_keywords") or []) if str(k).strip()]
         seen, out = set(), []

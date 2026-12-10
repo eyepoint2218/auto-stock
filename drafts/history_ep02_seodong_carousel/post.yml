@@ -7,6 +7,7 @@
 # 사실 근거: 『삼국유사』 권2 기이 '무왕' 조 / 2009년 1월 익산 미륵사지 석탑 사리봉안기 (한국경제·서울신문·주간경향 보도)
 #   대사 중 금 문답(08)·모시겠다는 말(07)은 원문 문답을 옮긴 것, 나머지 대사는 이야기를 위해 지은 것.
 publish_at: "2027-01-15 18:00"   # draft: true 라 자동 업로드 안 됨
+channel: history
 format: carousel
 draft: true
 label: HISTORY
