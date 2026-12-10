@@ -1,0 +1,41 @@
+# 혜택알람: 노브랜드 버거 '트리플 맥앤치즈' 2종 출시 기념 앱 쿠폰 세트업 (감자튀김·음료 무료, ~12/15)
+# 확인 2026-12-11 05:30 (KST) — 신세계푸드 발표(12/8), 출처(검색 결과로 확인, 이 세션에서 기사 본문 직접 열람은 네트워크 차단):
+#   신세계그룹 뉴스룸 https://www.shinsegaegroupnewsroom.com/no-brand-burger-launches-triple-mac-and-cheese/
+#   뉴스1 https://www.news1.kr/industry/distribution/6379112
+#   데일리안 https://www.dailian.co.kr/news/view/1724322/
+#   핀포인트뉴스 https://www.pinpointnews.co.kr/news/articleView.html?idxno=512102
+#   국민일보(쿠키뉴스) https://www.kukinews.com/article/view/kuk202612080114 · 글로벌뉴스통신 globalnewsagency.kr 509642
+#   확인된 내용: 12/8 출시, 트리플 맥앤치즈 단품 5,700원·세트 7,700원, 베이컨 단품 6,500원·세트 8,500원,
+#   15일까지 노브랜드 버거 앱 쿠폰으로 맥앤치즈 2종 구매 시 감자튀김·음료 무료 제공(세트업),
+#   20일까지 NBB 앱 신규 가입 후 맥앤치즈 세트 구매 선착순 1,000명 포스텔러 8,000원 상당 쿠폰.
+# 미확인(카드에 쓰지 않음): 쿠폰 시작일(출시일 12/8 추정이라 카드엔 '지금~12/15'), 1인 사용 횟수, 참여 매장·배달 적용 여부
+publish_at: "2026-12-12 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://www.dailian.co.kr/news/view/1724322/
+cover_candidates: true
+theme: dark
+title: "노브랜드 버거\n맥앤치즈 사면\n감자·음료 무료"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      노브랜드 버거 앱에서 쿠폰 받기
+      트리플 맥앤치즈 2종 중 주문
+      감자튀김·음료 무료, 지금~12/15
+caption: |
+  노브랜드 버거 맥앤치즈 앱 쿠폰, 감자튀김·음료 무료 (12월 15일까지)
+
+  기간: 12월 15일까지
+  대상: 노브랜드 버거 앱 이용자
+  혜택: 신메뉴 트리플 맥앤치즈·트리플 맥앤치즈 베이컨 구매 시 감자튀김과 음료 무료 (세트업)
+  방법: 노브랜드 버거 앱 쿠폰으로 맥앤치즈 2종 주문
+  참고: 정가는 트리플 맥앤치즈 단품 5,700원·세트 7,700원, 베이컨 단품 6,500원·세트 8,500원
+  추가: 12월 20일까지 앱 신규 가입 후 맥앤치즈 세트 구매 고객 선착순 1,000명에게 포스텔러 쿠폰(8,000원 상당) 증정
+
+  세부 조건은 노브랜드 버거 앱 이벤트 페이지에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [노브랜드버거, 맥앤치즈, 버거할인, 앱쿠폰]
