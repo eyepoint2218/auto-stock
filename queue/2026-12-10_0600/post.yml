@@ -9,10 +9,10 @@
 #   확인된 내용: 우아한형제들 '배짱할인' 12/31까지, 주차별 테마딜은 선착순. 2주차(12/7~13) KFC 징거버거, 파리바게뜨 추억의
 #   소세지빵 등 2개 구매 시 1개 가격에 할인하는 1+1 딜.
 # 미확인(카드에 쓰지 않음): 1+1 대상 전체 메뉴 목록, 판매 가격, 하루 수량·오픈 시간, 1인 구매 수량, 배달팁·최소주문금액, 배달/포장 구분
-publish_at: "2026-12-10 06:00"
+publish_at: "2026-12-11 08:33"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # Wikimedia Commons Fried chicken Burger in Milan, Italy (Pava, CC BY-SA 3.0 it), 사람 없음. 기사 사진은 1주차 천원딜 배너·무관 사진뿐이라 제외
 theme: dark
