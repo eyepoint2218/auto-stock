@@ -1,7 +1,7 @@
 # 역사야사그램 샘플: 삼국유사 〈서동요〉 캐러셀 10장 (삽화 장면형, type: scene)
 # 구성: 01 표지 → 02~09 장면 8장 → 10 마지막 장 / 후킹: 통념 깨기 + 정체 숨기기 / CTA: 댓글 하나
-# 그림: ChatGPT 로 그린 세로 2:3 삽화 9장 (아래쪽 어둡게 비움, 프롬프트: PROMPTS.md) → img/p1.jpg ~ p9.jpg
-#   그림을 받은 뒤 말풍선 위치(bubble_pos)를 얼굴·인물을 가리지 않게 다시 맞춘다.
+# 그림: ChatGPT 로 9칸 한 판(PROMPT_SHEET.md)을 그려 split-sheet 로 나눔 → img/p1.jpg ~ p9.jpg (원본 시트 sheet_source.png)
+#   말풍선 위치(bubble_pos)는 그림에 맞춰 얼굴을 가리지 않게 잡음.
 # 사실 근거: 『삼국유사』 권2 기이 '무왕' 조 / 2009년 1월 익산 미륵사지 석탑 사리봉안기 (한국경제·서울신문·주간경향 보도)
 #   금 문답(08)·모시겠다는 말(07)은 원문 문답을 옮긴 것. 나머지 말풍선은 이야기를 위해 지은 말. 업로드 전 원문 대조.
 publish_at: "2027-01-15 18:00"   # draft: true 라 자동 업로드 안 됨
@@ -45,8 +45,8 @@ items:
   - type: scene
     image: img/p5.jpg
     stage: "서라벌의 골목"
-    bubble: "마 줄 테니 따라 불러!|선화공주님은~"
-    bubble_pos: left-top|right-middle
+    bubble: "따라 불러 봐!|선화공주님은~"
+    bubble_pos: left-top|right-top
     title: "서동의 꾀"
     desc: |
       마를 받은 아이들은 신이 나서 골목마다 노래를 퍼뜨렸어요.

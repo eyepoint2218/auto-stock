@@ -1565,6 +1565,7 @@ def _scene_bubbles(canvas, bubble: str, pos: str, top: int):
     texts = [s.strip() for s in (bubble or "").split("|") if s.strip()]
     poss = (pos or "").split("|")
     area0, area1 = top + 30, int(H * SCENE_TEXT_TOP) - 40
+    placed: list[tuple[int, int, int, int]] = []
     for k, text in enumerate(texts):
         p = (poss[k] if k < len(poss) else "").lower()
         right = "right" in p if ("right" in p or "left" in p) else k % 2 == 1
@@ -1574,6 +1575,14 @@ def _scene_bubbles(canvas, bubble: str, pos: str, top: int):
             cx = W // 2
         ry = 0.0 if "top" in p else 0.75 if "bottom" in p else 0.4 if ("middle" in p or "center" in p) else (0.0 if k == 0 else 0.55)
         cy = area0 + b.height // 2 + (area1 - area0 - b.height) * ry
+        pad = 34  # 말풍선 그림에는 꼬리용 여백이 있어, 실제 타원끼리 겹칠 때만 아래로 비킴
+        for _ in range(20):
+            box = (cx - b.width / 2 + pad, cy - b.height / 2 + pad, cx + b.width / 2 - pad, cy + b.height / 2 - pad)
+            hit = next((q for q in placed if box[0] < q[2] and q[0] < box[2] and box[1] < q[3] and q[1] < box[3]), None)
+            if not hit:
+                break
+            cy = hit[3] + b.height / 2 - pad + 6
+        placed.append(box)
         paste_center(canvas, b, int(cx), int(cy))
 
 
