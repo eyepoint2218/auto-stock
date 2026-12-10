@@ -164,7 +164,7 @@ def _lint_post(p: Post, config: dict | None = None) -> list[str]:
 def lint_shorts(p: Post) -> list[str]:
     """유튜브 쇼츠 이야기 영상: 자막은 짧게, 한 화면에 한 문장."""
     from .cards import font
-    from .shorts import BLACK, SUB_W, _wrap_runs, beat_seconds, plain
+    from .shorts import SUB_FONT, SUB_W, _wrap_runs, beat_seconds, plain
     w: list[str] = []
     if _len(plain(p.title)) > TITLE_MAX:
         w.append(f"위쪽 고정 제목이 {_len(plain(p.title))}자예요. {TITLE_MAX}자 이하로.")
@@ -176,7 +176,7 @@ def lint_shorts(p: Post) -> list[str]:
             if _len(t) > 24:
                 w.append(f"shots[{i}] 자막 {j} '{t[:12]}…' 이 {_len(t)}자예요. 24자 이하로 쪼개세요.")
             raw = str(b.get("text", ""))
-            wrapped = _wrap_runs(raw, font(BLACK, int(b.get("size", 0) or 0) or (86 if sh.get("big") else 74)), SUB_W)
+            wrapped = _wrap_runs(raw, font(SUB_FONT, int(b.get("size", 0) or 0) or (86 if sh.get("big") else 74)), SUB_W)
             n_lines = len(wrapped)
             last = "".join(c for c, _ in wrapped[-1]).strip() if wrapped else ""
             if n_lines > 1 and len(last.replace(" ", "")) <= 2 and "\n" not in raw.split("\n")[-1]:

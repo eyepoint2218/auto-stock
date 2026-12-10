@@ -39,6 +39,7 @@ SUB_X = W // 2            # 자막 가운데 정렬
 SUB_W = 840
 BUBBLE_BOTTOM = 1180         # 말풍선은 자막 위로만
 BLACK = "Pretendard-Black.otf"
+SUB_FONT = BLACK
 HL = (255, 214, 10)          # *강조* 글자색
 FPS = 30
 XFADE = 0.35
@@ -86,11 +87,12 @@ def _wrap_runs(text: str, f, max_w: float):
 
 
 def draw_text(d: ImageDraw.ImageDraw, text: str, cx: float, cy: float, size: int, max_w: float,
-              color=(255, 255, 255), hl=HL, stroke: int = 0, gap: float = 1.22):
-    f = font(BLACK, size)
+              color=(255, 255, 255), hl=HL, stroke: int = 0, gap: float = 1.22, face: str = BLACK):
+    f = font(face, size)
     lines = _wrap_runs(text, f, max_w)
     lh = size * gap
     y = cy - lh * len(lines) / 2
+    segs = []
     for ln in lines:
         while ln and ln[-1][0] == " ":
             ln = ln[:-1]
@@ -101,11 +103,16 @@ def draw_text(d: ImageDraw.ImageDraw, text: str, cx: float, cy: float, size: int
             while j < len(ln) and ln[j][1] == ln[i][1]:
                 j += 1
             seg = "".join(c for c, _ in ln[i:j])
-            d.text((x, y + lh / 2), seg, font=f, fill=hl if ln[i][1] else color, anchor="lm",
-                   stroke_width=stroke, stroke_fill=(0, 0, 0))
+            segs.append((x, y + lh / 2, seg, hl if ln[i][1] else color))
             x += f.getlength(seg)
             i = j
         y += lh
+    # 테두리를 먼저 모두 그리고 글자를 위에: 색이 바뀌는 곳에서 뒷글자 테두리가 앞글자 획('짜'의 ㅏ)을 덮지 않게
+    if stroke:
+        for x, yy, seg, _ in segs:
+            d.text((x, yy), seg, font=f, fill=(0, 0, 0), anchor="lm", stroke_width=stroke, stroke_fill=(0, 0, 0))
+    for x, yy, seg, col in segs:
+        d.text((x, yy), seg, font=f, fill=col, anchor="lm")
     return len(lines)
 
 
@@ -177,7 +184,7 @@ def beat_layer(post, shot: dict, beat: dict) -> Image.Image:
     d = ImageDraw.Draw(lay)
     size = int(beat.get("size", 0) or 0) or (86 if shot.get("big") else 74)
     draw_text(d, str(beat.get("text", "")), SUB_X, SUB_Y if not shot.get("big") else (TOP + IMG_H * 0.45),
-              size, SUB_W, stroke=9)
+              size, SUB_W, stroke=9, face=SUB_FONT)
     return lay
 
 
