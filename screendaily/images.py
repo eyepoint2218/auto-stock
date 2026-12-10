@@ -361,6 +361,8 @@ def load_sources(slot_dir: Path) -> dict:
 
 def fetch_for_post(slot_dir: Path, refresh: bool = False) -> list[str]:
     raw = yaml.safe_load((slot_dir / "post.yml").read_text(encoding="utf-8")) or {}
+    if str(raw.get("format", "")).lower() == "shorts":  # 쇼츠 그림(img/)은 사람이 그린 것: 가져오지도, 지우지도 않음
+        return []
     items = [it for it in (raw.get("items") or []) + (raw.get("recommend") or [])
              if isinstance(it, dict) and it.get("title")]
     img_dir = slot_dir / "img"

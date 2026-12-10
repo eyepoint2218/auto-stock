@@ -20,6 +20,68 @@ def _len(s: str) -> int:
 
 
 def lint_post(p: Post, config: dict | None = None) -> list[str]:
+    return _lint_post(p, config) + lint_text(p)
+
+
+HANGUL = re.compile("[가-힣]")
+PAIRS = [("『", "』"), ("「", "」"), ("(", ")"), ("[", "]"), ("“", "”"), ("‘", "’")]
+QUESTION_END = re.compile(r"(을까|ㄹ까|일까|았을까|었을까|는가|은가|인가|나요|니까|습니까|옵니까|냐|느냐|겠어|했어|봤어|셨어)$")
+
+
+def _strings(node, where=""):
+    """post.yml 안의 한글 문장을 (위치, 글) 로 모은다."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from _strings(v, f"{where}.{k}" if where else str(k))
+    elif isinstance(node, list):
+        for i, v in enumerate(node, 1):
+            yield from _strings(v, f"{where}[{i}]")
+    elif isinstance(node, str) and HANGUL.search(node):
+        yield where, node
+
+
+def lint_text(p: Post) -> list[str]:
+    """텍스트 검수: 맞춤법·띄어쓰기·문장부호(data/text_rules.yml) + 괄호 짝 + 자막 표기 통일."""
+    import yaml
+    from . import ROOT
+    f = p.dir / "post.yml"
+    if not f.exists():
+        return []
+    raw = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    rules_file = ROOT / "data" / "text_rules.yml"
+    rules = yaml.safe_load(rules_file.read_text(encoding="utf-8")) if rules_file.exists() else []
+    rules = [(re.compile(r["pattern"]), r["msg"]) for r in rules or []]
+    w: list[str] = []
+    for where, s in _strings(raw):
+        t = s.replace("*", "")
+        for line in t.split("\n") if where == "caption" else [t.replace("\n", " ")]:
+            for rx, msg in rules:
+                m = rx.search(line)
+                if m:
+                    w.append(f"[텍스트 검수] {where} '{m.group(0).strip() or m.group(0)}': {msg}")
+        for a, b in PAIRS:
+            if t.count(a) != t.count(b):
+                w.append(f"[텍스트 검수] {where} 괄호 짝이 안 맞아요 ({a}{b}).")
+        if t.count('"') % 2:
+            w.append(f'[텍스트 검수] {where} 큰따옴표(")가 짝이 안 맞아요.')
+    if p.format == "shorts":  # 자막끼리 표기 통일
+        subs = [(f"shots[{i}] 자막 {j}", str(b.get("text", "")).replace("*", ""))
+                for i, sh in enumerate(p.shots, 1) for j, b in enumerate(sh.get("beats") or [], 1)]
+        ords = [(wh, s) for wh, s in subs if re.match(r"^(첫|두|세|네|다섯) 번째", s)]
+        styles = {bool(re.match(r"^\S+ 번째,", s)) for _, s in ords}
+        if len(styles) > 1:
+            for wh, s in ords:
+                if not re.match(r"^\S+ 번째,", s):
+                    w.append(f"[텍스트 검수] {wh} '{s.splitlines()[0]}': 다른 '~ 번째' 자막처럼 쉼표를 붙여 통일하세요.")
+        has_q = any(s.rstrip().endswith("?") for _, s in subs)
+        for wh, s in subs:
+            last = s.strip().strip('"').rstrip()
+            if has_q and QUESTION_END.search(last):
+                w.append(f"[텍스트 검수] {wh} '{last.splitlines()[-1]}': 물음으로 끝나요. 다른 자막처럼 '?'를 붙이세요.")
+    return w
+
+
+def _lint_post(p: Post, config: dict | None = None) -> list[str]:
     w: list[str] = []
     if config is not None:
         config = channel_config(config, p)
@@ -159,7 +221,10 @@ def lint_history(p: Post) -> list[str]:
     if not review.exists():
         w.append("[내용 검수] REVIEW.md(자막별 출처·판정 검수표)가 없어요. 업로드 전에 만들어요.")
     else:
-        todo = [ln.strip() for ln in review.read_text(encoding="utf-8").splitlines() if ln.strip().startswith("- [ ]")]
+        body = review.read_text(encoding="utf-8")
+        if "## 텍스트 검수" not in body:
+            w.append("[텍스트 검수] REVIEW.md 에 '## 텍스트 검수' 칸(맞춤법·띄어쓰기·표기 통일·소리 내어 읽기)이 없어요.")
+        todo = [ln.strip() for ln in body.splitlines() if ln.strip().startswith("- [ ]")]
         for ln in todo:
             w.append(f"[내용 검수] 검수표에 끝나지 않은 항목: {ln[5:].strip()}")
         if review.stat().st_mtime + 1 < (p.dir / "post.yml").stat().st_mtime:

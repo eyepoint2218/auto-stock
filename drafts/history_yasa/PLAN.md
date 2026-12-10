@@ -87,6 +87,8 @@
      곡을 받으면 `bgm.mp3` 로 넣고 post.yml 에 `bgm: bgm.mp3` (앞부분을 건너뛰려면 `bgm_start: 초`).
    - `REVIEW.md`: **내용 검수표**. 자막·말풍선 한 줄마다 출처 원문 구절과 판정(원문 / 연출 / 수정)을 적고,
      표현·고증 체크(옛 지명·관직·호칭, 설화 vs 기록 구분, 연도·숫자, 복식)를 한다. 예시 `drafts/history_ep02_seodong_shorts/REVIEW.md`.
+     맨 아래 `## 텍스트 검수` 칸: 맞춤법·띄어쓰기, '첫 번째,' 같은 표기 통일, 물음 문장 물음표, 이름 표기 통일,
+     줄바꿈이 한 칸으로 이어져도(자막 파일·설명) 뜻이 끊기지 않는지, 소리 내어 읽어 어색한 곳. 자동 검사는 `data/text_rules.yml`.
    - `python -m screendaily lint --drafts <폴더>`: 표현 목록(`data/history_terms.yml`)에 걸린 말, 검수표가 없거나 `- [ ]` 미완료 항목이 있으면 경고.
 2. 사용자가 ChatGPT 로 두 장을 그려 올린다.
 3. `split-sheet --grid 3x3` 로 s01~s09, s10~s18 로 나누고, 그림에 맞춰 말풍선 위치를 잡아 `shorts.mp4` + zip 을 만든다.
