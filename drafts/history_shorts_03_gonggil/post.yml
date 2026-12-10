@@ -8,6 +8,7 @@ format: shorts
 draft: true
 title: "왕 앞에서 *농담 한마디*,\n곤장 맞은 광대"
 youtube_title: "왕 앞에서 농담 한마디, 곤장 맞은 광대 공길 | 연산군일기"
+bgm: bgm.mp3   # 사용자가 Suno 로 만든 곡 (Royal Banquet Silence)
 video_name: "광대공길_연산군_왕의남자"   # 영상 파일 이름 (인물·내용)
 shots:
   - image: img/s01.jpg
@@ -21,10 +22,12 @@ shots:
     beats:
       - text: "공길이 먼저\n왕을 *치켜세운다*"
         bubble: "전하는 요순 같은\n임금이옵고"
+        bubble_pos: "0.32,0.08>0.28,0.36"
   - image: img/s04.jpg
     beats:
       - text: "요임금·순임금은\n전설 속 *성군*"
         bubble: "저는 고요 같은\n신하이옵니다"
+        bubble_pos: "0.68,0.40>0.45,0.48"
       - text: "고요는 그 곁에서\n바른 법을 세운 신하"
   - image: img/s05.jpg
     beats:
@@ -42,6 +45,7 @@ shots:
     beats:
       - text: "왕은 그 말이\n*불경*에 가깝다고 여겼다"
         bubble: "감히 과인을!"
+        bubble_pos: "0.25,0.10>0.52,0.30"
   - image: img/s10.jpg
     beats:
       - text: "공길은 *곤장*을 맞고"
