@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 
 from . import ROOT
-from .cards import render_all
+from .cards import render_all, render_shorts
 from .letterbox import render_letterbox
 from .post import Post, channel_config
 from .reel import build_reel, reel_frame
@@ -60,6 +60,24 @@ def generate(post: Post, config: dict, force: bool = False) -> list[Path]:
         build_reel(frames, out / "reel.mp4", post.seconds_per_slide or float(rc.get("seconds_per_slide", 3.0)),
                    float(rc.get("transition", 0.4)), bgm, float(rc.get("bgm_volume", 0.8)),
                    zoom=0.0 if letterbox else 0.05)  # letterbox: 후킹 문구가 흔들리지 않게 확대 없음
+
+    if post.format == "carousel" and any(it.type == "scene" for it in post.items):
+        # 삽화 장면 캐러셀은 같은 내용으로 유튜브 쇼츠·릴스용 9:16 영상도 함께 만든다 (out/shorts.mp4, 직접 업로드용)
+        sdir = out / "shorts"
+        sdir.mkdir()
+        sframes = []
+        for i, im in enumerate(render_shorts(post, config), 1):
+            p = sdir / f"{i:02d}.jpg"
+            im.save(p, "JPEG", quality=92)
+            sframes.append(p)
+        sc = config.get("shorts", {})
+        durs = [float(sc.get("cover_seconds", 3.5))] + [float(sc.get("scene_seconds", 5.5))] * (len(sframes) - 2) \
+            + [float(sc.get("outro_seconds", 4.0))]
+        rc = config.get("reel", {})
+        bgm_rel = post.bgm or sc.get("bgm") or rc.get("bgm") or ""
+        bgm = next((c for c in (post.dir / bgm_rel, ROOT / bgm_rel) if bgm_rel and c.is_file()), None)
+        build_reel(sframes, out / "shorts.mp4", transition=0.4, bgm=bgm, bgm_volume=float(rc.get("bgm_volume", 0.8)),
+                   zoom=0.0, durations=durs[:len(sframes)])
 
     (out / "caption.txt").write_text(post.full_caption(config), encoding="utf-8")
     (out / ".hash").write_text(post.source_hash())

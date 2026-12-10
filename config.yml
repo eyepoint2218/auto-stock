@@ -135,3 +135,9 @@ channels:
       cta: "팔로우하고 역사 이야기 받기"
       save: ""                  # 역사 게시물은 댓글 하나만 유도 (질문은 게시물마다 outro_question)
       question: "다음엔 어떤 역사 이야기가 궁금해요?"
+    shorts:                     # 삽화 장면 캐러셀과 함께 만드는 유튜브 쇼츠·릴스 영상 (out/shorts.mp4, 직접 업로드)
+      handle: ""                # 유튜브 채널 핸들 (비우면 인스타 아이디를 마지막 장면에 씀)
+      cover_seconds: 3.5
+      scene_seconds: 5.5        # 장면마다 (설명 두세 줄 읽는 시간)
+      outro_seconds: 4.0
+      bgm: ""                   # 저작권 없는 음원만 (예: assets/bgm/history.mp3). 비우면 무음

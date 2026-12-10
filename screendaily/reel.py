@@ -24,13 +24,14 @@ def reel_frame(card: Image.Image, brand: str) -> Image.Image:
 
 
 def build_reel(frames: list[Path], out: Path, seconds: float = 3.0, transition: float = 0.4,
-               bgm: Path | None = None, bgm_volume: float = 0.8, zoom: float = 0.05) -> float:
+               bgm: Path | None = None, bgm_volume: float = 0.8, zoom: float = 0.05,
+               durations: list[float] | None = None) -> float:
     """프레임 이미지들을 천천히 확대 + 페이드 전환하는 영상으로 만든다. 길이(초)를 반환."""
     if not shutil.which("ffmpeg"):
         raise RuntimeError("ffmpeg 가 설치되어 있지 않습니다")
     n = len(frames)
-    durs = [seconds] * n
-    if zoom:
+    durs = list(durations) if durations else [seconds] * n
+    if zoom and not durations:
         durs[0] = max(2.0, seconds - 0.5)  # 표지는 조금 짧게
     total = sum(durs) - transition * (n - 1)
 

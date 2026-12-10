@@ -1,6 +1,7 @@
 """카드뉴스 이미지(1080x1350, 4:5) 생성."""
 from __future__ import annotations
 
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
@@ -569,7 +570,7 @@ def _has_dialogue(text: str) -> bool:
     return any(ln.strip().startswith(QUOTES) for ln in (text or "").splitlines())
 
 
-def _storybook(text: str, room: int):
+def _storybook(text: str, room: int, width: int | None = None, x0: int | None = None):
     """이야기책 본문: 줄(문단)마다 나레이션/대사를 나눠 배치. ([(줄들, 폰트, 대사여부)], 높이) 반환.
     자리가 모자라면 글자를 줄인다."""
     paras = [ln.strip() for ln in text.splitlines() if ln.strip()]
@@ -578,7 +579,7 @@ def _storybook(text: str, room: int):
         for i, para in enumerate(paras):
             talk = para.startswith(QUOTES)
             f = font(B if talk else R, size)
-            lines = wrap(para, f, W - M * 2 - (28 if talk else 0))
+            lines = wrap(para, f, (width or W - M * 2) - (28 if talk else 0))
             blocks.append((lines, f, talk))
             h += block_h(f, lines) + (22 if i else 0)
         if h <= room:
@@ -586,14 +587,14 @@ def _storybook(text: str, room: int):
     return blocks, h
 
 
-def _draw_storybook(d, blocks, y: int, theme, accent) -> int:
+def _draw_storybook(d, blocks, y: int, theme, accent, x: int = M) -> int:
     for i, (lines, f, talk) in enumerate(blocks):
         y += 22 if i else 0
         if talk:  # 대사: 왼쪽 색 막대 + 흰 굵은 글씨
-            d.rectangle((M, y + 6, M + 6, y + block_h(f, lines) - 8), fill=accent)
-            y = draw_lines(d, lines, f, M + 28, y, theme["fg"])
+            d.rectangle((x, y + 6, x + 6, y + block_h(f, lines) - 8), fill=accent)
+            y = draw_lines(d, lines, f, x + 28, y, theme["fg"])
         else:     # 나레이션: 회색
-            y = draw_lines(d, lines, f, M, y, theme["sub"])
+            y = draw_lines(d, lines, f, x, y, theme["sub"])
     return y
 
 
@@ -1534,45 +1535,64 @@ def render_toon_cover(post: Post, config: dict) -> Image.Image:
 
 
 # ── 역사 삽화 만화 장면 (type: scene / cover_style: scene) ──
-# 세로 삽화를 카드 전체에 깔고: 왼쪽 위 = 나레이션 상자(stage, 예: "1776년 3월, 경희궁"),
+# 세로 삽화를 깔고: 왼쪽 위 = 나레이션 상자(stage, 예: "1776년 3월, 경희궁"),
 # 그림 위 = 말풍선(대사, "대사1|대사2"), 아래 어두운 부분 = 큰 제목(title) + 설명(desc, “ 로 시작하는 줄은 대사).
-SCENE_TEXT_TOP = 0.66  # 이 아래는 글 자리 (그림 아래쪽이 어둡게 사라지는 구간)
+# 같은 내용을 인스타 캐러셀(1080x1350)과 유튜브 쇼츠·릴스(1080x1920) 두 판형으로 그린다.
+@dataclass
+class SceneLayout:
+    w: int
+    h: int
+    img_h: int          # 그림이 차지하는 높이 (캐러셀은 카드 전체, 쇼츠는 위쪽)
+    text_top: int       # 글이 시작할 수 있는 가장 위
+    text_bottom: int    # 글 아래 끝 (쇼츠는 아래 UI 를 피함)
+    x0: int
+    x1: int             # 글 오른쪽 끝 (쇼츠는 오른쪽 버튼 줄을 피함)
+    cap_y: int          # 나레이션 상자 위치 (쇼츠는 위 UI 아래)
+    head: int           # 장면 제목 글자 크기
+    cover_head: int     # 표지 제목 글자 크기
 
 
-def _scene_canvas(im: Image.Image | None, focus, accent, idx: int) -> Image.Image:
+CAROUSEL = SceneLayout(1080, 1350, 1350, int(1350 * 0.66), 1350 - 130, M, 1080 - M, 64, 60, 84)
+SHORTS = SceneLayout(1080, 1920, 1620, 1130, 1920 - 330, 64, 1080 - 150, 190, 64, 88)
+
+
+def _scene_canvas(im: Image.Image | None, focus, accent, idx: int, L: SceneLayout = CAROUSEL) -> Image.Image:
     if im is None:
-        return placeholder_bg((W, H), accent, THEMES["dark"], idx).convert("RGBA")
-    canvas = cover_crop(im, (W, H), focus).convert("RGBA")
-    canvas.alpha_composite(vgrad((W, H), (14, 12, 12), H * (SCENE_TEXT_TOP - 0.12), H * (SCENE_TEXT_TOP + 0.06), 0, 235))
-    canvas.alpha_composite(vgrad((W, H), (0, 0, 0), 0, 160, 90, 0))  # 위쪽 상자·말풍선이 잘 보이게 살짝
+        return placeholder_bg((L.w, L.h), accent, THEMES["dark"], idx).convert("RGBA")
+    art = cover_crop(im, (L.w, L.img_h), focus).convert("RGBA")
+    base = (14, 12, 12)
+    canvas = Image.new("RGBA", (L.w, L.h), base + (255,))
+    canvas.alpha_composite(art, (0, 0))
+    canvas.alpha_composite(vgrad((L.w, L.h), base, L.text_top - L.h * 0.09, L.text_top + L.h * 0.05, 0, 235))
+    canvas.alpha_composite(vgrad((L.w, L.h), (0, 0, 0), 0, L.cap_y + 100, 90, 0))  # 위쪽 상자·말풍선이 잘 보이게 살짝
     return canvas
 
 
-def _scene_caption(d, text: str):
+def _scene_caption(d, text: str, L: SceneLayout = CAROUSEL):
     """만화 나레이션 상자: 왼쪽 위 크림색 네모."""
     f = font(EB, 32)
-    lines = wrap(text, f, W - M * 2 - 60)
+    lines = wrap(text, f, L.x1 - L.x0 - 60)
     bw = max(_tw(f, ln) for ln in lines) + 52
     bh = block_h(f, lines) + 34
-    x0, y0 = M - 16, 64
+    x0, y0 = L.x0 - 16, L.cap_y
     d.rectangle((x0 + 8, y0 + 8, x0 + bw + 8, y0 + bh + 8), fill=(0, 0, 0))  # 그림자
     d.rectangle((x0, y0, x0 + bw, y0 + bh), fill=TOON_BOX, outline=TOON_INK, width=5)
     draw_lines(d, lines, f, x0 + 26, y0 + 17, TOON_INK)
     return y0 + bh
 
 
-def _scene_bubbles(canvas, bubble: str, pos: str, top: int):
+def _scene_bubbles(canvas, bubble: str, pos: str, top: int, L: SceneLayout = CAROUSEL):
     texts = [s.strip() for s in (bubble or "").split("|") if s.strip()]
     poss = (pos or "").split("|")
-    area0, area1 = top + 30, int(H * SCENE_TEXT_TOP) - 40
+    area0, area1 = top + 30, L.text_top - 40
     placed: list[tuple[int, int, int, int]] = []
     for k, text in enumerate(texts):
         p = (poss[k] if k < len(poss) else "").lower()
         right = "right" in p if ("right" in p or "left" in p) else k % 2 == 1
         b = toon_bubble(text, size=40, tail="left" if right else "right")
-        cx = W - M - b.width // 2 + 40 if right else M + b.width // 2 - 40
+        cx = L.x1 - b.width // 2 + 40 if right else L.x0 + b.width // 2 - 40
         if "center" in p:
-            cx = W // 2
+            cx = (L.x0 + L.x1) // 2
         ry = 0.0 if "top" in p else 0.75 if "bottom" in p else 0.4 if ("middle" in p or "center" in p) else (0.0 if k == 0 else 0.55)
         cy = area0 + b.height // 2 + (area1 - area0 - b.height) * ry
         pad = 34  # 말풍선 그림에는 꼬리용 여백이 있어, 실제 타원끼리 겹칠 때만 아래로 비킴
@@ -1586,49 +1606,94 @@ def _scene_bubbles(canvas, bubble: str, pos: str, top: int):
         paste_center(canvas, b, int(cx), int(cy))
 
 
-def _scene_text(d, head: str, body: str, accent, head_size: int, label: str = "", sub_accent: str = ""):
-    bottom = H - 130
-    room_top = int(H * SCENE_TEXT_TOP)
-    hf, hl = fit(head.replace("\\n", "\n"), EB, W - M * 2, 3, head_size, 44) if head else (None, [])
+def _scene_text(d, head: str, body: str, accent, head_size: int, label: str = "", sub_accent: str = "",
+                L: SceneLayout = CAROUSEL):
+    width = L.x1 - L.x0
+    hf, hl = fit(head.replace("\\n", "\n"), EB, width, 3, head_size, 44) if head else (None, [])
     sf = font(B, 36)
-    sl = wrap(sub_accent, sf, W - M * 2) if sub_accent else []
+    sl = wrap(sub_accent, sf, width) if sub_accent else []
     lab_h = 70 if label else 0
-    room = bottom - room_top - lab_h - (block_h(hf, hl) if hl else 0) - (block_h(sf, sl) + 20 if sl else 0) - 30
-    story = _storybook(body, max(room, 80)) if body else None
+    room = L.text_bottom - L.text_top - lab_h - (block_h(hf, hl) if hl else 0) - (block_h(sf, sl) + 20 if sl else 0) - 30
+    story = _storybook(body, max(room, 80), width, L.x0) if body else None
     h = lab_h + (block_h(hf, hl) if hl else 0) + (block_h(sf, sl) + 20 if sl else 0) + (30 + story[1] if story else 0)
-    y = max(room_top, bottom - h)
+    y = max(L.text_top, L.text_bottom - h)
     if label:
-        pill(d, M, y, label, font(EB, 26), accent, (15, 15, 15))
+        pill(d, L.x0, y, label, font(EB, 26), accent, (15, 15, 15))
         y += lab_h
     if hl:
-        y = draw_lines(d, hl, hf, M, y, (255, 255, 255))
+        y = draw_lines(d, hl, hf, L.x0, y, (255, 255, 255))
     if sl:
-        y = draw_lines(d, sl, sf, M, y + 20, accent)
+        y = draw_lines(d, sl, sf, L.x0, y + 20, accent)
     if story:
-        _draw_storybook(d, story[0], y + 30, THEMES["dark"], accent)
+        _draw_storybook(d, story[0], y + 30, THEMES["dark"], accent, L.x0)
 
 
-def render_scene(post: Post, item: Item, idx: int, total: int, config: dict) -> Image.Image:
+def render_scene(post: Post, item: Item, idx: int, total: int, config: dict, L: SceneLayout = CAROUSEL) -> Image.Image:
     accent = hex2rgb(config.get("labels", {}).get(post.label, "#FF4D4D"))
-    canvas = _scene_canvas(open_img(post.asset(item.image)), _focus_str(getattr(item, "focus", "")) or (0.5, 0.15), accent, idx)
+    canvas = _scene_canvas(open_img(post.asset(item.image)), _focus_str(getattr(item, "focus", "")) or (0.5, 0.15),
+                           accent, idx, L)
     d = ImageDraw.Draw(canvas)
-    top = _scene_caption(d, item.stage) if item.stage else 60
-    _scene_bubbles(canvas, item.bubble, item.bubble_pos, top)
-    _scene_text(d, item.title, item.desc, accent, 60)
-    footer(canvas, THEMES["dark"], config.get("brand", "SCREEN DAILY"), f"{idx + 1} / {total}")
+    top = _scene_caption(d, item.stage, L) if item.stage else L.cap_y
+    _scene_bubbles(canvas, item.bubble, item.bubble_pos, top, L)
+    _scene_text(d, item.title, item.desc, accent, L.head, L=L)
+    if L is CAROUSEL:
+        footer(canvas, THEMES["dark"], config.get("brand", "SCREEN DAILY"), f"{idx + 1} / {total}")
     return canvas.convert("RGB")
 
 
-def render_scene_cover(post: Post, config: dict) -> Image.Image:
+def render_scene_cover(post: Post, config: dict, L: SceneLayout = CAROUSEL) -> Image.Image:
     accent = hex2rgb(config.get("labels", {}).get(post.label, "#FF4D4D"))
     im = open_img(post.asset(post.cover_image)) if post.cover_image else None
-    canvas = _scene_canvas(im, _focus(post) if post.cover_focus else (0.5, 0.15), accent, 0)
+    canvas = _scene_canvas(im, _focus(post) if post.cover_focus else (0.5, 0.15), accent, 0, L)
     d = ImageDraw.Draw(canvas)
-    top = _scene_caption(d, post.alarm_sub) if post.alarm_sub else 60
-    _scene_bubbles(canvas, post.bubble, post.bubble_pos, top)
-    _scene_text(d, post.title, "", accent, 84, label=post.label_text or post.label, sub_accent=post.subtitle)
-    footer(canvas, THEMES["dark"], config.get("brand", "SCREEN DAILY"))
+    top = _scene_caption(d, post.alarm_sub, L) if post.alarm_sub else L.cap_y
+    _scene_bubbles(canvas, post.bubble, post.bubble_pos, top, L)
+    _scene_text(d, post.title, "", accent, L.cover_head, label=post.label_text or post.label, sub_accent=post.subtitle, L=L)
+    if L is CAROUSEL:
+        footer(canvas, THEMES["dark"], config.get("brand", "SCREEN DAILY"))
     return canvas.convert("RGB")
+
+
+def render_scene_outro(post: Post, config: dict, L: SceneLayout = SHORTS) -> Image.Image:
+    """쇼츠 마지막 장면: 질문 + 구독 유도 (가운데, UI 를 피한 자리)."""
+    accent = hex2rgb(config.get("labels", {}).get(post.label, "#FF4D4D"))
+    o = config.get("outro", {})
+    im = open_img(post.asset(post.cover_image)) if post.cover_image else None
+    canvas = Image.new("RGBA", (L.w, L.h), (14, 12, 12, 255))
+    if im:
+        bg = cover_crop(im, (L.w, L.h), (0.5, 0.3)).filter(ImageFilter.GaussianBlur(40)).convert("RGBA")
+        bg.alpha_composite(Image.new("RGBA", (L.w, L.h), (10, 8, 8, 200)))
+        canvas = bg
+    d = ImageDraw.Draw(canvas)
+    tf, tl = fit((post.outro_title or o.get("title", "")).replace("\\n", "\n"), EB, L.x1 - L.x0, 3, 96, 64)
+    y = 640
+    for ln in tl:
+        d.text((L.w / 2, y), ln, font=tf, fill=(255, 255, 255), anchor="ma")
+        y += line_h(tf)
+    q = post.outro_question or o.get("question", "")
+    if q:
+        qf = font(B, 42)
+        for ln in wrap(q, qf, L.x1 - L.x0):
+            d.text((L.w / 2, y + 50), ln, font=qf, fill=(220, 215, 210), anchor="ma")
+            y += line_h(qf)
+    cta = o.get("shorts_cta", "구독하고 다음 이야기 보기")
+    cf = font(EB, 44)
+    bw = _tw(cf, cta) + 110
+    y += 140
+    d.rounded_rectangle(((L.w - bw) / 2, y, (L.w + bw) / 2, y + 112), radius=56, fill=accent)
+    d.text((L.w / 2, y + 56), cta, font=cf, fill=(17, 17, 17), anchor="mm")
+    handle = (config.get("shorts") or {}).get("handle") or config.get("handle", "")  # 유튜브 핸들이 따로 있으면
+    d.text((L.w / 2, y + 170), handle, font=font(B, 38), fill=(235, 230, 225), anchor="ma")
+    return canvas.convert("RGB")
+
+
+def render_shorts(post: Post, config: dict) -> list[Image.Image]:
+    """유튜브 쇼츠·인스타 릴스용 9:16 프레임 (type: scene 게시물)."""
+    frames = [render_scene_cover(post, config, SHORTS)]
+    frames += [render_scene(post, it, i, 0, config, SHORTS) for i, it in enumerate(post.items, 1) if it.type == "scene"]
+    if post.outro:
+        frames.append(render_scene_outro(post, config, SHORTS))
+    return frames
 
 
 def _focus_str(s: str):
