@@ -110,6 +110,7 @@ class Post:
     recommend_title: str = ""  # 추천작 카드 제목
     shots: list = field(default_factory=list)   # format: shorts 의 그림·자막 (screendaily/shorts.py)
     youtube_title: str = ""
+    bgm_start: float = 0.0     # 배경음악을 몇 초부터 쓸지 (format: shorts)
     layout: str = ""           # letterbox = 위쪽 검은 칸 릴스 (format: reel 전용)
 
     @property
@@ -310,6 +311,7 @@ def load_post(slot_dir: Path, config: dict) -> Post:
         layout=str(raw.get("layout", "") or "").lower(),
         shots=list(raw.get("shots") or []),
         youtube_title=str(raw.get("youtube_title", "") or ""),
+        bgm_start=float(raw.get("bgm_start") or 0),
     )
 
     act = sources.get("actor", {})

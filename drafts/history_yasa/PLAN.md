@@ -81,7 +81,10 @@
 1. **금요일 오전 8시**: Claude 가 다음 편을 골라 사실 확인 → `drafts/history_shorts_NN_<이름>/` 에
    - `post.yml` (`format: shorts`, `channel: history`, `draft: true`, 자막 36개 안팎·약 80초, 그림 s01~s18 기준, 말풍선 위치는 비워 둠)
    - `PROMPT_SHEET.md`: **프롬프트 하나로 그림 두 장**(세로 2:3, 3x3, 9컷씩 = 18컷). 서동요 편 프롬프트 형식 그대로
-   를 만들어 커밋·푸시하고, 채팅에 GPT 프롬프트를 붙여 준다.
+   를 만들어 커밋·푸시하고, 채팅에 GPT 프롬프트와 Suno 프롬프트를 붙여 준다.
+   - `SUNO.md`: **Suno 배경음악 프롬프트**. 가사 없는 연주곡(Instrumental), Style of Music(영어, 국악기+시대 분위기), Exclude Styles,
+     가사 칸에는 영상 흐름(시간표)에 맞춘 구간 태그만, 제목. 예시 `drafts/history_ep02_seodong_shorts/SUNO.md`.
+     곡을 받으면 `bgm.mp3` 로 넣고 post.yml 에 `bgm: bgm.mp3` (앞부분을 건너뛰려면 `bgm_start: 초`).
    - `REVIEW.md`: **내용 검수표**. 자막·말풍선 한 줄마다 출처 원문 구절과 판정(원문 / 연출 / 수정)을 적고,
      표현·고증 체크(옛 지명·관직·호칭, 설화 vs 기록 구분, 연도·숫자, 복식)를 한다. 예시 `drafts/history_ep02_seodong_shorts/REVIEW.md`.
    - `python -m screendaily lint --drafts <폴더>`: 표현 목록(`data/history_terms.yml`)에 걸린 말, 검수표가 없거나 `- [ ]` 미완료 항목이 있으면 경고.

@@ -265,7 +265,8 @@ def build_shorts(post, config: dict, out: Path) -> float:
     bgm_rel = post.bgm or config.get("shorts", {}).get("bgm") or ""
     bgm = next((c for c in (post.dir / bgm_rel, Path(bgm_rel)) if bgm_rel and c.is_file()), None)
     if bgm:
-        cmd += ["-stream_loop", "-1", "-i", str(bgm)]
+        start = ["-ss", f"{post.bgm_start:.2f}"] if post.bgm_start else []
+        cmd += ["-stream_loop", "-1", *start, "-i", str(bgm)]
     else:
         cmd += ["-f", "lavfi", "-t", f"{length:.3f}", "-i", "anullsrc=r=44100:cl=stereo"]
 
