@@ -111,6 +111,7 @@ class Post:
     shots: list = field(default_factory=list)   # format: shorts 의 그림·자막 (screendaily/shorts.py)
     youtube_title: str = ""
     bgm_start: float = 0.0     # 배경음악을 몇 초부터 쓸지 (format: shorts)
+    waiting_images: list = field(default_factory=list)  # 아직 안 온 그림 (format: shorts)
     layout: str = ""           # letterbox = 위쪽 검은 칸 릴스 (format: reel 전용)
 
     @property
@@ -324,9 +325,9 @@ def load_post(slot_dir: Path, config: dict) -> Post:
     if fmt == "shorts":  # 유튜브 쇼츠 이야기 영상 (screendaily/shorts.py, 인스타 자동 업로드 안 함)
         if not post.shots:
             raise ValueError(f"[{slot_dir.name}] format: shorts 는 shots(그림과 자막)가 필요합니다")
-        for i, sh in enumerate(post.shots, 1):
-            if sh.get("image") and not (slot_dir / sh["image"]).is_file():
-                raise ValueError(f"[{slot_dir.name}] shots {i}번 그림이 없습니다: {sh['image']}")
+        # 그림은 사용자가 GPT 로 그려 오므로, 없으면 '그림 대기'로 두고 영상만 건너뛴다
+        post.waiting_images = [sh["image"] for sh in post.shots
+                               if sh.get("image") and not (slot_dir / sh["image"]).is_file()]
     elif not post.images:
         if not post.title:
             raise ValueError(f"[{slot_dir.name}] title 이 없습니다")

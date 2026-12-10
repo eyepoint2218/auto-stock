@@ -117,6 +117,8 @@ def lint_shorts(p: Post) -> list[str]:
             for k in ("text", "bubble"):
                 if EMOJI.search(str(b.get(k, "") or "")):
                     w.append(f"shots[{i}] 자막 {j} {k} 에 이모지가 있어요.")
+    if p.waiting_images:
+        w.append(f"그림 대기 중: {len(p.waiting_images)}장 없음 (GPT 로 그려 split-sheet 로 나누면 됨).")
     if total > 90:
         w.append(f"영상이 약 {total:.0f}초예요. 90초 안쪽이 끝까지 보기 좋아요.")
     if EMOJI.search(p.caption or ""):

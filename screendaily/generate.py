@@ -35,6 +35,8 @@ def generate(post: Post, config: dict, force: bool = False) -> list[Path]:
         shutil.rmtree(out)
     out.mkdir(parents=True)
 
+    if post.format == "shorts" and post.waiting_images:
+        raise RuntimeError(f"그림 대기 중 ({len(post.waiting_images)}장 없음: {post.waiting_images[0]} 등). 그림이 오면 만든다")
     if post.format == "shorts":  # 유튜브 쇼츠 이야기 영상
         import zipfile
         from .shorts import build_shorts, youtube_text

@@ -1,0 +1,102 @@
+# 역사야사그램 유튜브 쇼츠 2편: 선덕여왕 지기삼사 (format: shorts, 인스타 자동 업로드 안 함)
+# 화면·형식은 서동요 편(drafts/history_ep02_seodong_shorts/)과 같음. 자막 *강조* 는 노란 글씨.
+# 그림: PROMPT_SHEET.md 로 GPT 두 장(3x3) → split-sheet 로 img/s01~s18. 말풍선 위치(bubble_pos)는 그림이 오면 잡는다.
+# 배경음악: SUNO.md
+# 사실 근거: 『삼국유사』 권1 기이 '선덕왕 지기삼사(善德王知幾三事)', 『삼국사기』 신라본기 선덕왕 5년(636) 옥문지 기사
+# 내용 검수표: REVIEW.md (말풍선 대사 가운데 원문에 없는 말은 연출로 표시)
+publish_at: "2027-01-22 18:00"
+channel: history
+format: shorts
+draft: true
+title: "*선덕여왕*이\n미리 맞힌 3가지"
+youtube_title: "선덕여왕이 미리 맞힌 3가지 | 삼국유사 지기삼사"
+shots:
+  - image: img/s01.jpg
+    beats:
+      - text: "신라 첫 여왕, *선덕여왕*"
+      - text: "그녀는 앞일을\n*세 번* 맞혔다고 전해진다"
+  - image: img/s02.jpg
+    beats:
+      - text: "『삼국유사』에 실린\n'지기삼사' 이야기"
+  - image: img/s03.jpg
+    beats:
+      - text: "*첫 번째*, 당나라에서 온 선물"
+      - text: "당 태종이 보낸\n모란 그림과 씨앗"
+  - image: img/s04.jpg
+    beats:
+      - text: "그림을 본 여왕이 말한다"
+        bubble: "이 꽃은 향기가 없겠구나"
+  - image: img/s05.jpg
+    beats:
+      - text: "씨를 심어 꽃이 피자"
+      - text: "정말 *향기가 없었다*"
+        bubble: "정말 향이 없사옵니다!"
+  - image: img/s06.jpg
+    beats:
+      - text: "비결은 그림에 있었다"
+      - text: "꽃은 있는데\n*나비가 없다*"
+  - image: img/s07.jpg
+    beats:
+      - text: "짝 없는 여왕이라고\n당 황제가 *놀린* 것"
+  - image: img/s08.jpg
+    beats:
+      - text: "*두 번째*, 한겨울의 연못"
+      - text: "영묘사 옥문지에서\n개구리 떼가 며칠을 운다"
+  - image: img/s09.jpg
+    beats:
+      - text: "여왕이 급히 장수를 부른다"
+        bubble: "서쪽 여근곡으로 가라!"
+      - text: "군사 2천을 이끌고\n서쪽 *여근곡*으로"
+  - image: img/s10.jpg
+    beats:
+      - text: "그곳엔 정말\n*백제 군사 500명*이 숨어 있었다"
+  - image: img/s11.jpg
+    beats:
+      - text: "신라군이 모두 물리치고"
+      - text: "바위 뒤에 숨은\n백제 장수 *우소*까지 찾아낸다"
+  - image: img/s12.jpg
+    beats:
+      - text: "어떻게 알았을까"
+      - text: "개구리의 성난 모습은\n*병사*의 모습"
+      - text: "옥문은 여인, 여인은 음\n음의 색은 흰색"
+      - text: "흰색은 곧 *서쪽*"
+  - image: img/s13.jpg
+    beats:
+      - text: "*세 번째*, 아무 병도 없던 어느 날"
+      - text: "여왕이 자기가 죽을\n*날짜*를 말한다"
+        bubble: "그날 나를 도리천에 묻어라"
+  - image: img/s14.jpg
+    beats:
+      - text: "도리천이 어디냐 묻자"
+        bubble: "도리천이 어디옵니까?"
+      - text: "낭산 남쪽이라 답한다"
+  - image: img/s15.jpg
+    beats:
+      - text: "그리고 정말 그날\n여왕은 세상을 떠난다"
+  - image: img/s16.jpg
+    beats:
+      - text: "훗날 문무왕이\n왕릉 아래 *사천왕사*를 짓는다"
+      - text: "불경에서 사천왕천 위는\n바로 *도리천*"
+      - text: "여왕의 무덤이\n도리천이 된 것이다"
+  - image: img/s17.jpg
+    beats:
+      - text: "그런데 이상한 점"
+      - text: "실제 모란에는\n*향기가 있다*"
+  - image: img/s18.jpg
+    beats:
+      - text: "선덕여왕은 정말\n앞일을 내다봤을까?"
+      - text: "*진실은 무엇일까요?*"
+caption: |
+  신라 첫 여왕 선덕여왕이 앞일을 세 번 미리 알아맞혔다는 『삼국유사』 '지기삼사' 이야기예요.
+
+  당 태종이 보낸 모란 그림을 보고 향기가 없을 것을 알았고,
+  겨울 옥문지에서 개구리가 울자 서쪽 여근곡에 숨은 백제 군사를 찾아냈으며,
+  자신이 죽을 날과 묻힐 곳 '도리천'을 미리 말했다고 전해집니다.
+  옥문지 사건은 『삼국사기』에도 선덕왕 5년(636) 일로 실려 있어요.
+
+  그런데 실제 모란에는 향기가 있습니다.
+  여왕의 지혜를 보여 주려는 설화일까요, 아니면 정말 있었던 일일까요?
+
+  그림: AI 이미지 생성(ChatGPT)으로 그린 재구성 삽화
+  출처: 『삼국유사』 권1 기이 '선덕왕 지기삼사', 『삼국사기』 신라본기 선덕왕 5년
+hashtags: [선덕여왕, 삼국유사, 지기삼사, 한국사, 역사야사그램]
