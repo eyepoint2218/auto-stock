@@ -8,6 +8,7 @@ format: shorts
 draft: true
 title: "*홍길동전*이\n숨긴 2가지"
 youtube_title: "홍길동전이 숨긴 2가지 | 실록 속 강도 홍길동, 허균은 정말 작가일까"
+bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡
 video_name: "홍길동_실록속강도_허균작자논쟁"   # 영상 파일 이름 (인물·내용)
 shots:
   - image: img/s01.jpg
@@ -22,6 +23,7 @@ shots:
     beats:
       - text: "*분신술*로\n조선 팔도를 휘젓고"
         bubble: "나를 잡을 수\n있겠느냐!"
+        bubble_pos: "0.40,0.06>0.62,0.27"
   - image: img/s04.jpg
     beats:
       - text: "마침내 바다 건너\n*율도국*의 왕이 된다"
@@ -33,6 +35,7 @@ shots:
       - text: "『연산군일기』\n1500년 10월 22일"
       - text: "정승들이 왕에게 아뢴다"
         bubble: "강도 홍길동을 잡았다 하니\n기쁘옵니다!"
+        bubble_pos: "0.38,0.12>0.16,0.42"
   - image: img/s07.jpg
     beats:
       - text: "실록 속 홍길동은\n의적이 아닌 *강도*"
@@ -42,37 +45,39 @@ shots:
   - image: img/s09.jpg
     beats:
       - text: "*대낮*에 무리를 이끌고\n관아를 드나들었다"
-  - image: img/s10.jpg
-    beats:
       - text: "그를 도운 벼슬아치\n*엄귀손*까지 붙잡힌다"
-  - image: img/s11.jpg
+  - image: img/s07.jpg   # 같은 그림 다시 (GPT 2장에서 엄귀손·빈 감옥 컷이 빠짐)
     beats:
       - text: "그런데 홍길동이 받은 벌은\n실록 어디에도 *없다*"
-  - image: img/s12.jpg
+  - image: img/s10.jpg
     beats:
       - text: "*두 번째* 비밀"
       - text: "이 소설을 쓴 사람은\n정말 *허균*일까?"
-  - image: img/s13.jpg
+  - image: img/s11.jpg
     beats:
       - text: "근거는 『택당집』 속\n*단 한 줄*"
       - text: "허균이 『수호전』을 본떠\n홍길동전을 지었다"
-  - image: img/s14.jpg
+  - image: img/s12.jpg
     beats:
       - text: "허균은 역적으로 몰려\n처형된 인물"
       - text: "그런데 죄목 어디에도\n*홍길동전*은 없다"
-  - image: img/s15.jpg
+  - image: img/s13.jpg
     beats:
       - text: "지금 남은 홍길동전은\n모두 *19세기* 이후의 책"
-  - image: img/s16.jpg
+  - image: img/s14.jpg
     beats:
       - text: "그 안엔 허균보다 한참 뒤\n숙종 때 도적 *장길산*이 나온다"
-      - text: "*최초의 한글소설*이란 말은\n1930년대에 굳어졌다"
   - image: img/s17.jpg
     beats:
+      - text: "*최초의 한글소설*이란 말은\n1930년대에 굳어졌다"
+  - image: img/s15.jpg
+    beats:
       - text: "실록 속 강도와\n누가 썼는지 모를 소설"
-  - image: img/s18.jpg
+  - image: img/s16.jpg
     beats:
       - text: "홍길동은 의적이었을까,\n강도였을까?"
+  - image: img/s18.jpg
+    beats:
       - text: "*진실은 무엇일까요?*"
 caption: |
   아버지를 아버지라 부르지 못한 의적 홍길동, 그런데 실록에는 진짜 '강도 홍길동'이 나와요.
