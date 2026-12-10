@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "*선덕여왕*이\n미리 맞힌 3가지"
 youtube_title: "선덕여왕이 미리 맞힌 3가지 | 삼국유사 지기삼사"
+video_name: "선덕여왕_지기삼사_세가지예언"   # 영상 파일 이름 (인물·내용)
 shots:
   - image: img/s01.jpg
     beats:

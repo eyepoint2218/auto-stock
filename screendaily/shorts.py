@@ -5,7 +5,7 @@
 
   화면: 위쪽 검은 띠에 고정 제목 → 그림(천천히 확대) → 그림 아래쪽에 자막 한두 줄
   말풍선: 그 자막이 나오는 동안만, 꼬리가 말하는 사람을 가리킴 (bubble_pos "말풍선x,y>입x,y")
-  결과: out/shorts.mp4, out/frames/NN.jpg(자막별 미리보기), out/subtitles.srt, out/script.txt,
+  결과: out/<video_name>.mp4 (인물·내용 이름), out/frames/NN.jpg(자막별 미리보기), out/subtitles.srt, out/script.txt,
         out/youtube.txt(제목·설명), out/<이름>.zip
 
 post.yml 예:
@@ -308,10 +308,18 @@ def build_shorts(post, config: dict, out: Path) -> float:
     cmd += ["-filter_complex_script", str(script), "-map", f"[{last}]", "-map", "[aout]",
             "-t", f"{length:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
             "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart",
-            str(out / "shorts.mp4")]
+            str(out / video_file(post))]
     subprocess.run(cmd, check=True)
     shutil.rmtree(work)
     return length
+
+
+def video_file(post) -> str:
+    """쇼츠 영상 파일 이름: video_name, 없으면 유튜브 제목('|' 앞) 또는 위쪽 제목에서 만든다."""
+    name = post.video_name or (post.youtube_title.split("|")[0] if post.youtube_title else plain(post.title))
+    name = re.sub(r'[\\/:*?"<>|\n]+', " ", name).strip()
+    name = re.sub(r"\s+", "_", name)
+    return (name or "shorts") + ".mp4"
 
 
 def youtube_text(post, config) -> str:

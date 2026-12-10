@@ -14,6 +14,7 @@ format: shorts
 draft: true
 title: "가짜 소문 하나로\n*공주*와 결혼한 남자"
 youtube_title: "가짜 소문 하나로 공주와 결혼한 남자 | 삼국유사 서동요"
+video_name: "서동과_선화공주_서동요"   # 영상 파일 이름 (인물·내용)
 shots:
   - image: img/s01.jpg
     beats:
