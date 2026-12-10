@@ -1569,8 +1569,10 @@ def crop_mapper(src_size, target, centering):
     return lambda fx, fy: ((fx * w - left) * s, (fy * h - top) * s)
 
 
-def draw_speech(canvas: Image.Image, text: str, center, speaker, size: int = 40, max_tail: int = 120):
-    """말풍선: 타원 + 말하는 사람(speaker) 쪽으로 뻗는 꼬리."""
+def draw_speech(canvas: Image.Image, text: str, center, speaker, size: int = 40, max_tail: int = 120,
+                pull: bool = False):
+    """말풍선: 타원 + 말하는 사람(speaker) 쪽으로 뻗는 꼬리.
+    pull: 꼬리가 말하는 사람에게 닿지 않을 만큼 멀면 풍선을 그쪽으로 당긴다."""
     import math
     f = font(B, size)
     lines = wrap(text, f, 380)
@@ -1586,6 +1588,11 @@ def draw_speech(canvas: Image.Image, text: str, center, speaker, size: int = 40,
 
     e = edge(ang)
     dist = math.hypot(sx - e[0], sy - e[1])
+    if pull and dist - 30 > max_tail:
+        move = dist - 30 - max_tail
+        cx, cy = cx + move * math.cos(ang), cy + move * math.sin(ang)
+        e = edge(ang)
+        dist = math.hypot(sx - e[0], sy - e[1])
     tail = max(30.0, min(max_tail, dist - 30))
     tip = (e[0] + tail * math.cos(ang), e[1] + tail * math.sin(ang))
     spread = 0.16 if ew > eh * 1.6 else 0.22

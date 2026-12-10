@@ -22,12 +22,12 @@ shots:
     beats:
       - text: "공길이 먼저\n왕을 *치켜세운다*"
         bubble: "전하는 요순 같은\n임금이옵고"
-        bubble_pos: "0.32,0.08>0.28,0.36"
+        bubble_pos: "0.28,0.28>0.20,0.38"
   - image: img/s04.jpg
     beats:
       - text: "요임금·순임금은\n전설 속 *성군*"
         bubble: "저는 고요 같은\n신하이옵니다"
-        bubble_pos: "0.68,0.40>0.45,0.48"
+        bubble_pos: "0.70,0.38>0.44,0.43"
       - text: "고요는 그 곁에서\n바른 법을 세운 신하"
   - image: img/s05.jpg
     beats:
@@ -45,7 +45,7 @@ shots:
     beats:
       - text: "왕은 그 말이\n*불경*에 가깝다고 여겼다"
         bubble: "감히 과인을!"
-        bubble_pos: "0.25,0.10>0.52,0.30"
+        bubble_pos: "0.28,0.33>0.59,0.36"
   - image: img/s10.jpg
     beats:
       - text: "공길은 *곤장*을 맞고"
