@@ -1556,6 +1556,54 @@ CAROUSEL = SceneLayout(1080, 1350, 1350, int(1350 * 0.66), 1350 - 130, M, 1080 -
 SHORTS = SceneLayout(1080, 1920, 1620, 1130, 1920 - 330, 64, 1080 - 150, 190, 64, 88)
 
 
+def crop_mapper(src_size, target, centering):
+    """cover_crop(ImageOps.fit) 와 같은 방식으로, 원본 그림의 비율 좌표(0~1) → 잘라 낸 화면 좌표."""
+    w, h = src_size
+    tw, th = target
+    if w / h > tw / th:
+        cw, ch = h * tw / th, h
+    else:
+        cw, ch = w, w * th / tw
+    left, top = (w - cw) * centering[0], (h - ch) * centering[1]
+    s = tw / cw
+    return lambda fx, fy: ((fx * w - left) * s, (fy * h - top) * s)
+
+
+def draw_speech(canvas: Image.Image, text: str, center, speaker, size: int = 40, max_tail: int = 120):
+    """말풍선: 타원 + 말하는 사람(speaker) 쪽으로 뻗는 꼬리."""
+    import math
+    f = font(B, size)
+    lines = wrap(text, f, 380)
+    tw = max(_tw(f, ln) for ln in lines)
+    th = block_h(f, lines)
+    ew, eh = tw * 1.42 + 70, th * 1.5 + 70
+    cx, cy = center
+    sx, sy = speaker
+    ang = math.atan2(sy - cy, sx - cx)
+
+    def edge(a, shrink=0.0):
+        return (cx + (ew / 2 - shrink) * math.cos(a), cy + (eh / 2 - shrink) * math.sin(a))
+
+    e = edge(ang)
+    dist = math.hypot(sx - e[0], sy - e[1])
+    tail = max(30.0, min(max_tail, dist - 30))
+    tip = (e[0] + tail * math.cos(ang), e[1] + tail * math.sin(ang))
+    spread = 0.16 if ew > eh * 1.6 else 0.22
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.polygon([edge(ang - spread, 18), edge(ang + spread, 18), tip], fill=TOON_INK)
+    d.ellipse((cx - ew / 2, cy - eh / 2, cx + ew / 2, cy + eh / 2), fill=TOON_INK)
+    d.ellipse((cx - ew / 2 + 5, cy - eh / 2 + 5, cx + ew / 2 - 5, cy + eh / 2 - 5), fill=(255, 255, 255))
+    inner_tip = (e[0] + (tail - 11) * math.cos(ang), e[1] + (tail - 11) * math.sin(ang))
+    d.polygon([edge(ang - spread * 0.62, 26), edge(ang + spread * 0.62, 26), inner_tip], fill=(255, 255, 255))
+    y = cy - th / 2
+    for ln in lines:
+        d.text((cx, y), ln, font=f, fill=TOON_INK, anchor="ma")
+        y += line_h(f)
+    canvas.alpha_composite(layer)
+    return (cx - ew / 2, cy - eh / 2, cx + ew / 2, cy + eh / 2)
+
+
 def _scene_canvas(im: Image.Image | None, focus, accent, idx: int, L: SceneLayout = CAROUSEL) -> Image.Image:
     if im is None:
         return placeholder_bg((L.w, L.h), accent, THEMES["dark"], idx).convert("RGBA")
@@ -1581,13 +1629,35 @@ def _scene_caption(d, text: str, L: SceneLayout = CAROUSEL):
     return y0 + bh
 
 
-def _scene_bubbles(canvas, bubble: str, pos: str, top: int, L: SceneLayout = CAROUSEL):
+def _parse_point(s: str):
+    try:
+        x, y = (float(v) for v in s.split(","))
+        return x, y
+    except ValueError:
+        return None
+
+
+def _scene_bubbles(canvas, bubble: str, pos: str, top: int, L: SceneLayout = CAROUSEL, mapper=None):
+    """bubble_pos 항목마다:
+    - "0.42,0.10>0.28,0.22": 말풍선 가운데 > 말하는 사람 입 (원본 그림 비율 좌표). 꼬리가 그 사람을 가리킨다.
+      캐러셀·쇼츠 판형이 달라도 같은 그림 좌표라 둘 다 맞는다.
+    - left-top / right-middle 같은 낱말: 대략 위치 (예전 방식)"""
     texts = [s.strip() for s in (bubble or "").split("|") if s.strip()]
     poss = (pos or "").split("|")
     area0, area1 = top + 30, L.text_top - 40
     placed: list[tuple[int, int, int, int]] = []
     for k, text in enumerate(texts):
-        p = (poss[k] if k < len(poss) else "").lower()
+        p = (poss[k] if k < len(poss) else "").lower().strip()
+        if ">" in p and mapper:
+            bc, sp = (_parse_point(v) for v in p.split(">", 1))
+            if bc and sp:
+                cx, cy = mapper(*bc)
+                sx, sy = mapper(*sp)
+                half_h = 55 + 25 * (len(wrap(text, font(B, 40), 380)) - 1)
+                cy = min(max(cy, area0 + half_h), area1 - half_h)  # 나레이션 상자 아래, 글 자리 위
+                cx = min(max(cx, 230), L.w - 230)
+                placed.append(draw_speech(canvas, text, (cx, cy), (sx, sy)))
+                continue
         right = "right" in p if ("right" in p or "left" in p) else k % 2 == 1
         b = toon_bubble(text, size=40, tail="left" if right else "right")
         cx = L.x1 - b.width // 2 + 40 if right else L.x0 + b.width // 2 - 40
@@ -1630,11 +1700,12 @@ def _scene_text(d, head: str, body: str, accent, head_size: int, label: str = ""
 
 def render_scene(post: Post, item: Item, idx: int, total: int, config: dict, L: SceneLayout = CAROUSEL) -> Image.Image:
     accent = hex2rgb(config.get("labels", {}).get(post.label, "#FF4D4D"))
-    canvas = _scene_canvas(open_img(post.asset(item.image)), _focus_str(getattr(item, "focus", "")) or (0.5, 0.15),
-                           accent, idx, L)
+    im = open_img(post.asset(item.image))
+    focus = _focus_str(getattr(item, "focus", "")) or (0.5, 0.15)
+    canvas = _scene_canvas(im, focus, accent, idx, L)
     d = ImageDraw.Draw(canvas)
     top = _scene_caption(d, item.stage, L) if item.stage else L.cap_y
-    _scene_bubbles(canvas, item.bubble, item.bubble_pos, top, L)
+    _scene_bubbles(canvas, item.bubble, item.bubble_pos, top, L, crop_mapper(im.size, (L.w, L.img_h), focus) if im else None)
     _scene_text(d, item.title, item.desc, accent, L.head, L=L)
     if L is CAROUSEL:
         footer(canvas, THEMES["dark"], config.get("brand", "SCREEN DAILY"), f"{idx + 1} / {total}")
@@ -1644,10 +1715,11 @@ def render_scene(post: Post, item: Item, idx: int, total: int, config: dict, L: 
 def render_scene_cover(post: Post, config: dict, L: SceneLayout = CAROUSEL) -> Image.Image:
     accent = hex2rgb(config.get("labels", {}).get(post.label, "#FF4D4D"))
     im = open_img(post.asset(post.cover_image)) if post.cover_image else None
-    canvas = _scene_canvas(im, _focus(post) if post.cover_focus else (0.5, 0.15), accent, 0, L)
+    focus = _focus(post) if post.cover_focus else (0.5, 0.15)
+    canvas = _scene_canvas(im, focus, accent, 0, L)
     d = ImageDraw.Draw(canvas)
     top = _scene_caption(d, post.alarm_sub, L) if post.alarm_sub else L.cap_y
-    _scene_bubbles(canvas, post.bubble, post.bubble_pos, top, L)
+    _scene_bubbles(canvas, post.bubble, post.bubble_pos, top, L, crop_mapper(im.size, (L.w, L.img_h), focus) if im else None)
     _scene_text(d, post.title, "", accent, L.cover_head, label=post.label_text or post.label, sub_accent=post.subtitle, L=L)
     if L is CAROUSEL:
         footer(canvas, THEMES["dark"], config.get("brand", "SCREEN DAILY"))
