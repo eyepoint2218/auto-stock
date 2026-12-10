@@ -14,8 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.dailian.co.kr/news/view/1724322/
-cover_candidates: true
+cover_image: img/cover.jpg   # 데일리안 기사 게재 공식 홍보 포스터(cdnimage.dailian.co.kr news_1796686273044_1724322_m_1.jpg), 버거 2종, 사람 얼굴 없음
 theme: dark
 title: "노브랜드 버거\n맥앤치즈 사면\n감자·음료 무료"
 items:
