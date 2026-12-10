@@ -9,10 +9,10 @@
 #   15일까지 노브랜드 버거 앱 쿠폰으로 맥앤치즈 2종 구매 시 감자튀김·음료 무료 제공(세트업),
 #   20일까지 NBB 앱 신규 가입 후 맥앤치즈 세트 구매 선착순 1,000명 포스텔러 8,000원 상당 쿠폰.
 # 미확인(카드에 쓰지 않음): 쿠폰 시작일(출시일 12/8 추정이라 카드엔 '지금~12/15'), 1인 사용 횟수, 참여 매장·배달 적용 여부
-publish_at: "2026-12-12 06:00"
+publish_at: "2026-12-11 05:45"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # 데일리안 기사 게재 공식 홍보 포스터(cdnimage.dailian.co.kr news_1796686273044_1724322_m_1.jpg), 버거 2종, 사람 얼굴 없음
 theme: dark
