@@ -43,6 +43,8 @@ SUB_FONT = BLACK
 HL = (255, 214, 10)          # *강조* 글자색
 FPS = 30
 XFADE = 0.35
+VOICE_XFADE = 0.7           # 더빙 영상: 장면 사이 페이드를 길게
+VOICE_SHOT_HOLD = 0.5       # 더빙 영상: 장면이 바뀌기 전 그림을 조금 더 보여 준다
 ZOOM = 0.04
 
 
@@ -266,13 +268,17 @@ def build_shorts(post, config: dict, out: Path) -> float:
         bg.save(bp, quality=94)
         shot_files.append(bp)
         total = 0.0
-        for beat in shot.get("beats") or []:
+        blist = shot.get("beats") or []
+        for bi, beat in enumerate(blist):
             sec = beat_seconds(beat)
             if post.voice:  # 더빙: 읽는 시간에 맞춘다
-                from .voice import PAD, beat_clips
+                from .voice import PAD, beat_clips, continues
                 parts, said = beat_clips(post, beat)
                 voice_parts += [(p, t + total + at) for p, at in parts]
-                sec = round(max(1.2, said + PAD), 2) if not beat.get("sec") else sec
+                link = continues(beat)  # 쉼표로 끝나면 다음 문장과 이어 읽는다
+                sec = round(max(1.2, said + (0.2 if link else PAD)), 2) if not beat.get("sec") else sec
+                if bi == len(blist) - 1 and not link:
+                    sec += VOICE_SHOT_HOLD
             lay = beat_layer(post, shot, beat)
             n += 1
             lp = work / f"beat{n:03d}.png"
@@ -339,10 +345,11 @@ def build_shorts(post, config: dict, out: Path) -> float:
     else:
         vi_pending = []
 
+    xf = VOICE_XFADE if voice_parts else XFADE
     parts = []
     ns = len(shot_files)
     for i, d in enumerate(shot_durs):
-        dur = d + (XFADE if i < ns - 1 else 0)
+        dur = d + (xf if i < ns - 1 else 0)
         nf = int(round(dur * FPS))
         parts.append(
             f"[{i}:v]scale={W * 2}:{IMG_H * 2},"
@@ -351,7 +358,7 @@ def build_shorts(post, config: dict, out: Path) -> float:
     last, off = "s0", 0.0
     for i in range(1, ns):
         off += shot_durs[i - 1]
-        parts.append(f"[{last}][s{i}]xfade=transition=fade:duration={XFADE}:offset={off - XFADE:.3f}[x{i}]")
+        parts.append(f"[{last}][s{i}]xfade=transition=fade:duration={xf}:offset={off - xf:.3f}[x{i}]")
         last = f"x{i}"
     ti = ns
     parts.append(f"[{last}]pad={W}:{H}:0:{TOP}:black,trim=0:{length:.3f}[bg]")
@@ -384,10 +391,10 @@ def build_shorts(post, config: dict, out: Path) -> float:
     else:
         parts.append(f"[{ai}:a]anull[{music}]")
     if vi is not None:  # 목소리가 나올 때 배경음악을 더 낮춘다 (사이드체인)
-        parts.append(f"[{vi}:a]volume=1.6,asplit=2[vsc][vmix]")
+        parts.append(f"[{vi}:a]asplit=2[vsc][vmix]")
         parts.append(f"[{music}]aformat=channel_layouts=stereo,aresample=44100[mu]")
         parts.append("[mu][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck]")
-        parts.append("[duck][vmix]amix=inputs=2:normalize=0:duration=longest[aout]")
+        parts.append("[duck][vmix]amix=inputs=2:normalize=0:duration=longest,volume=1.4,alimiter=limit=0.89:level=false[aout]")
     script = work / "filter.txt"
     script.write_text(";\n".join(parts))
     cmd += ["-filter_complex_script", str(script), "-map", f"[{last}]", "-map", "[aout]",

@@ -23,6 +23,11 @@ GAP = 0.25        # 자막 읽기와 말풍선 대사 사이
 PAD = 0.6         # 한 자막이 끝나고 다음 자막까지 (문장 끝 쉼)
 
 
+def continues(beat: dict) -> bool:
+    """읽는 문장이 쉼표로 끝나 다음 자막과 이어 읽는가 (말풍선 대사가 뒤에 오면 아님)."""
+    return say_text(beat.get("say") or beat.get("text", "")).endswith(",") and not beat.get("bubble")
+
+
 def say_text(text: str) -> str:
     """화면 글자 → 읽을 글자 (*강조*·줄바꿈 정리)."""
     t = re.sub(r"\*", "", str(text)).replace("\n", " ")
