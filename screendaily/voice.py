@@ -20,13 +20,16 @@ from pathlib import Path
 
 DEFAULT = "ko-KR-InJoonNeural"
 GAP = 0.25        # 자막 읽기와 말풍선 대사 사이
-PAD = 0.35        # 한 자막이 끝나고 다음 자막까지
+PAD = 0.6         # 한 자막이 끝나고 다음 자막까지 (문장 끝 쉼)
 
 
 def say_text(text: str) -> str:
     """화면 글자 → 읽을 글자 (*강조*·줄바꿈 정리)."""
     t = re.sub(r"\*", "", str(text)).replace("\n", " ")
-    return re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\s+", " ", t).strip()
+    if t and t[-1] not in ".?!…,~":  # 문장 끝 억양이 올라가지 않게 마침표
+        t += "."
+    return t
 
 
 def duration(path: Path) -> float:
