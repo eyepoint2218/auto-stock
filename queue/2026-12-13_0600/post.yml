@@ -12,10 +12,10 @@
 #   라이브: 14일 20시 던킨 글레이즈드 e쿠폰(정가 1,900원) 100원 한정, 21일 19시 멕시카나·20시 파스쿠찌.
 #   공식 배너(뉴스핌 기사 게재)에 기간 12.11 - 12.31 표기.
 # 미확인(카드에 쓰지 않음): 상품별 가격·수량·1인 구매 한도, BBQ·멕시카나 할인율
-publish_at: "2026-12-13 06:00"
+publish_at: "2026-12-12 06:22"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # 11번가 공식 'E-COUPON HOT DEAL' 홍보 배너(뉴스핌 12/11 기사 게재, 기간 12.11-12.31 표기), 케이크·라떼, 사람 없음
 theme: dark
