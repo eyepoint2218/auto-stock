@@ -2,7 +2,7 @@
 # 반전: 사랑 때문에 북을 찢은 공주 → 아버지 손에 죽고, 같은 해 겨울 호동도 스스로 목숨을 끊는다
 #       → 원문에는 "처음부터 낙랑을 치려고 혼인을 청했다"는 다른 이야기도 함께 적혀 있다 → 사랑이었을까, 계략이었을까
 # 출처: 『삼국사기』 권14 고구려본기 대무신왕 15년(32) 4월·11월, 20년(37). 말풍선 말투는 원문 뜻을 살린 연출.
-# 그림: PROMPT_SHEET.md 로 GPT 두 장(3x3) → split-sheet 로 img/s01~s18. 말풍선 위치(bubble_pos)는 그림이 오면 잡는다.
+# 그림: PROMPT_SHEET.md 로 GPT 두 장(3x3) → split-sheet 로 img/s01~s18.
 # 배경음악: SUNO.md / 내용·텍스트 검수표: REVIEW.md
 publish_at: "2027-02-19 18:00"
 channel: history
@@ -11,6 +11,7 @@ draft: true
 title: "사랑 때문에\n*북*을 찢은 공주"
 youtube_title: "사랑 때문에 북을 찢은 공주 | 삼국사기 호동왕자와 낙랑공주"
 video_name: "호동왕자_낙랑공주_스스로우는북"   # 영상 파일 이름 (인물·내용)
+bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (호동왕자낭랑공주.m4a, 182초)
 shots:
   - image: img/s01.jpg
     beats:
@@ -22,7 +23,8 @@ shots:
   - image: img/s03.jpg
     beats:
       - text: "최리가 호동을 알아본다"
-        bubble: "그대는 북쪽 나라\n신왕의 아들이 아닌가?"
+        bubble: "그대, 신왕의\n아들이 아닌가?"
+        bubble_pos: "0.58,0.50>0.33,0.38"
   - image: img/s04.jpg
     beats:
       - text: "최리는 호동을 데려가\n*딸과 혼인*시킨다"
@@ -33,7 +35,8 @@ shots:
   - image: img/s06.jpg
     beats:
       - text: "고구려로 돌아온 호동이\n아내에게 몰래 사람을 보낸다"
-        bubble: "북과 뿔피리를 부수면\n예를 갖춰 맞으리다"
+        bubble: "북을 부수면\n맞이하리다"
+        bubble_pos: "0.60,0.11>0.34,0.50"
   - image: img/s07.jpg
     beats:
       - text: "부수지 않으면\n*맞이하지 않겠다*는 말"
@@ -59,12 +62,14 @@ shots:
   - image: img/s14.jpg
     beats:
       - text: "왕비가 왕에게\n호동을 *모함*한다"
-        bubble: "호동이 저를\n예로 대하지 않습니다"
+        bubble: "호동이 저를\n무례히 대합니다"
+        bubble_pos: "0.40,0.10>0.15,0.40"
       - text: "호동이 태자 자리를\n빼앗을까 두려웠던 것"
   - image: img/s15.jpg
     beats:
       - text: "왜 해명하지 않느냐는 말에\n호동이 답한다"
-        bubble: "어머니의 허물을\n드러낼 수는 없다"
+        bubble: "어머니의 허물을\n밝힐 수 없다"
+        bubble_pos: "0.50,0.47>0.70,0.34"
   - image: img/s16.jpg
     beats:
       - text: "호동은 *스스로 목숨을 끊는다*"
