@@ -1,0 +1,110 @@
+"""쇼츠 목소리 더빙 (format: shorts, post.yml 의 voice:).
+
+    voice:
+      name: ko-KR-InJoonNeural      # 나레이션 목소리 (Edge 음성: InJoon 남 / SunHi 여 / HyunsuMultilingual 남)
+      rate: "+0%"                   # 말 빠르기
+      bubble: ko-KR-HyunsuMultilingualNeural   # 말풍선 대사 목소리 (없으면 나레이션 목소리)
+
+자막(text)을 읽고, 말풍선(bubble)이 있으면 이어서 대사를 읽는다. 한 자막이 화면에 머무는 시간은
+읽는 시간에 맞춘다. 만든 음성은 게시물 폴더 voice/ 에 글자·목소리별 파일로 저장해 커밋해 두면,
+다음 렌더(미리보기 워크플로 포함)에서는 다시 만들지 않는다.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+DEFAULT = "ko-KR-InJoonNeural"
+GAP = 0.25        # 자막 읽기와 말풍선 대사 사이
+PAD = 0.35        # 한 자막이 끝나고 다음 자막까지
+
+
+def say_text(text: str) -> str:
+    """화면 글자 → 읽을 글자 (*강조*·줄바꿈 정리)."""
+    t = re.sub(r"\*", "", str(text)).replace("\n", " ")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out or 0)
+
+
+def speech_span(path: Path) -> tuple[float, float]:
+    """앞뒤 무음을 뺀 말소리 구간 (시작, 끝) 초."""
+    total = duration(path)
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "silencedetect=n=-40dB:d=0.08",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", log)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", log)]
+    a = ends[0] if starts and starts[0] < 0.01 and ends else 0.0
+    b = starts[-1] if starts and starts[-1] > a and (len(ends) < len(starts) or ends[-1] >= total - 0.05) else total
+    return max(0.0, a - 0.05), min(total, b + 0.08)
+
+
+def clip(post, text: str, voice: str, rate: str) -> Path:
+    """text 를 읽은 mp3 (없으면 만든다)."""
+    key = hashlib.sha1(f"{voice}|{rate}|{text}".encode()).hexdigest()[:12]
+    d = post.dir / "voice"
+    d.mkdir(exist_ok=True)
+    p = d / f"{key}.mp3"
+    if p.is_file() and p.stat().st_size > 0:
+        return p
+    exe = shutil.which("edge-tts")
+    if not exe:
+        raise RuntimeError("목소리 파일이 없고 edge-tts 도 없어요: pip install edge-tts 후 다시 만드세요")
+    cmd = [exe, "--voice", voice, f"--rate={rate}", "--text", text, "--write-media", str(p)]
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    if proxy:
+        cmd += ["--proxy", proxy]
+    env = dict(os.environ)
+    if Path("/root/.ccr/ca-bundle.crt").is_file():
+        env.setdefault("SSL_CERT_FILE", "/root/.ccr/ca-bundle.crt")
+    r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=120)
+    if r.returncode or not p.is_file() or p.stat().st_size == 0:
+        p.unlink(missing_ok=True)
+        raise RuntimeError(f"목소리 만들기 실패: {text[:20]}… {r.stderr.strip()[-200:]}")
+    return p
+
+
+def beat_clips(post, beat: dict) -> tuple[list[tuple[Path, float]], float]:
+    """자막 한 개의 음성 조각들 [(파일, 이 자막 시작부터 몇 초 뒤)] 과 읽는 데 걸리는 시간."""
+    cfg = post.voice or {}
+    name = cfg.get("name") or DEFAULT
+    rate = str(cfg.get("rate") or "+0%")
+    parts, t = [], 0.0
+    text = say_text(beat.get("say") or beat.get("text", ""))
+    if text:
+        p = clip(post, text, name, rate)
+        a, b = speech_span(p)
+        parts.append((p, t - a))   # 앞 무음만큼 당겨서 바로 말이 나오게
+        t += b - a
+    if beat.get("bubble") and beat.get("say_bubble", True):
+        p = clip(post, say_text(beat["bubble"]), cfg.get("bubble") or name, rate)
+        a, b = speech_span(p)
+        t += GAP if parts else 0
+        parts.append((p, t - a))
+        t += b - a
+    return parts, t
+
+
+def mix_track(parts: list[tuple[Path, float]], length: float, out: Path) -> Path:
+    """[(파일, 시작 초)] 를 한 줄 음성 트랙(wav)으로."""
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    flt = []
+    for i, (p, at) in enumerate(parts):
+        cmd += ["-i", str(p)]
+        ms = max(0, int(round(at * 1000)))
+        flt.append(f"[{i}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={ms}|{ms}[v{i}]")
+    flt.append("".join(f"[v{i}]" for i in range(len(parts)))
+               + f"amix=inputs={len(parts)}:normalize=0:duration=longest,apad,atrim=0:{length:.3f}[out]")
+    script = out.with_suffix(".txt")
+    script.write_text(";\n".join(flt))
+    cmd += ["-filter_complex_script", str(script), "-map", "[out]", "-ar", "44100", str(out)]
+    subprocess.run(cmd, check=True)
+    return out

@@ -257,6 +257,7 @@ def build_shorts(post, config: dict, out: Path) -> float:
     title.save(work / "title.png")
 
     shot_files, shot_durs, beats = [], [], []  # beats: (start, end, png, text)
+    voice_parts = []  # 더빙 조각 (파일, 시작 초)
     t = 0.0
     n = 0
     for si, shot in enumerate(shots):
@@ -267,6 +268,11 @@ def build_shorts(post, config: dict, out: Path) -> float:
         total = 0.0
         for beat in shot.get("beats") or []:
             sec = beat_seconds(beat)
+            if post.voice:  # 더빙: 읽는 시간에 맞춘다
+                from .voice import PAD, beat_clips
+                parts, said = beat_clips(post, beat)
+                voice_parts += [(p, t + total + at) for p, at in parts]
+                sec = round(max(1.2, said + PAD), 2) if not beat.get("sec") else sec
             lay = beat_layer(post, shot, beat)
             n += 1
             lp = work / f"beat{n:03d}.png"
@@ -325,6 +331,14 @@ def build_shorts(post, config: dict, out: Path) -> float:
     else:
         cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]  # 길이는 출력 -t 로 자름
 
+    vi = None
+    if voice_parts:  # 더빙 트랙 (구독 장면 길이까지 넉넉히)
+        from .voice import mix_track
+        vtrack = mix_track(voice_parts, length + 4.0, work / "voice.wav")
+        vi_pending = ["-i", str(vtrack)]
+    else:
+        vi_pending = []
+
     parts = []
     ns = len(shot_files)
     for i, d in enumerate(shot_durs):
@@ -358,12 +372,22 @@ def build_shorts(post, config: dict, out: Path) -> float:
         parts.append(f"[vm][end]xfade=transition=fade:duration=0.5:offset={length - 0.5:.3f}[vend]")
         last = "vend"
         length = length - 0.5 + ec_sec + 0.5
+    if vi_pending:
+        vi = ai + (2 if card is not None else 1)
+        cmd += vi_pending
+    music = "aout" if vi is None else "music"
     if bgm:
         end = min(length, bgm_len) if bgm_len > 0 else length
-        parts.append(f"[{ai}:a]atrim=0:{end:.3f},asetpts=PTS-STARTPTS,volume=0.8,"
-                     f"afade=t=in:d=0.5,afade=t=out:st={max(0, end - 2.0):.3f}:d=2.0,apad[aout]")
+        vol = float((post.voice or {}).get("bgm_volume", 0.45)) if vi is not None else 0.8
+        parts.append(f"[{ai}:a]atrim=0:{end:.3f},asetpts=PTS-STARTPTS,volume={vol},"
+                     f"afade=t=in:d=0.5,afade=t=out:st={max(0, end - 2.0):.3f}:d=2.0,apad[{music}]")
     else:
-        parts.append(f"[{ai}:a]anull[aout]")
+        parts.append(f"[{ai}:a]anull[{music}]")
+    if vi is not None:  # 목소리가 나올 때 배경음악을 더 낮춘다 (사이드체인)
+        parts.append(f"[{vi}:a]volume=1.6,asplit=2[vsc][vmix]")
+        parts.append(f"[{music}]aformat=channel_layouts=stereo,aresample=44100[mu]")
+        parts.append("[mu][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck]")
+        parts.append("[duck][vmix]amix=inputs=2:normalize=0:duration=longest[aout]")
     script = work / "filter.txt"
     script.write_text(";\n".join(parts))
     cmd += ["-filter_complex_script", str(script), "-map", f"[{last}]", "-map", "[aout]",

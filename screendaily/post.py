@@ -112,6 +112,7 @@ class Post:
     youtube_title: str = ""
     video_name: str = ""  # 쇼츠 영상 파일 이름 (인물·내용, 예: 선덕여왕_지기삼사)
     bgm_start: float = 0.0     # 배경음악을 몇 초부터 쓸지 (format: shorts)
+    voice: dict = field(default_factory=dict)  # 목소리 더빙 (format: shorts, screendaily/voice.py)
     waiting_images: list = field(default_factory=list)  # 아직 안 온 그림 (format: shorts)
     layout: str = ""           # letterbox = 위쪽 검은 칸 릴스 (format: reel 전용)
 
@@ -315,6 +316,7 @@ def load_post(slot_dir: Path, config: dict) -> Post:
         youtube_title=str(raw.get("youtube_title", "") or ""),
         video_name=str(raw.get("video_name", "") or ""),
         bgm_start=float(raw.get("bgm_start") or 0),
+        voice=dict(raw.get("voice") or {}),
     )
 
     act = sources.get("actor", {})
