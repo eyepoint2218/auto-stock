@@ -1,9 +1,13 @@
 """쇼츠 목소리 더빙 (format: shorts, post.yml 의 voice:).
 
     voice:
-      name: ko-KR-InJoonNeural      # 나레이션 목소리 (Edge 음성: InJoon 남 / SunHi 여 / HyunsuMultilingual 남)
-      rate: "+0%"                   # 말 빠르기
-      bubble: ko-KR-HyunsuMultilingualNeural   # 말풍선 대사 목소리 (없으면 나레이션 목소리)
+      name: tc_65e02cd537dfdac4257ca957   # 나레이션 목소리. tc_ 로 시작하면 타입캐스트, ko-KR-... 이면 Edge 음성
+      rate: "+0%"                   # 말 빠르기 (타입캐스트는 audio_tempo 로 바꿔 보냄: +15% → 1.15)
+      bubble: tc_...                # 말풍선 대사 목소리 (없으면 나레이션 목소리)
+      model: ssfm-v30               # 타입캐스트 모델 (기본 ssfm-v30)
+      emotion: normal               # 타입캐스트 감정 (normal, sad, angry, happy, tonedown, toneup, whisper)
+
+타입캐스트 API 키는 환경 변수 TYPECAST_API_KEY 에서 읽는다 (클라우드 세션은 네트워크 프록시가 X-API-KEY 를 넣어 줌).
 
 자막(text)을 읽고, 말풍선(bubble)이 있으면 이어서 대사를 읽는다. 한 자막이 화면에 머무는 시간은
 읽는 시간에 맞춘다. 만든 음성은 게시물 폴더 voice/ 에 글자·목소리별 파일로 저장해 커밋해 두면,
@@ -55,13 +59,35 @@ def speech_span(path: Path) -> tuple[float, float]:
     return max(0.0, a - 0.05), min(total, b + 0.08)
 
 
+def _typecast(text: str, voice: str, rate: str, cfg: dict, out: Path) -> None:
+    import requests
+    m = re.match(r"([+-]?\d+)%", str(rate or "+0%"))
+    tempo = round(1 + (int(m.group(1)) if m else 0) / 100, 2)
+    body = {"voice_id": voice, "text": text, "model": cfg.get("model") or "ssfm-v30", "language": "kor",
+            "prompt": {"emotion_preset": cfg.get("emotion") or "normal"},
+            "output": {"audio_format": "mp3", "audio_tempo": tempo}}
+    ca = "/root/.ccr/ca-bundle.crt"
+    r = requests.post("https://api.typecast.ai/v1/text-to-speech", json=body, timeout=120,
+                      headers={"X-API-KEY": os.environ.get("TYPECAST_API_KEY") or "proxy-injected"},
+                      verify=ca if Path(ca).is_file() else True)
+    if r.status_code != 200 or not r.content:
+        raise RuntimeError(f"타입캐스트 목소리 만들기 실패 ({r.status_code}): {text[:20]}… {r.text[:200]}")
+    out.write_bytes(r.content)
+
+
 def clip(post, text: str, voice: str, rate: str) -> Path:
     """text 를 읽은 mp3 (없으면 만든다)."""
-    key = hashlib.sha1(f"{voice}|{rate}|{text}".encode()).hexdigest()[:12]
+    cfg = post.voice or {}
+    tc = voice.startswith("tc_")
+    extra = f"|{cfg.get('model') or 'ssfm-v30'}|{cfg.get('emotion') or 'normal'}" if tc else ""
+    key = hashlib.sha1(f"{voice}|{rate}|{text}{extra}".encode()).hexdigest()[:12]
     d = post.dir / "voice"
     d.mkdir(exist_ok=True)
     p = d / f"{key}.mp3"
     if p.is_file() and p.stat().st_size > 0:
+        return p
+    if tc:
+        _typecast(text, voice, rate, cfg, p)
         return p
     exe = shutil.which("edge-tts")
     if not exe:

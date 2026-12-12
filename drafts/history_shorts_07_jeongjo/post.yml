@@ -12,10 +12,10 @@ title: "왕의 지붕 위에\n*자객*이 있었다"
 youtube_title: "왕의 지붕 위에 자객이 있었다 | 정조실록 정유역변"
 video_name: "정조_존현각자객_정유역변"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (정유역변.m4a, 148초)
-voice:   # 목소리 더빙 (읽는 문장은 각 자막의 say:)
-  name: ko-KR-SunHiNeural
-  rate: "+15%"
-  bubble: ko-KR-HyunsuMultilingualNeural
+voice:   # 목소리 더빙: 타입캐스트 Risan Ji (읽는 문장은 각 자막의 say:)
+  name: tc_65e02cd537dfdac4257ca957
+  rate: "+0%"
+  model: ssfm-v30
 shots:
   - image: img/s01.jpg
     beats:
