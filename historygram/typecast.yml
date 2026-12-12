@@ -3,6 +3,6 @@
 # reset_day: 크레딧이 다시 채워지는 날(결제일)
 # safety: 한도에서 이만큼은 남겨 두고 멈춘다(재생성·오차 대비)
 # 글자 수는 공백·문장부호까지 모두 세어(넉넉하게) 크레딧 1개 = 1글자로 계산한다
-monthly_credits:
-reset_day: 1
+monthly_credits: 200000   # 라이트 $15/월 (계정 값은 API로 실시간 확인)
+reset_day: 12   # 플랜 갱신일 매월 12일
 safety: 500

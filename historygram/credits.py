@@ -42,12 +42,39 @@ def used() -> int:
     return sum(int(e["credits"]) for e in _log() if dt.date.fromisoformat(str(e["date"])) >= s)
 
 
+API = "https://api.typecast.ai"
+
+
+def http(method: str, path: str, **kw):
+    """타입캐스트 API 호출. 키는 작업 환경의 네트워크 비밀값으로 프록시가 넣어 주므로 자리표시 값만 보낸다."""
+    import os
+    import requests
+    verify = os.environ.get("REQUESTS_CA_BUNDLE") or ("/root/.ccr/ca-bundle.crt" if Path("/root/.ccr/ca-bundle.crt").exists() else True)
+    key = os.environ.get("TYPECAST_API_KEY", "set-by-proxy")
+    r = requests.request(method, API + path, headers={"X-API-KEY": key}, verify=verify, timeout=60, **kw)
+    r.raise_for_status()
+    return r
+
+
+def live() -> tuple[str, int, int] | None:
+    """타입캐스트 계정의 실제 (요금제, 월 크레딧, 사용 크레딧). 안 되면 None."""
+    try:
+        d = http("GET", "/v1/users/me/subscription").json()
+        return d.get("plan", ""), int(d["credits"]["plan_credits"]), int(d["credits"]["used_credits"])
+    except Exception:
+        return None
+
+
 def status(need: int = 0) -> tuple[str, bool]:
-    """알림 문구와 진행 가능 여부. 한도가 비어 있으면 경고만 하고 진행 가능."""
+    """알림 문구와 진행 가능 여부. 타입캐스트 계정의 실제 잔량을 먼저 보고, 안 되면 기록으로 계산한다."""
     c = _conf()
     limit, safety = c.get("monthly_credits"), int(c.get("safety") or 0)
     u = used()
     head = f"[타입캐스트 크레딧] 이번 달({period_start():%m/%d}부터) 사용 {u:,}"
+    lv = live()
+    if lv:
+        plan, limit, u = lv
+        head = f"[타입캐스트 크레딧] {plan} 요금제(계정 실제값) 사용 {u:,}"
     if not limit:
         return head + f" · 이번 {need:,} 예정 · 월 한도 미입력(historygram/typecast.yml 의 monthly_credits 를 채워 주세요)", True
     left = int(limit) - u

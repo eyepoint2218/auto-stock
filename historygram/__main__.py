@@ -161,8 +161,6 @@ def main(argv: list[str]) -> None:
             print(f"배경음악: {music.name} ({start:g}초부터)")
             print(shorts.build(folder, music=music, start=start))
             try:                                         # 남자 음성 더빙 영상도 함께
-                if not any((folder / f"dub.{x}").exists() for x in ("m4a", "mp3", "wav")):
-                    print(f"더빙 목소리: {shorts.pick_voice(ep)}")
                 print(shorts.build_dub(folder, ep, music=music, start=start))
             except ImportError:
                 print("더빙 건너뜀: pip install edge-tts 필요")

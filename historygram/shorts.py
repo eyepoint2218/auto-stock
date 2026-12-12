@@ -119,6 +119,32 @@ RATE = "+15%"                               # 15% 빠르게(EP.112 샘플에서 
 INJOON, HYUNSU = "ko-KR-InJoonNeural", "ko-KR-HyunsuMultilingualNeural"
 VOICES = {"웅장": INJOON, "슬픔": INJOON, "평온": HYUNSU, "반전": HYUNSU}   # 분위기별 남자 목소리
 VOICE = None                                # 정해 두면 분위기와 상관없이 이 목소리
+# 타입캐스트(API 키가 작업 환경에 있으면 이걸 먼저 쓴다): 운영자가 고른 인화(다큐·내레이션용 중년 여성)
+TYPECAST = {"voice_id": "tc_6296a815b958a8ed9610b189", "name": "인화(Inhwa)", "model": "ssfm-v30",
+            "emotion": "normal", "intensity": 1.0, "tempo": 1.0}
+
+
+def _typecast(lines: list[str], tmp: Path, ep: dict) -> list[Path]:
+    """줄마다 타입캐스트로 만든다. 만들기 전에 크레딧을 확인해 추가금이 나갈 것 같으면 멈춘다."""
+    from historygram import credits
+    need = credits.cost(lines)
+    msg, ok = credits.status(need)
+    print(msg)
+    if not ok:
+        raise RuntimeError("타입캐스트 크레딧 부족 위험으로 중단")
+    tc = {**TYPECAST, **(ep.get("typecast") or {})}
+    outs = []
+    for i, text in enumerate(lines, 1):
+        body = {"voice_id": tc["voice_id"], "text": text, "model": tc["model"], "language": "kor",
+                "prompt": {"emotion_preset": tc["emotion"], "emotion_intensity": tc["intensity"]},
+                "output": {"audio_format": "mp3", "audio_tempo": tc["tempo"]}}
+        r = credits.http("POST", "/v1/text-to-speech", json=body)
+        o = tmp / f"t{i:02d}.mp3"
+        o.write_bytes(r.content)
+        outs.append(o)
+    credits.record(ep.get("ep"), need, f"typecast {tc['name']}")
+    print(credits.status()[0])
+    return outs
 
 
 def pick_voice(ep: dict) -> str:
@@ -183,7 +209,17 @@ def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Pa
         print(credits.status()[0])
         voices = split_given(given, lines, tmp) + [None]
     else:
-        voices = _tts(lines, tmp, pick_voice(ep)) + [None]
+        try:
+            from historygram import credits
+            if ep.get("voice") or not credits.live():   # voice: 를 적었거나 타입캐스트 키가 없으면 Edge
+                raise RuntimeError("Edge 음성 사용")
+            voices = _typecast(lines, tmp, ep) + [None]
+            print(f"더빙 목소리: 타입캐스트 {TYPECAST['name']}")
+        except RuntimeError as e:
+            if "크레딧" in str(e):
+                raise
+            voices = _tts(lines, tmp, pick_voice(ep)) + [None]
+            print(f"더빙 목소리: {pick_voice(ep)}")
     segs = []
     for i, (s, v) in enumerate(zip(slides, voices), 1):
         d = (round(_dur(v), 2) if given else round(_dur(v) + PAD, 2)) if v else LAST
