@@ -122,6 +122,14 @@ VOICE = None                                # 정해 두면 분위기와 상관�
 # 타입캐스트(API 키가 작업 환경에 있으면 이걸 먼저 쓴다): 운영자가 고른 인화(다큐·내레이션용 중년 여성)
 TYPECAST = {"voice_id": "tc_6296a815b958a8ed9610b189", "name": "인화(Inhwa)", "model": "ssfm-v30",
             "emotion": "normal", "intensity": 1.0, "tempo": 1.0}
+# 회차마다 번갈아 쓰는 목소리(EP.115부터): 홀수 회차 성호(중년 남성 다큐), 짝수 회차 인화(중년 여성 다큐)
+TC_VOICES = [{"voice_id": "tc_6296a815b958a8ed9610b189", "name": "인화(Inhwa)"},
+             {"voice_id": "tc_5fe06471a9f79e8f959be96f", "name": "성호(Sungho)"}]
+
+
+def pick_typecast(ep: dict) -> dict:
+    """episode.yml 의 typecast: 가 있으면 그것, 없으면 회차 번호로 인화·성호를 번갈아."""
+    return {**TYPECAST, **TC_VOICES[int(ep.get("ep", 0)) % 2], **(ep.get("typecast") or {})}
 
 
 def _typecast(lines: list[str], tmp: Path, ep: dict) -> list[Path]:
@@ -132,7 +140,7 @@ def _typecast(lines: list[str], tmp: Path, ep: dict) -> list[Path]:
     print(msg)
     if not ok:
         raise RuntimeError("타입캐스트 크레딧 부족 위험으로 중단")
-    tc = {**TYPECAST, **(ep.get("typecast") or {})}
+    tc = pick_typecast(ep)
     outs = []
     for i, text in enumerate(lines, 1):
         body = {"voice_id": tc["voice_id"], "text": text, "model": tc["model"], "language": "kor",
@@ -214,7 +222,7 @@ def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Pa
             if ep.get("voice") or not credits.live():   # voice: 를 적었거나 타입캐스트 키가 없으면 Edge
                 raise RuntimeError("Edge 음성 사용")
             voices = _typecast(lines, tmp, ep) + [None]
-            print(f"더빙 목소리: 타입캐스트 {TYPECAST['name']}")
+            print(f"더빙 목소리: 타입캐스트 {pick_typecast(ep)['name']}")
         except RuntimeError as e:
             if "크레딧" in str(e):
                 raise
