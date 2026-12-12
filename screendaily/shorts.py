@@ -339,8 +339,9 @@ def build_shorts(post, config: dict, out: Path) -> float:
 
     vi = None
     if voice_parts:  # 더빙 트랙 (구독 장면 길이까지 넉넉히)
-        from .voice import mix_track
+        from .voice import mix_track, peak_db
         vtrack = mix_track(voice_parts, length + 4.0, work / "voice.wav")
+        vgain = 10 ** ((-2.0 - peak_db(vtrack)) / 20)  # 목소리 최고 음량을 -2dB 로 고르게 (압축·리미터 없이)
         vi_pending = ["-i", str(vtrack)]
     else:
         vi_pending = []
@@ -391,10 +392,10 @@ def build_shorts(post, config: dict, out: Path) -> float:
     else:
         parts.append(f"[{ai}:a]anull[{music}]")
     if vi is not None:  # 목소리가 나올 때 배경음악을 더 낮춘다 (사이드체인)
-        parts.append(f"[{vi}:a]asplit=2[vsc][vmix]")
+        parts.append(f"[{vi}:a]volume={vgain:.3f},asplit=2[vsc][vmix]")
         parts.append(f"[{music}]aformat=channel_layouts=stereo,aresample=44100[mu]")
         parts.append("[mu][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck]")
-        parts.append("[duck][vmix]amix=inputs=2:normalize=0:duration=longest,volume=1.4,alimiter=limit=0.89:level=false[aout]")
+        parts.append("[duck][vmix]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.97:attack=5:release=300:level=false[aout]")  # 넘칠 때만 (목소리엔 거의 안 걸림)
     script = work / "filter.txt"
     script.write_text(";\n".join(parts))
     cmd += ["-filter_complex_script", str(script), "-map", f"[{last}]", "-map", "[aout]",

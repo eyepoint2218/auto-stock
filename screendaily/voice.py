@@ -116,3 +116,11 @@ def mix_track(parts: list[tuple[Path, float]], length: float, out: Path) -> Path
     cmd += ["-filter_complex_script", str(script), "-map", "[out]", "-ar", "44100", str(out)]
     subprocess.run(cmd, check=True)
     return out
+
+
+def peak_db(path: Path) -> float:
+    """가장 큰 소리 (dB). 목소리 트랙을 한 번에 고르게 키울 때 쓴다 (리미터로 누르면 소리가 떨린다)."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    m = re.search(r"max_volume: (-?[0-9.]+) dB", log)
+    return float(m.group(1)) if m else -3.0
