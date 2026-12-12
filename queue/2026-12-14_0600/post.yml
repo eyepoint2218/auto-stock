@@ -18,7 +18,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: Caffè Americano   # 헤럴드경제 기사 사진은 모델 얼굴이 있어 제외, 나머지 후보는 600px 미만
+cover_wiki: Coffee   # 헤럴드경제 기사 사진은 모델 얼굴, Caffè Americano 사진은 타 커피 브랜드 로고가 커서 제외
 theme: dark
 title: "LG유플러스\n스타벅스 1+1\n징거버거 반값"
 items:
