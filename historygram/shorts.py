@@ -124,12 +124,19 @@ TYPECAST = {"voice_id": "tc_6296a815b958a8ed9610b189", "name": "인화(Inhwa)", 
             "emotion": "normal", "intensity": 1.0, "tempo": 1.0}
 # 회차마다 번갈아 쓰는 목소리(EP.115부터): 홀수 회차 성호(중년 남성 다큐), 짝수 회차 인화(중년 여성 다큐)
 TC_VOICES = [{"voice_id": "tc_6296a815b958a8ed9610b189", "name": "인화(Inhwa)"},
-             {"voice_id": "tc_5fe06471a9f79e8f959be96f", "name": "성호(Sungho)", "tempo": 1.2}]   # 성호는 조금 빠르게(운영자 요청)
+             {"voice_id": "tc_5fe06471a9f79e8f959be96f", "name": "성호(Sungho)", "tempo": 1.2},   # 성호는 조금 빠르게(운영자 요청)
+             {"voice_id": "tc_644a05b537254553823492fb", "name": "도희(Dohee)"},       # EP.122부터 추가(중년 여성)
+             {"voice_id": "tc_62ce545863c8ddd5a1566299", "name": "영환(Younghwan)"}]   # EP.122부터 추가(중년 남성)
+ROTATE4_FROM = 122   # 이 회차부터 인화 → 성호 → 도희 → 영환 순서로 네 목소리를 돌려 쓴다(그 전 회차는 인화·성호 번갈아 그대로)
+
+
+def _voice_index(n: int) -> int:
+    return (n - ROTATE4_FROM) % 4 if n >= ROTATE4_FROM else n % 2
 
 
 def pick_typecast(ep: dict) -> dict:
-    """episode.yml 의 typecast: 가 있으면 그것, 없으면 회차 번호로 인화·성호를 번갈아."""
-    return {**TYPECAST, **TC_VOICES[int(ep.get("ep", 0)) % 2], **(ep.get("typecast") or {})}
+    """episode.yml 의 typecast: 가 있으면 그것, 없으면 회차 번호로 목소리를 돌려 쓴다."""
+    return {**TYPECAST, **TC_VOICES[_voice_index(int(ep.get("ep", 0)))], **(ep.get("typecast") or {})}
 
 
 def _typecast(lines: list[str], tmp: Path, ep: dict, cache: Path | None = None) -> list[Path]:
