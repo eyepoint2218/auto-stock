@@ -124,6 +124,16 @@ def year_png(text: str, out: Path) -> None:
     img.save(out)
 
 
+def badge_png(text: str, out: Path) -> None:
+    """오른쪽 위 시리즈 표시 (예: 역사그램 · 고려 특집)."""
+    font = ImageFont.truetype(str(FONT_B), 32)
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.text((W - 64, 56), text, font=font, fill=(240, 215, 160, 230), anchor="ra",
+           stroke_width=3, stroke_fill=(0, 0, 0, 150))
+    img.save(out)
+
+
 def title_png(text: str, out: Path) -> None:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 110))
     d = ImageDraw.Draw(img)
@@ -162,7 +172,7 @@ def motion_filter(motion: str, nf: int) -> str:
     return (f"scale={W * 2}:{H * 2},zoompan=z='{zexpr}':x='{x}':y='ih/2-(ih/zoom/2)':d={nf}:s={W}x{H}:fps={FPS}")
 
 
-def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use_placeholder: bool) -> tuple[Path, float, list]:
+def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use_placeholder: bool, badge: Path | None = None) -> tuple[Path, float, list]:
     adur = duration(audio)
     dur = LEAD + adur + TAIL
     nf = int(round(dur * FPS))
@@ -189,6 +199,8 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
         p = tmp / f"title_{cid}.png"
         title_png(cut["title_card"], p)
         overlays.append((p, 0, dur))
+    if badge and not cut.get("title_card"):
+        overlays.append((badge, 0, dur))
     if year:
         p = tmp / f"year_{cid}.png"
         year_png(year, p)
@@ -269,8 +281,12 @@ def main() -> None:
     by_part: dict[str, list[Path]] = {"A": [], "B": [], "C": []}
     srt_full, srt_b, chapters = [], [], []
     t_full = t_b = 0.0
+    badge = None
+    if cfg.get("series"):
+        badge = tmp / "badge.png"
+        badge_png(f"역사그램 · {cfg['series']}", badge)
     for c in cuts:
-        clip, dur, subs = make_clip(ep, c, audios[c["id"]], c.get("year"), tmp, args.placeholder)
+        clip, dur, subs = make_clip(ep, c, audios[c["id"]], c.get("year"), tmp, args.placeholder, badge)
         print(f"  {c['id']} {dur:5.1f}초")
         by_part[c["part"]].append(clip)
         srt_full += [(t_full + a, t_full + b, s) for a, b, s in subs]
