@@ -262,7 +262,45 @@ def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Pa
         voice.replace(final)
     import shutil
     shutil.rmtree(tmp)
+    add_badge(final)
     return final
+
+
+BADGE_TEXT, BADGE_XY = "음성", (28, 186)   # 더빙 영상 왼쪽 위 표시('재구성 연출'과 같은 높이)
+
+
+def _badge_png(path: Path) -> Path:
+    """반투명 알약 + 흰 스피커 아이콘 + '음성' 글자(이모지 아님, 직접 그림)."""
+    from PIL import Image, ImageDraw, ImageFont
+    s = W / 1080
+    f = ImageFont.truetype(BOLD, int(30 * s))
+    tw = f.getbbox(BADGE_TEXT)[2]
+    bh, pad, ic = int(52 * s), int(16 * s), int(30 * s)
+    bw = pad + ic + int(10 * s) + tw + pad
+    b = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(b)
+    d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=bh // 2, fill=(0, 0, 0, 150))
+    cy, x = bh / 2, pad
+    d.rectangle([x, cy - 6 * s, x + 8 * s, cy + 6 * s], fill="white")
+    d.polygon([(x + 8 * s, cy - 6 * s), (x + 18 * s, cy - 13 * s), (x + 18 * s, cy + 13 * s), (x + 8 * s, cy + 6 * s)], fill="white")
+    for r in (6, 12):
+        d.arc([x + 18 * s - r * s, cy - r * s, x + 18 * s + r * s + 4 * s, cy + r * s], -50, 50, fill="white", width=max(2, int(3 * s)))
+    d.text((x + ic + 10 * s, cy), BADGE_TEXT, font=f, fill="white", anchor="lm")
+    b.save(path)
+    return path
+
+
+def add_badge(video: Path) -> None:
+    """더빙 영상에 음성 표시를 입힌다(음성은 그대로 복사, 크레딧 안 듦)."""
+    png = _badge_png(video.with_suffix(".badge.png"))
+    tmp = video.with_suffix(".tmp.mp4")
+    x, y = BADGE_XY
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(png),
+                    "-filter_complex", f"[0:v][1:v]overlay={x}:{y},format=yuv420p[v]", "-map", "[v]", "-map", "0:a",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "copy", "-movflags", "+faststart",
+                    str(tmp)], check=True)
+    tmp.replace(video)
+    png.unlink()
 
 
 def _silences(f: Path) -> list[tuple[float, float]]:
