@@ -3,7 +3,7 @@
 - out_shorts/01~08.png : 9:16 이미지 8장 (쇼츠 하단·상단 UI를 피해 글자 배치)
 - out_shorts/epNN_shorts.zip : 이미지 8장 + caption.txt
 - out_shorts/epNN_shorts.mp4 : 이미지를 장당 3초로 넘기는 영상
-- out_shorts/epNN_shorts_dub.mp4 : 여성 음성 더빙 영상(장마다 대사 길이만큼, 마지막 팔로우 장은 대사 없음)
+- out_shorts/epNN_shorts_dub.mp4 : 남자 음성 더빙 영상(분위기별 인준·현수)(장마다 대사 길이만큼, 마지막 팔로우 장은 대사 없음)
 python -m historygram shorts epNN video [분위기|곡파일]
 """
 import subprocess
@@ -115,7 +115,15 @@ def build(folder: Path, sec: float = 3.0, music: Path = BGM, start: float = 0) -
 
 
 # ---------- 더빙 ----------
-VOICE, RATE = "ko-KR-SunHiNeural", "+15%"   # 여성 음성, 15% 빠르게(EP.112 샘플에서 운영자가 고른 방식)
+RATE = "+15%"                               # 15% 빠르게(EP.112 샘플에서 운영자가 고른 방식)
+INJOON, HYUNSU = "ko-KR-InJoonNeural", "ko-KR-HyunsuMultilingualNeural"
+VOICES = {"웅장": INJOON, "슬픔": INJOON, "평온": HYUNSU, "반전": HYUNSU}   # 분위기별 남자 목소리
+VOICE = None                                # 정해 두면 분위기와 상관없이 이 목소리
+
+
+def pick_voice(ep: dict) -> str:
+    """episode.yml 의 voice: 가 있으면 그것, 없으면 mood 로 인준·현수 중 고른다."""
+    return VOICE or ep.get("voice") or VOICES.get(ep.get("mood"), INJOON)
 DUB_BGM = 0.18                              # 대사 밑에 까는 배경음악 크기
 PAD, LEAD, LAST = 0.6, 0.2, 2.5             # 장 길이 = 대사 + PAD(앞 여백 LEAD 포함), 팔로우 장 길이(초)
 
@@ -133,7 +141,7 @@ def dub_lines(ep: dict) -> list[str]:
     return out
 
 
-def _tts(lines: list[str], tmp: Path) -> list[Path]:
+def _tts(lines: list[str], tmp: Path, voice: str) -> list[Path]:
     import asyncio
     import os
     cafile = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
@@ -146,7 +154,7 @@ def _tts(lines: list[str], tmp: Path) -> list[Path]:
 
     async def run():
         for i, t in enumerate(lines, 1):
-            await edge_tts.Communicate(t, VOICE, rate=RATE).save(str(tmp / f"v{i:02d}.mp3"))
+            await edge_tts.Communicate(t, voice, rate=RATE).save(str(tmp / f"v{i:02d}.mp3"))
     asyncio.run(run())
     return [tmp / f"v{i:02d}.mp3" for i in range(1, len(lines) + 1)]
 
@@ -157,7 +165,7 @@ def _dur(f: Path) -> float:
 
 
 def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Path:
-    """장마다 대사 길이만큼 화면을 두고 여성 음성을 입힌 쇼츠. 배경음악은 작게 깐다."""
+    """장마다 대사 길이만큼 화면을 두고 남자 음성(분위기별 인준·현수)을 입힌 쇼츠. 배경음악은 작게 깐다."""
     out = folder / "out_shorts"
     slides = sorted(out.glob("[0-9][0-9].png"))
     lines = dub_lines(ep)
@@ -165,7 +173,7 @@ def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Pa
         raise SystemExit(f"더빙 대사 {len(lines)}줄 ≠ 팔로우 장을 뺀 이미지 {len(slides) - 1}장 (episode.yml 의 dub 확인)")
     tmp = out / "dub_tmp"
     tmp.mkdir(exist_ok=True)
-    voices = _tts(lines, tmp) + [None]
+    voices = _tts(lines, tmp, pick_voice(ep)) + [None]
     segs = []
     for i, (s, v) in enumerate(zip(slides, voices), 1):
         d = round(_dur(v) + PAD, 2) if v else LAST
