@@ -18,7 +18,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: Coffee   # 헤럴드경제 기사 사진은 모델 얼굴, Caffè Americano 사진은 타 커피 브랜드 로고가 커서 제외
+cover_image: img/cover.jpg   # Wikimedia Commons Latte_and_dark_coffee.jpg (Bex Walton, CC BY 2.0), 사람 없음. 헤럴드경제 기사 사진은 모델 얼굴, Caffè Americano 사진은 타 브랜드 로고가 커서 제외
 theme: dark
 title: "LG유플러스\n스타벅스 1+1\n징거버거 반값"
 items:
