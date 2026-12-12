@@ -353,7 +353,8 @@ def build_shorts(post, config: dict, out: Path) -> float:
     parts = []
     ns = len(shot_files)
     for i, d in enumerate(shot_durs):
-        dur = d + (xf if i < ns - 1 else 0)
+        dur = d + xf  # 마지막 컷도 xf 만큼 길게: 이어 붙인 영상이 length 와 같아야 끝의 구독 장면 페이드가 걸린다
+                      # (더빙 때 xf 0.7초가 끝 장면 페이드 0.5초보다 길어 구독 장면이 통째로 빠졌었음)
         nf = int(round(dur * FPS))
         parts.append(
             f"[{i}:v]scale={W * 2}:{IMG_H * 2},"
