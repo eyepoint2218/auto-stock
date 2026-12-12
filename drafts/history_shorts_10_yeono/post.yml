@@ -11,7 +11,7 @@ draft: true
 title: "일본 왕이 된\n*신라 부부*"
 youtube_title: "바위 타고 일본 왕이 된 신라 부부 | 삼국유사 연오랑세오녀"
 video_name: "연오랑세오녀_일본왕이된신라부부"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a   # Suno 곡을 받으면 넣는다 (SUNO.md)
+bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (연오랑.m4a)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -50,6 +50,7 @@ shots:
       - text: "바위 위에서\n남편의 *신발*을 본다"
         say: "바위 위에 벗어 둔 남편의 신발을 보았습니다."
         bubble: "남편의\n신발이다"
+        bubble_pos: "0.70,0.12>0.40,0.24"
         speaker: 젊은여성
   - image: img/s08.jpg
     beats:
@@ -70,6 +71,7 @@ shots:
       - text: "해와 달을 살피는\n*일관*이 아뢴다"
         say: "해와 달을 살피는 일관이 왕에게 아뢰었죠."
         bubble: "해와 달의 정기가\n일본으로 갔습니다"
+        bubble_pos: "0.26,0.15>0.22,0.40"
         speaker: 장군
   - image: img/s12.jpg
     beats:
@@ -80,6 +82,7 @@ shots:
       - text: "연오는\n*돌아가지 않겠다*고 한다"
         say: "연오는 돌아가지 않겠다고 했습니다."
         bubble: "하늘이\n시킨 일이오"
+        bubble_pos: "0.68,0.08>0.36,0.22"
         speaker: 왕
   - image: img/s14.jpg
     beats:
