@@ -213,13 +213,20 @@ def lint_history(p: Post) -> list[str]:
             texts.append((f"shots[{i}] 자막 {j}", plain(str(b.get("text", "")))))
             if b.get("bubble"):
                 texts.append((f"shots[{i}] 말풍선 {j}", str(b["bubble"])))
+    review = p.dir / "REVIEW.md"
+    # 검수표에 "- [x] 표현 허용: 일본 (근거…)" 처럼 근거를 적은 말은 경고하지 않는다
+    allowed = set()
+    if review.exists():
+        for ln in review.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\s*- \[x\] 표현 허용:\s*([^\s(]+)", ln)
+            if m:
+                allowed.update(x for x in m.group(1).split(",") if x)
     for t in terms or []:
         rx = re.compile(t["pattern"])
         for where, text in texts:
             m = rx.search(text)
-            if m:
+            if m and m.group(0) not in allowed:
                 w.append(f"[내용 검수] {where} '{m.group(0)}': {t['msg']}")
-    review = p.dir / "REVIEW.md"
     if not review.exists():
         w.append("[내용 검수] REVIEW.md(자막별 출처·판정 검수표)가 없어요. 업로드 전에 만들어요.")
     else:
