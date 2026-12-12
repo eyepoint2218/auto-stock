@@ -66,6 +66,7 @@
 ## 인스타·유튜브 두 가지 크기 (EP.56 태종부터)
 - 그림을 넣어 완성하면 `python -m historygram render epNN` 뒤에 `python -m historygram shorts epNN` 도 실행한다.
 - 전달물: 인스타 `out/epNN_*.zip`(1080×1350 9장+caption) + 유튜브 `out_shorts/epNN_*_shorts.zip`(1080×1920 9장+caption). 쇼츠 영상(mp4)은 운영자가 요청할 때만 `shorts epNN video`.
+- **쇼츠 더빙(EP.112부터):** `shorts epNN video` 는 기본 영상과 함께 여성 음성 더빙 영상 `out_shorts/epNN_*_shorts_dub.mp4` 도 만든다(Edge 음성 ko-KR-SunHiNeural, 15% 빠르게, 장마다 대사 길이 + 0.6초, 마지막 팔로우 장은 대사 없이 2.5초, 배경음악은 18% 크기로 깔기). episode.yml 에 `dub:` 로 1~8장 대사 8줄을 쓴다: 카드 문구를 소리 내어 읽기 좋게 다듬고(나이는 '예순'처럼 풀어 쓰기, '그런데·그리고·하지만' 같은 이음말), 8장은 '그의 이름은 OO. 고려의 스물두 번째 왕이에요.'처럼. 채널 소개 대사는 넣지 않는다. `dub:` 가 없으면 카드 문구로 자동 생성. `pip install edge-tts` 필요.
 - 쇼츠 이미지는 하단 470px·상단 170px 안쪽에 글자를 둔다(자동). 글자가 인물을 가리면 9:16 결과도 확인한다.
 - 유튜브 쇼츠 설명에는 인스타 소개 문단을 넣는다(EP.64부터): 시험 키워드·연출 표기 다음, 해시태그 앞에
   "인스타그램 @historygram.kr 에서 9장 캐러셀로 더 자세히 볼 수 있어요. 매일 한 명씩, 시험에 나오는 키워드까지 정리해 올려요. 팔로우하고 매일 한 장 역사를 받아보세요." + 링크 instagram.com/historygram.kr

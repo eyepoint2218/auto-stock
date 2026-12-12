@@ -150,6 +150,12 @@ def main(argv: list[str]) -> None:
                 music, start = shorts.pick_music(ep, arg)  # episode.yml 의 mood(또는 '슬픔' 같은 분위기 이름)로 자동 선택
             print(f"배경음악: {music.name} ({start:g}초부터)")
             print(shorts.build(folder, music=music, start=start))
+            try:                                         # 여성 음성 더빙 영상도 함께
+                print(shorts.build_dub(folder, ep, music=music, start=start))
+            except ImportError:
+                print("더빙 건너뜀: pip install edge-tts 필요")
+            except Exception as e:
+                print(f"더빙 실패(기본 영상은 완성): {e}")
         return
 
     if cmd == "render":

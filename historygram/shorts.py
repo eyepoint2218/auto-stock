@@ -2,8 +2,9 @@
 
 - out_shorts/01~08.png : 9:16 이미지 8장 (쇼츠 하단·상단 UI를 피해 글자 배치)
 - out_shorts/epNN_shorts.zip : 이미지 8장 + caption.txt
-- out_shorts/epNN_shorts.mp4 : 이미지 8장을 장당 3초로 넘기는 영상
-python -m historygram shorts epNN [장당 초]
+- out_shorts/epNN_shorts.mp4 : 이미지를 장당 3초로 넘기는 영상
+- out_shorts/epNN_shorts_dub.mp4 : 여성 음성 더빙 영상(장마다 대사 길이만큼, 마지막 팔로우 장은 대사 없음)
+python -m historygram shorts epNN video [분위기|곡파일]
 """
 import subprocess
 from pathlib import Path
@@ -107,6 +108,92 @@ def build(folder: Path, sec: float = 3.0, music: Path = BGM, start: float = 0) -
         add_music(silent, final, music, start)
     else:
         silent.replace(final)
+    for f in tmp.iterdir():
+        f.unlink()
+    tmp.rmdir()
+    return final
+
+
+# ---------- 더빙 ----------
+VOICE, RATE = "ko-KR-SunHiNeural", "+15%"   # 여성 음성, 15% 빠르게(EP.112 샘플에서 운영자가 고른 방식)
+DUB_BGM = 0.18                              # 대사 밑에 까는 배경음악 크기
+PAD, LEAD, LAST = 0.6, 0.2, 2.5             # 장 길이 = 대사 + PAD(앞 여백 LEAD 포함), 팔로우 장 길이(초)
+
+
+def dub_lines(ep: dict) -> list[str]:
+    """더빙 대사(팔로우 장 제외). episode.yml 의 dub: 목록이 있으면 그대로, 없으면 카드 문구로 만든다."""
+    if ep.get("dub"):
+        return [str(x) for x in ep["dub"]]
+    clean = lambda ls: " ".join(ls).replace("[", "").replace("]", "")
+    sl = ep["slides"]
+    out = [clean(sl[k]["lines"]) for k in sorted(k for k in sl if k != 5)]
+    out.append(clean(ep.get("quiz", ["그는", "누구일까요?"])))
+    r = sl[5]
+    out.append(f"그의 이름은 {r['name']}. {r.get('desc', '')}이에요.".replace(" 이에요.", ""))
+    return out
+
+
+def _tts(lines: list[str], tmp: Path) -> list[Path]:
+    import asyncio
+    import os
+    cafile = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
+    if not cafile and Path("/root/.ccr/ca-bundle.crt").exists():
+        cafile = "/root/.ccr/ca-bundle.crt"          # 프록시 환경의 인증서
+    if cafile:
+        import certifi
+        certifi.where = lambda: cafile
+    import edge_tts
+
+    async def run():
+        for i, t in enumerate(lines, 1):
+            await edge_tts.Communicate(t, VOICE, rate=RATE).save(str(tmp / f"v{i:02d}.mp3"))
+    asyncio.run(run())
+    return [tmp / f"v{i:02d}.mp3" for i in range(1, len(lines) + 1)]
+
+
+def _dur(f: Path) -> float:
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                 str(f)], capture_output=True, text=True, check=True).stdout)
+
+
+def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Path:
+    """장마다 대사 길이만큼 화면을 두고 여성 음성을 입힌 쇼츠. 배경음악은 작게 깐다."""
+    out = folder / "out_shorts"
+    slides = sorted(out.glob("[0-9][0-9].png"))
+    lines = dub_lines(ep)
+    if len(lines) != len(slides) - 1:
+        raise SystemExit(f"더빙 대사 {len(lines)}줄 ≠ 팔로우 장을 뺀 이미지 {len(slides) - 1}장 (episode.yml 의 dub 확인)")
+    tmp = out / "dub_tmp"
+    tmp.mkdir(exist_ok=True)
+    voices = _tts(lines, tmp) + [None]
+    segs = []
+    for i, (s, v) in enumerate(zip(slides, voices), 1):
+        d = round(_dur(v) + PAD, 2) if v else LAST
+        z = f"zoompan=z='min(1+0.03*on/{int(d * FPS)},1.03)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
+        ms = int(LEAD * 1000)
+        a_in = ["-i", str(v)] if v else ["-f", "lavfi", "-t", f"{d}", "-i", "anullsrc=r=44100:cl=stereo"]
+        af = (f"[1:a]adelay={ms}|{ms},apad,atrim=0:{d},aformat=sample_rates=44100:channel_layouts=stereo[a]" if v
+              else "[1:a]anull[a]")
+        seg = tmp / f"s{i:02d}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-t", f"{d}", "-i", str(s), *a_in,
+                        "-filter_complex", f"[0:v]{z},setsar=1,format=yuv420p[v];{af}", "-map", "[v]", "-map", "[a]",
+                        "-t", f"{d}", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k",
+                        str(seg)], check=True)
+        segs.append(seg)
+    (tmp / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in segs))
+    voice = tmp / "voice.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
+                    "-c", "copy", str(voice)], check=True)
+    final = out / f"{folder.name}_shorts_dub.mp4"
+    dur = _dur(voice)
+    if music.exists():
+        fc = (f"[1:a]volume={DUB_BGM},afade=t=in:d=0.3,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5[b];"
+              "[0:a][b]amix=inputs=2:duration=first:normalize=0[a]")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(voice), "-ss", f"{start}", "-i", str(music),
+                        "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-t", f"{dur:.3f}", "-c:v", "copy",
+                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)], check=True)
+    else:
+        voice.replace(final)
     for f in tmp.iterdir():
         f.unlink()
     tmp.rmdir()
