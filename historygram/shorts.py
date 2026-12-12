@@ -173,15 +173,24 @@ def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Pa
         raise SystemExit(f"더빙 대사 {len(lines)}줄 ≠ 팔로우 장을 뺀 이미지 {len(slides) - 1}장 (episode.yml 의 dub 확인)")
     tmp = out / "dub_tmp"
     tmp.mkdir(exist_ok=True)
-    voices = _tts(lines, tmp, pick_voice(ep)) + [None]
+    given = next((folder / f"dub.{x}" for x in ("m4a", "mp3", "wav") if (folder / f"dub.{x}").exists()), None)
+    if given:                                    # 운영자가 만든 더빙 파일(타입캐스트 등)을 장별로 자른다
+        print(f"더빙 파일 사용: {given.name}")
+        voices = split_given(given, lines, tmp) + [None]
+    else:
+        voices = _tts(lines, tmp, pick_voice(ep)) + [None]
     segs = []
     for i, (s, v) in enumerate(zip(slides, voices), 1):
-        d = round(_dur(v) + PAD, 2) if v else LAST
+        d = (round(_dur(v), 2) if given else round(_dur(v) + PAD, 2)) if v else LAST
         z = f"zoompan=z='min(1+0.03*on/{int(d * FPS)},1.03)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
         ms = int(LEAD * 1000)
         a_in = ["-i", str(v)] if v else ["-f", "lavfi", "-t", f"{d}", "-i", "anullsrc=r=44100:cl=stereo"]
-        af = (f"[1:a]adelay={ms}|{ms},apad,atrim=0:{d},aformat=sample_rates=44100:channel_layouts=stereo[a]" if v
-              else "[1:a]anull[a]")
+        if v and given:
+            af = "[1:a]aformat=sample_rates=44100:channel_layouts=stereo[a]"
+        elif v:
+            af = f"[1:a]adelay={ms}|{ms},apad,atrim=0:{d},aformat=sample_rates=44100:channel_layouts=stereo[a]"
+        else:
+            af = "[1:a]anull[a]"
         seg = tmp / f"s{i:02d}.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-t", f"{d}", "-i", str(s), *a_in,
                         "-filter_complex", f"[0:v]{z},setsar=1,format=yuv420p[v];{af}", "-map", "[v]", "-map", "[a]",
@@ -202,7 +211,49 @@ def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Pa
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)], check=True)
     else:
         voice.replace(final)
-    for f in tmp.iterdir():
-        f.unlink()
-    tmp.rmdir()
+    import shutil
+    shutil.rmtree(tmp)
     return final
+
+
+def _silences(f: Path) -> list[tuple[float, float]]:
+    import re
+    err = subprocess.run(["ffmpeg", "-i", str(f), "-af", "silencedetect=noise=-35dB:d=0.18", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]
+    en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
+    return list(zip(st, en + [_dur(f)] * (len(st) - len(en))))
+
+
+def split_given(audio: Path, lines: list[str], tmp: Path) -> list[Path]:
+    """한 파일로 된 더빙을 대사 줄 수만큼 자른다. 줄마다 예상 길이(Edge 음성으로 잰 길이, 안 되면 글자 수)를
+    비율로 나눠 경계를 추정하고, 가장 가까운 쉼(무음) 가운데에서 자른다. 앞에서부터 하나씩 정하며 남은 길이를 다시 나눈다."""
+    total = _dur(audio)
+    sil = _silences(audio)
+    head = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0
+    tail = sil[-1][0] if sil and sil[-1][1] >= total - 0.05 else total
+    inner = [(a, b) for a, b in sil if a > head and b < tail]
+    try:
+        ref = tmp / "ref"
+        ref.mkdir(exist_ok=True)
+        w = [_dur(f) for f in _tts(lines, ref, INJOON)]
+    except Exception:
+        w = [len(x.replace(" ", "")) + 8 for x in lines]
+    cuts, pos = [], head
+    for i in range(len(lines) - 1):
+        guess = pos + w[i] / sum(w[i:]) * (tail - pos)
+        left = len(lines) - 2 - i                 # 뒤에 남겨 둘 경계 수
+        cand = [(a, b) for a, b in inner if a > pos and sum(1 for c in inner if c[0] > b) >= left]
+        a, b = min(cand, key=lambda p: abs((p[0] + p[1]) / 2 - guess))
+        cut = (a + b) / 2
+        cuts.append(cut)
+        pos = b
+    edges = [0.0] + cuts + [min(total, tail + 0.6)]
+    outs = []
+    for i in range(len(lines)):
+        o = tmp / f"g{i + 1:02d}.m4a"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{edges[i]:.3f}", "-to", f"{edges[i + 1]:.3f}", "-i", str(audio),
+                        "-c:a", "aac", "-b:a", "192k", str(o)], check=True)
+        outs.append(o)
+    print("더빙 자른 지점(초): " + ", ".join(f"{c:.2f}" for c in cuts))
+    return outs
