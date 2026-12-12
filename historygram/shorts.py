@@ -176,6 +176,11 @@ def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Pa
     given = next((folder / f"dub.{x}" for x in ("m4a", "mp3", "wav") if (folder / f"dub.{x}").exists()), None)
     if given:                                    # 운영자가 만든 더빙 파일(타입캐스트 등)을 장별로 자른다
         print(f"더빙 파일 사용: {given.name}")
+        from historygram import credits             # 타입캐스트에서 만든 만큼 기록(같은 파일은 한 번만)
+        stamp = f"{given.name}:{given.stat().st_size}"
+        if not any(e.get("note") == stamp and e.get("ep") == ep.get("ep") for e in credits._log()):
+            credits.record(ep.get("ep"), credits.cost(lines), stamp)
+        print(credits.status()[0])
         voices = split_given(given, lines, tmp) + [None]
     else:
         voices = _tts(lines, tmp, pick_voice(ep)) + [None]

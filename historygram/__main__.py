@@ -106,8 +106,18 @@ def main(argv: list[str]) -> None:
         print(folder / "episode.yml")
         return
 
+    if cmd == "credits" and not rest:
+        from historygram import credits
+        print(credits.status()[0])
+        return
+
     folder = folder_of(rest[0])
     ep = load(folder)
+
+    if cmd == "credits":                                # 이 회차 더빙에 들 크레딧 미리보기
+        from historygram import credits, shorts
+        print(credits.status(credits.cost(shorts.dub_lines(ep)))[0])
+        return
 
     if cmd == "check":
         warn = check(ep)
