@@ -13,7 +13,7 @@ draft: true
 title: "뒤주 속 *8일*,\n아버지가 내린 벌"
 youtube_title: "아버지가 아들을 뒤주에 가둔 8일 | 영조실록 사도세자"
 video_name: "사도세자_임오화변_뒤주속8일"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a   # Suno 곡을 받으면 넣는다 (SUNO.md)
+bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (사도세자.m4a)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -34,6 +34,7 @@ shots:
       - text: "왕은 칼을 들고\n*자결*을 명한다"
         say: "그런데 왕은 칼을 들고, 아들에게 스스로 목숨을 끊으라 명했습니다."
         bubble: "어서\n자결하라"
+        bubble_pos: "0.80,0.11>0.58,0.24"
         speaker: 장군
   - image: img/s04.jpg
     beats:
@@ -94,6 +95,7 @@ shots:
       - text: "왕이 된 정조가\n*신하들* 앞에서 한 말"
         say: "왕이 된 정조가 신하들 앞에서 한 말."
         bubble: "과인은\n사도세자의\n아들이다"
+        bubble_pos: "0.82,0.12>0.63,0.29"
         speaker: 왕
   - image: img/s17.jpg
     beats:
