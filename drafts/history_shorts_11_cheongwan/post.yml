@@ -37,7 +37,7 @@ shots:
       - text: "이를 안 어머니가\n*울며* 꾸짖는다"
         say: "이를 안 어머니는 울며 꾸짖었습니다."
         bubble: "공을 세우길\n밤낮 바랐거늘"
-        bubble_pos: "0.74,0.11>0.45,0.31"
+        bubble_pos: "0.72,0.11>0.40,0.30"
         speaker: 왕비
   - image: img/s05.jpg
     beats:
@@ -63,7 +63,7 @@ shots:
       - text: "반갑고도 원망스러운\n*천관*이 울며 맞는다"
         say: "천관은 반갑고도 원망스러워, 울면서 그를 맞았죠."
         bubble: "이제야\n오셨군요"
-        bubble_pos: "0.56,0.12>0.56,0.33"
+        bubble_pos: "0.58,0.15>0.56,0.41"
         speaker: 젊은여성
   - image: img/s10.jpg
     beats:
