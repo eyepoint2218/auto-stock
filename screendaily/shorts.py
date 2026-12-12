@@ -341,6 +341,9 @@ def build_shorts(post, config: dict, out: Path) -> float:
     if voice_parts:  # 더빙 트랙 (구독 장면 길이까지 넉넉히)
         from .voice import mix_track, peak_db
         vtrack = mix_track(voice_parts, length + 4.0, work / "voice.wav")
+        from . import voice as _v
+        if _v.TYPECAST_USED:  # 새로 만든 타입캐스트 음성이 있으면 크레딧 표시
+            print(_v.credits_line())
         vgain = 10 ** ((-2.0 - peak_db(vtrack)) / 20)  # 목소리 최고 음량을 -2dB 로 고르게 (압축·리미터 없이)
         vi_pending = ["-i", str(vtrack)]
     else:

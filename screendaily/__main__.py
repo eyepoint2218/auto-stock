@@ -329,6 +329,12 @@ def cmd_split_sheet(a, config):
     print(f"{len(saved)}칸 저장 → {a.out}")
 
 
+def cmd_credits(args, config=None):
+    from .voice import credits_line
+    print(credits_line())
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="screendaily", description="스크린데일리 자동 업로드")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -363,6 +369,7 @@ def main(argv=None):
     s = sub.add_parser("check", help="토큰/계정 확인")
     s.add_argument("--channel", default="", help="다른 채널 계정 확인 (config.yml channels 이름)")
     sub.add_parser("refresh-token", help="토큰 연장")
+    sub.add_parser("credits", help="타입캐스트 크레딧 (사용·남은)")
     s = sub.add_parser("trending", help="한국 OTT 최신작 목록 (TMDB) 저장")
     s.add_argument("--days", type=int, default=365)
     s.add_argument("--commit", action="store_true")
@@ -376,7 +383,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     config = load_config()
     handler = {
-        "new": cmd_new, "list": cmd_list, "due": cmd_due, "preview": cmd_preview, "check": cmd_check,
+        "new": cmd_new, "list": cmd_list, "due": cmd_due, "preview": cmd_preview, "check": cmd_check, "credits": cmd_credits,
         "refresh-token": cmd_refresh, "fetch-images": cmd_fetch_images, "lint": cmd_lint, "publish-due": cmd_publish_due,
         "trending": cmd_trending, "split-sheet": cmd_split_sheet,
     }[a.cmd]

@@ -59,20 +59,45 @@ def speech_span(path: Path) -> tuple[float, float]:
     return max(0.0, a - 0.05), min(total, b + 0.08)
 
 
+TYPECAST_USED = False  # 이번 실행에서 타입캐스트로 새로 만든 조각이 있는가 (있으면 크레딧을 보여 준다)
+_CA = "/root/.ccr/ca-bundle.crt"
+
+
+def _tc_headers() -> dict:
+    return {"X-API-KEY": os.environ.get("TYPECAST_API_KEY") or "proxy-injected"}
+
+
+def typecast_credits() -> tuple[int, int] | None:
+    """타입캐스트 크레딧 (사용, 남은). 알 수 없으면 None."""
+    import requests
+    try:
+        r = requests.get("https://api.typecast.ai/v1/users/me/subscription", headers=_tc_headers(), timeout=30,
+                         verify=_CA if Path(_CA).is_file() else True)
+        c = r.json()["credits"]
+        return int(c["used_credits"]), int(c["plan_credits"]) - int(c["used_credits"])
+    except Exception:
+        return None
+
+
+def credits_line() -> str:
+    c = typecast_credits()
+    return f"타입캐스트 크레딧: 사용 {c[0]:,} / 남은 {c[1]:,}" if c else "타입캐스트 크레딧: 확인 못 함"
+
+
 def _typecast(text: str, voice: str, rate: str, cfg: dict, out: Path) -> None:
+    global TYPECAST_USED
     import requests
     m = re.match(r"([+-]?\d+)%", str(rate or "+0%"))
     tempo = round(1 + (int(m.group(1)) if m else 0) / 100, 2)
     body = {"voice_id": voice, "text": text, "model": cfg.get("model") or "ssfm-v30", "language": "kor",
             "prompt": {"emotion_preset": cfg.get("emotion") or "normal"},
             "output": {"audio_format": "mp3", "audio_tempo": tempo}}
-    ca = "/root/.ccr/ca-bundle.crt"
     r = requests.post("https://api.typecast.ai/v1/text-to-speech", json=body, timeout=120,
-                      headers={"X-API-KEY": os.environ.get("TYPECAST_API_KEY") or "proxy-injected"},
-                      verify=ca if Path(ca).is_file() else True)
+                      headers=_tc_headers(), verify=_CA if Path(_CA).is_file() else True)
     if r.status_code != 200 or not r.content:
         raise RuntimeError(f"타입캐스트 목소리 만들기 실패 ({r.status_code}): {text[:20]}… {r.text[:200]}")
     out.write_bytes(r.content)
+    TYPECAST_USED = True
 
 
 def clip(post, text: str, voice: str, rate: str) -> Path:
