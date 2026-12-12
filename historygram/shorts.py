@@ -124,7 +124,7 @@ TYPECAST = {"voice_id": "tc_6296a815b958a8ed9610b189", "name": "인화(Inhwa)", 
             "emotion": "normal", "intensity": 1.0, "tempo": 1.0}
 # 회차마다 번갈아 쓰는 목소리(EP.115부터): 홀수 회차 성호(중년 남성 다큐), 짝수 회차 인화(중년 여성 다큐)
 TC_VOICES = [{"voice_id": "tc_6296a815b958a8ed9610b189", "name": "인화(Inhwa)"},
-             {"voice_id": "tc_5fe06471a9f79e8f959be96f", "name": "성호(Sungho)", "tempo": 1.5}]   # 성호는 0.5 빠르게(운영자 요청)
+             {"voice_id": "tc_5fe06471a9f79e8f959be96f", "name": "성호(Sungho)", "tempo": 1.2}]   # 성호는 조금 빠르게(운영자 요청)
 
 
 def pick_typecast(ep: dict) -> dict:
