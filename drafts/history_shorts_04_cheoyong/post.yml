@@ -12,7 +12,7 @@ video_name: "처용_역신과처용가_처용무"   # 영상 파일 이름 (인�
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (처용.m4a, 167초)
 voice:   # 목소리 더빙 (읽는 문장은 각 자막의 say:)
   name: ko-KR-SunHiNeural
-  rate: "+0%"
+  rate: "+15%"
   bubble: ko-KR-HyunsuMultilingualNeural
 shots:
   - image: img/s01.jpg
