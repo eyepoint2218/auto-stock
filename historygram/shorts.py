@@ -127,11 +127,12 @@ TC_VOICES = [{"voice_id": "tc_6296a815b958a8ed9610b189", "name": "인화(Inhwa)"
              {"voice_id": "tc_5fe06471a9f79e8f959be96f", "name": "성호(Sungho)", "tempo": 1.2},   # 성호는 조금 빠르게(운영자 요청)
              {"voice_id": "tc_644a05b537254553823492fb", "name": "도희(Dohee)"},       # EP.122부터 추가(중년 여성)
              {"voice_id": "tc_62ce545863c8ddd5a1566299", "name": "영환(Younghwan)"}]   # EP.122부터 추가(중년 남성)
-ROTATE4_FROM = 122   # 이 회차부터 인화 → 성호 → 도희 → 영환 순서로 네 목소리를 돌려 쓴다(그 전 회차는 인화·성호 번갈아 그대로)
+ROTATE4_FROM = 122   # 이 회차부터 영환 → 인화 → 성호 → 도희 순서로 네 목소리를 돌려 쓴다(그 전 회차는 인화·성호 번갈아 그대로)
+ROTATE4_ORDER = [3, 0, 1, 2]   # TC_VOICES 번호: 영환, 인화, 성호, 도희(운영자 요청: EP.122를 영환부터)
 
 
 def _voice_index(n: int) -> int:
-    return (n - ROTATE4_FROM) % 4 if n >= ROTATE4_FROM else n % 2
+    return ROTATE4_ORDER[(n - ROTATE4_FROM) % 4] if n >= ROTATE4_FROM else n % 2
 
 
 def pick_typecast(ep: dict) -> dict:
