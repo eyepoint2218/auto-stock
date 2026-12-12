@@ -159,7 +159,8 @@ def beat_clips(post, beat: dict) -> tuple[list[tuple[Path, float]], float]:
         if who and who not in roles:
             raise RuntimeError(f"모르는 speaker: {who} (쓸 수 있는 역할: {', '.join(roles)})")
         bv = roles[who] if who else (cfg.get("bubble") or name)
-        p = clip(post, say_text(beat["bubble"]), bv, rate, str(beat.get("emotion") or ""))
+        # 감정은 바꾸지 않는다: 같은 인물이 대사마다 다른 사람처럼 들리지 않게 (목소리·감정 고정)
+        p = clip(post, say_text(beat["bubble"]), bv, rate)
         a, b = speech_span(p)
         t += GAP if parts else 0
         parts.append((p, t - a))

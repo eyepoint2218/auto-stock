@@ -183,6 +183,8 @@ def lint_shorts(p: Post) -> list[str]:
                 w.append(f"shots[{i}] 자막 {j} '{t[:12]}…' 마지막 줄에 '{last}'만 남아요. 줄을 직접 나누세요(\\n).")
             if n_lines > 2:
                 w.append(f"shots[{i}] 자막 {j} '{t[:12]}…' 이 화면에서 {n_lines}줄로 접혀요. \\n 위치를 바꾸거나 줄이세요.")
+            if str((p.voice or {}).get("name", "")).startswith("tc_") and b.get("bubble") and b.get("say_bubble", True) and not b.get("speaker"):
+                w.append(f"shots[{i}] 자막 {j} 말풍선 '{plain(str(b['bubble']))[:10]}' 에 speaker: 가 없어요. 대사마다 목소리(왕·왕비·젊은여성·장군·나레이션)를 지정하세요.")
             for k in ("text", "bubble"):
                 if EMOJI.search(str(b.get(k, "") or "")):
                     w.append(f"shots[{i}] 자막 {j} {k} 에 이모지가 있어요.")

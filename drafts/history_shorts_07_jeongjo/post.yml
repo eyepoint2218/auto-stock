@@ -41,7 +41,6 @@ shots:
         say: "정조는 곧바로 호위 내관을 불렀습니다."
         bubble: "밖에 누가\n있느냐!"
         speaker: 왕
-        emotion: angry
         bubble_pos: "0.76,0.14>0.57,0.27"
   - image: img/s06.jpg
     beats:
@@ -91,7 +90,6 @@ shots:
         say: "정조는 한동안 허락하지 않았습니다."
         bubble: "내 동생이다.\n차마 못 하겠다"
         speaker: 왕
-        emotion: sad
         bubble_pos: "0.80,0.16>0.60,0.31"
   - image: img/s16.jpg
     beats:
