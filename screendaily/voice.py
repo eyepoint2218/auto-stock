@@ -59,6 +59,14 @@ def speech_span(path: Path) -> tuple[float, float]:
     return max(0.0, a - 0.05), min(total, b + 0.08)
 
 
+# 말풍선 역할별 타입캐스트 목소리 (자막에 speaker: 왕 처럼 적는다. post.yml voice.roles 로 덮어쓸 수 있음)
+ROLES = {
+    "왕": "tc_66a1ea9420b813b5c36197f1",        # Wangkwon
+    "왕비": "tc_602bd483b1837361b08c1ab6",      # Lady Cho
+    "젊은여성": "tc_64818789444a9ae3e2e9f89d",  # Yubin
+    "장군": "tc_63da4298fec1d339dd0f4e65",      # Kijang Kim
+    "나레이션": "tc_65e02cd537dfdac4257ca957",  # Risan Ji
+}
 TYPECAST_USED = False  # 이번 실행에서 타입캐스트로 새로 만든 조각이 있는가 (있으면 크레딧을 보여 준다)
 _CA = "/root/.ccr/ca-bundle.crt"
 
@@ -100,9 +108,11 @@ def _typecast(text: str, voice: str, rate: str, cfg: dict, out: Path) -> None:
     TYPECAST_USED = True
 
 
-def clip(post, text: str, voice: str, rate: str) -> Path:
+def clip(post, text: str, voice: str, rate: str, emotion: str = "") -> Path:
     """text 를 읽은 mp3 (없으면 만든다)."""
-    cfg = post.voice or {}
+    cfg = dict(post.voice or {})
+    if emotion:
+        cfg["emotion"] = emotion
     tc = voice.startswith("tc_")
     extra = f"|{cfg.get('model') or 'ssfm-v30'}|{cfg.get('emotion') or 'normal'}" if tc else ""
     key = hashlib.sha1(f"{voice}|{rate}|{text}{extra}".encode()).hexdigest()[:12]
@@ -144,7 +154,12 @@ def beat_clips(post, beat: dict) -> tuple[list[tuple[Path, float]], float]:
         parts.append((p, t - a))   # 앞 무음만큼 당겨서 바로 말이 나오게
         t += b - a
     if beat.get("bubble") and beat.get("say_bubble", True):
-        p = clip(post, say_text(beat["bubble"]), cfg.get("bubble") or name, rate)
+        roles = {**ROLES, **(cfg.get("roles") or {})}
+        who = str(beat.get("speaker") or "").replace(" ", "")
+        if who and who not in roles:
+            raise RuntimeError(f"모르는 speaker: {who} (쓸 수 있는 역할: {', '.join(roles)})")
+        bv = roles[who] if who else (cfg.get("bubble") or name)
+        p = clip(post, say_text(beat["bubble"]), bv, rate, str(beat.get("emotion") or ""))
         a, b = speech_span(p)
         t += GAP if parts else 0
         parts.append((p, t - a))

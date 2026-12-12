@@ -12,7 +12,7 @@ title: "왕의 지붕 위에\n*자객*이 있었다"
 youtube_title: "왕의 지붕 위에 자객이 있었다 | 정조실록 정유역변"
 video_name: "정조_존현각자객_정유역변"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (정유역변.m4a, 148초)
-voice:   # 목소리 더빙: 타입캐스트 Risan Ji (읽는 문장은 각 자막의 say:)
+voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
   model: ssfm-v30
@@ -40,6 +40,8 @@ shots:
       - text: "정조가 곧바로\n*호위 내관*을 부른다"
         say: "정조는 곧바로 호위 내관을 불렀습니다."
         bubble: "밖에 누가\n있느냐!"
+        speaker: 왕
+        emotion: angry
         bubble_pos: "0.76,0.14>0.57,0.27"
   - image: img/s06.jpg
     beats:
@@ -88,6 +90,8 @@ shots:
       - text: "정조는 한동안\n*허락하지 않았다*"
         say: "정조는 한동안 허락하지 않았습니다."
         bubble: "내 동생이다.\n차마 못 하겠다"
+        speaker: 왕
+        emotion: sad
         bubble_pos: "0.80,0.16>0.60,0.31"
   - image: img/s16.jpg
     beats:
