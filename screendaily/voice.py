@@ -60,10 +60,11 @@ def speech_span(path: Path) -> tuple[float, float]:
 
 
 # 말풍선 역할별 타입캐스트 목소리 (자막에 speaker: 왕 처럼 적는다. post.yml voice.roles 로 덮어쓸 수 있음)
+# 값은 목소리 id, 또는 {voice, model, emotion} (목소리마다 되는 모델·감정이 달라서. 역할마다 고정해 다른 사람처럼 들리지 않게)
 ROLES = {
     "왕": "tc_66a1ea9420b813b5c36197f1",        # Wangkwon
     "왕비": "tc_602bd483b1837361b08c1ab6",      # Lady Cho
-    "젊은여성": "tc_64818789444a9ae3e2e9f89d",  # Yubin
+    "젊은여성": {"voice": "tc_6453435e7a050a4142d4997e", "model": "ssfm-v31", "emotion": "tonedown"},  # Seungah, 낮은 톤 (2026-12-12 사용자 지정)
     "장군": "tc_63da4298fec1d339dd0f4e65",      # Kijang Kim
     "나레이션": "tc_65e02cd537dfdac4257ca957",  # Risan Ji
 }
@@ -108,11 +109,13 @@ def _typecast(text: str, voice: str, rate: str, cfg: dict, out: Path) -> None:
     TYPECAST_USED = True
 
 
-def clip(post, text: str, voice: str, rate: str, emotion: str = "") -> Path:
+def clip(post, text: str, voice: str, rate: str, emotion: str = "", model: str = "") -> Path:
     """text 를 읽은 mp3 (없으면 만든다)."""
     cfg = dict(post.voice or {})
     if emotion:
         cfg["emotion"] = emotion
+    if model:
+        cfg["model"] = model
     tc = voice.startswith("tc_")
     extra = f"|{cfg.get('model') or 'ssfm-v30'}|{cfg.get('emotion') or 'normal'}" if tc else ""
     key = hashlib.sha1(f"{voice}|{rate}|{text}{extra}".encode()).hexdigest()[:12]
@@ -158,9 +161,10 @@ def beat_clips(post, beat: dict) -> tuple[list[tuple[Path, float]], float]:
         who = str(beat.get("speaker") or "").replace(" ", "")
         if who and who not in roles:
             raise RuntimeError(f"모르는 speaker: {who} (쓸 수 있는 역할: {', '.join(roles)})")
-        bv = roles[who] if who else (cfg.get("bubble") or name)
-        # 감정은 바꾸지 않는다: 같은 인물이 대사마다 다른 사람처럼 들리지 않게 (목소리·감정 고정)
-        p = clip(post, say_text(beat["bubble"]), bv, rate)
+        r = roles[who] if who else (cfg.get("bubble") or name)
+        r = r if isinstance(r, dict) else {"voice": r}
+        # 감정은 대사마다 바꾸지 않는다: 역할에 정한 목소리·모델·감정 그대로 (다른 사람처럼 들리지 않게)
+        p = clip(post, say_text(beat["bubble"]), r["voice"], rate, r.get("emotion", ""), r.get("model", ""))
         a, b = speech_span(p)
         t += GAP if parts else 0
         parts.append((p, t - a))
