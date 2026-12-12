@@ -1,0 +1,49 @@
+# 혜택알람: LG유플러스 12월 '플러스 위크' (12/14~12/18, U+one 앱 제휴사 쿠폰, 제휴사별 1인 1회)
+# 확인 2026-12-13 05:40 (KST) — 출처(검색 결과로 확인, 이 세션에서 기사 본문 직접 열람은 네트워크 차단), 기사 12/11:
+#   파이낸셜뉴스 https://www.fnnews.com/news/202612111008246499
+#   헤럴드경제 https://biz.heraldcorp.com/article/10966325
+#   넥스트데일리 https://www.nextdaily.co.kr/news/articleView.html?idxno=255923
+#   더빅데이터 https://www.thebigdata.co.kr/view.php?ud=2026121109360182400a47484cf8_23
+#   뉴스티앤티 https://www.newstnt.com/news/articleView.html?idxno=733623
+#   이코노믹리뷰 https://www.econovill.com/news/articleView.html?idxno=760463
+#   아이티데일리 https://www.itdaily.kr/news/articleView.html?idxno=243618
+#   투데이e코노믹 https://www.todayeconomic.com/news/article.html?no=33244
+#   확인된 내용: 14~18일 닷새간 U+one 앱에서 제휴사 쿠폰 발급, 제휴사별 1인 1회, 수량 소진 시 조기 마감.
+#   스타벅스 아메리카노 1+1, KFC 징거버거 50%(반값), 배민 자담치킨 9,500원 할인, 배스킨라빈스 아이스크림 케이크 9,000원 할인,
+#   백미당 5종 1+1, 서울랜드 55% 할인. 12월 신규 제휴 KFC·무신사·유독X티빙 등 7개, 총 53개 멤버십 혜택.
+# 미확인(카드에 쓰지 않음): 대상 등급, 쿠폰 사용 기한, 배스킨라빈스 최소 구매 금액(한 매체만 2만3천원 이상), 서울랜드 이용권 종류
+# 지난 11/16~11/20 플러스 위크(published/2026-11-14_1603, 스타벅스 1+1 표지)와 달리 12월 신규 KFC 징거버거 반값을 함께 표지에
+publish_at: "2026-12-14 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://biz.heraldcorp.com/article/10966325
+cover_candidates: true
+theme: dark
+title: "LG유플러스\n스타벅스 1+1\n징거버거 반값"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      12/14~12/18 U+one 앱 접속
+      플러스 위크 쿠폰 받기 (제휴사별 1회) {표}
+      매장·앱에서 쿠폰 사용 (소진 시 조기 마감)
+      ---
+      스타벅스 아메리카노|1+1
+      KFC 징거버거|50%
+      배민 자담치킨|9,500원 할인
+      배스킨라빈스 케이크|9,000원 할인
+      서울랜드|55%
+caption: |
+  LG유플러스 플러스 위크, 스타벅스 1+1·KFC 징거버거 반값 쿠폰 (12월 14일 ~ 18일)
+
+  기간: 2026년 12월 14일 ~ 12월 18일 (5일간)
+  대상: LG유플러스 멤버십 고객 (U+one 앱)
+  혜택: 스타벅스 아메리카노 1+1, KFC 징거버거 50% 할인, 배달의민족 자담치킨 9,500원 할인, 배스킨라빈스 아이스크림 케이크 9,000원 할인, 백미당 메뉴 1+1, 서울랜드 55% 할인 등
+  방법: U+one 앱에서 원하는 제휴사 쿠폰 받기 (제휴사별 1인 1회, 수량 소진 시 기간 중 조기 마감)
+
+  대상 등급·사용 기한 등 세부 조건은 U+one 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [LG유플러스, 플러스위크, 스타벅스1플러스1, KFC]
