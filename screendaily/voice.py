@@ -18,7 +18,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-DEFAULT = "ko-KR-InJoonNeural"
+DEFAULT = "ko-KR-SunHiNeural"
 GAP = 0.25        # 자막 읽기와 말풍선 대사 사이
 PAD = 0.6         # 한 자막이 끝나고 다음 자막까지 (문장 끝 쉼)
 
