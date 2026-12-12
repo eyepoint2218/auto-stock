@@ -132,26 +132,46 @@ def pick_typecast(ep: dict) -> dict:
     return {**TYPECAST, **TC_VOICES[int(ep.get("ep", 0)) % 2], **(ep.get("typecast") or {})}
 
 
-def _typecast(lines: list[str], tmp: Path, ep: dict) -> list[Path]:
-    """줄마다 타입캐스트로 만든다. 만들기 전에 크레딧을 확인해 추가금이 나갈 것 같으면 멈춘다."""
+def _typecast(lines: list[str], tmp: Path, ep: dict, cache: Path | None = None) -> list[Path]:
+    """줄마다 타입캐스트로 만든다. 만들기 전에 크레딧을 확인해 추가금이 나갈 것 같으면 멈춘다.
+    만든 음성은 회차 폴더 tts_cache/ 에 (대사·목소리·속도) 기준으로 저장해, 영상을 다시 만들 때는 크레딧을 쓰지 않는다."""
+    import hashlib
+    import shutil
     from historygram import credits
-    need = credits.cost(lines)
-    msg, ok = credits.status(need)
-    print(msg)
-    if not ok:
-        raise RuntimeError("타입캐스트 크레딧 부족 위험으로 중단")
     tc = pick_typecast(ep)
+
+    def key(text):
+        h = hashlib.sha1(f"{tc['voice_id']}|{tc['model']}|{tc['emotion']}|{tc['intensity']}|{tc['tempo']}|{text}".encode()).hexdigest()[:16]
+        return cache / f"{h}.mp3" if cache else None
+
+    todo = [t for t in lines if not (key(t) and key(t).exists())]
+    need = credits.cost(todo)
+    if todo:
+        msg, ok = credits.status(need)
+        print(msg)
+        if not ok:
+            raise RuntimeError("타입캐스트 크레딧 부족 위험으로 중단")
+    else:
+        print("[타입캐스트 크레딧] 저장해 둔 음성을 다시 써서 이번 사용 0")
     outs = []
     for i, text in enumerate(lines, 1):
-        body = {"voice_id": tc["voice_id"], "text": text, "model": tc["model"], "language": "kor",
-                "prompt": {"emotion_preset": tc["emotion"], "emotion_intensity": tc["intensity"]},
-                "output": {"audio_format": "mp3", "audio_tempo": tc["tempo"]}}
-        r = credits.http("POST", "/v1/text-to-speech", json=body)
         o = tmp / f"t{i:02d}.mp3"
-        o.write_bytes(r.content)
+        k = key(text)
+        if k and k.exists():
+            shutil.copy(k, o)
+        else:
+            body = {"voice_id": tc["voice_id"], "text": text, "model": tc["model"], "language": "kor",
+                    "prompt": {"emotion_preset": tc["emotion"], "emotion_intensity": tc["intensity"]},
+                    "output": {"audio_format": "mp3", "audio_tempo": tc["tempo"]}}
+            r = credits.http("POST", "/v1/text-to-speech", json=body)
+            o.write_bytes(r.content)
+            if k:
+                k.parent.mkdir(exist_ok=True)
+                shutil.copy(o, k)
         outs.append(o)
-    credits.record(ep.get("ep"), need, f"typecast {tc['name']}")
-    print(credits.status()[0])
+    if todo:
+        credits.record(ep.get("ep"), need, f"typecast {tc['name']}")
+        print(credits.status()[0])
     return outs
 
 
@@ -221,7 +241,7 @@ def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Pa
             from historygram import credits
             if ep.get("voice") or not credits.live():   # voice: 를 적었거나 타입캐스트 키가 없으면 Edge
                 raise RuntimeError("Edge 음성 사용")
-            voices = _typecast(lines, tmp, ep) + [None]
+            voices = _typecast(lines, tmp, ep, folder / "tts_cache") + [None]
             print(f"더빙 목소리: 타입캐스트 {pick_typecast(ep)['name']}")
         except RuntimeError as e:
             if "크레딧" in str(e):
@@ -269,38 +289,52 @@ def build_dub(folder: Path, ep: dict, music: Path = BGM, start: float = 0) -> Pa
 BADGE_TEXT, BADGE_XY = "음성", (28, 186)   # 더빙 영상 왼쪽 위 표시('재구성 연출'과 같은 높이)
 
 
-def _badge_png(path: Path) -> Path:
-    """반투명 알약 + 흰 스피커 아이콘 + '음성' 글자(이모지 아님, 직접 그림)."""
+def _badge_png(path: Path) -> list[Path]:
+    """반투명 알약 + 흰 스피커 아이콘 + '음성' 글자(이모지 아님, 직접 그림).
+    [바탕, 작은 물결, 큰 물결] 세 장을 만들어 물결이 번갈아 깜빡이게 한다."""
     from PIL import Image, ImageDraw, ImageFont
     s = W / 1080
     f = ImageFont.truetype(BOLD, int(30 * s))
     tw = f.getbbox(BADGE_TEXT)[2]
     bh, pad, ic = int(52 * s), int(16 * s), int(30 * s)
     bw = pad + ic + int(10 * s) + tw + pad
-    b = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-    d = ImageDraw.Draw(b)
-    d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=bh // 2, fill=(0, 0, 0, 150))
     cy, x = bh / 2, pad
+    base = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(base)
+    d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=bh // 2, fill=(0, 0, 0, 150))
     d.rectangle([x, cy - 6 * s, x + 8 * s, cy + 6 * s], fill="white")
     d.polygon([(x + 8 * s, cy - 6 * s), (x + 18 * s, cy - 13 * s), (x + 18 * s, cy + 13 * s), (x + 8 * s, cy + 6 * s)], fill="white")
-    for r in (6, 12):
-        d.arc([x + 18 * s - r * s, cy - r * s, x + 18 * s + r * s + 4 * s, cy + r * s], -50, 50, fill="white", width=max(2, int(3 * s)))
     d.text((x + ic + 10 * s, cy), BADGE_TEXT, font=f, fill="white", anchor="lm")
-    b.save(path)
-    return path
+    outs = [path.with_suffix(".0.png")]
+    base.save(outs[0])
+    for i, r in enumerate((6, 12), 1):
+        w = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        ImageDraw.Draw(w).arc([x + 18 * s - r * s, cy - r * s, x + 18 * s + r * s + 4 * s, cy + r * s], -50, 50,
+                              fill="white", width=max(2, int(3 * s)))
+        outs.append(path.with_suffix(f".{i}.png"))
+        w.save(outs[-1])
+    return outs
+
+
+BLINK = 1.2   # 물결 한 바퀴(초): 0~0.3 물결 없음, 0.3~ 작은 물결, 0.6~ 큰 물결까지
 
 
 def add_badge(video: Path) -> None:
-    """더빙 영상에 음성 표시를 입힌다(음성은 그대로 복사, 크레딧 안 듦)."""
-    png = _badge_png(video.with_suffix(".badge.png"))
+    """더빙 영상에 음성 표시를 입힌다(스피커 물결이 깜빡임, 음성은 그대로 복사, 크레딧 안 듦)."""
+    pngs = _badge_png(video.with_suffix(".badge.png"))
     tmp = video.with_suffix(".tmp.mp4")
     x, y = BADGE_XY
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(png),
-                    "-filter_complex", f"[0:v][1:v]overlay={x}:{y},format=yuv420p[v]", "-map", "[v]", "-map", "0:a",
+    fc = (f"[0:v][1:v]overlay={x}:{y}[a];"
+          f"[a][2:v]overlay={x}:{y}:enable='gte(mod(t,{BLINK}),{BLINK / 4})'[b];"
+          f"[b][3:v]overlay={x}:{y}:enable='gte(mod(t,{BLINK}),{BLINK / 2})',format=yuv420p[v]")
+    ins = sum((["-loop", "1", "-i", str(p)] for p in pngs), [])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), *ins,
+                    "-filter_complex", fc, "-map", "[v]", "-map", "0:a?", "-shortest",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "copy", "-movflags", "+faststart",
                     str(tmp)], check=True)
     tmp.replace(video)
-    png.unlink()
+    for p in pngs:
+        p.unlink()
 
 
 def _silences(f: Path) -> list[tuple[float, float]]:
