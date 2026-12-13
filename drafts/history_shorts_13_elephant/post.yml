@@ -13,7 +13,7 @@ draft: true
 title: "사람을 죽이고\n*유배* 간 코끼리"
 youtube_title: "사람을 죽이고 섬으로 유배 간 코끼리 | 태종실록"
 video_name: "조선코끼리_장도유배_태종실록"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a   # Suno 곡을 받으면 넣는다 (SUNO.md)
+bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (코끼리.m4a)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -52,6 +52,7 @@ shots:
       - text: "병조판서 *유정현*이\n아뢴다"
         say: "병조판서 유정현이 아뢰었습니다."
         bubble: "사람이라면\n사형감입니다"
+        bubble_pos: "0.30,0.20>0.30,0.52"
         speaker: 장군
   - image: img/s08.jpg
     beats:
@@ -76,6 +77,7 @@ shots:
       - text: "보고를 받은\n왕 *태종*은"
         say: "이 보고를 받은 왕 태종은,"
         bubble: "뭍으로 꺼내\n기르거라"
+        bubble_pos: "0.80,0.17>0.54,0.35"
         speaker: 왕
       - text: "코끼리를\n*뭍으로* 돌려보낸다"
         say: "코끼리를 뭍으로 돌려보냈습니다."
