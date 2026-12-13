@@ -26,6 +26,8 @@ from pathlib import Path
 import yaml
 from PIL import Image, ImageDraw, ImageFont
 
+import camera
+
 W, H, FPS = 1920, 1080, 30
 ROOT = Path(__file__).resolve().parents[3]  # 저장소 루트
 FONT_B = ROOT / "assets/fonts/Pretendard-Bold.otf"
@@ -175,23 +177,6 @@ def placeholder(cid: str, out: Path) -> None:
 
 
 # ---------- 컷 영상 ----------
-def motion_filter(motion: str, nf: int) -> str:
-    z = 0.06  # 확대 폭 (작게: 원본 해상도가 낮다)
-    if motion == "out":
-        zexpr = f"{1 + z}-{z}*on/{nf}"
-    elif motion in ("left", "right"):
-        zexpr = f"{1 + z}"
-    else:
-        zexpr = f"1+{z}*on/{nf}"
-    if motion == "left":
-        x = f"(iw-iw/zoom)*(1-on/{nf})"
-    elif motion == "right":
-        x = f"(iw-iw/zoom)*on/{nf}"
-    else:
-        x = "iw/2-(iw/zoom/2)"
-    return (f"scale={W * 2}:{H * 2},zoompan=z='{zexpr}':x='{x}':y='ih/2-(ih/zoom/2)':d={nf}:s={W}x{H}:fps={FPS}")
-
-
 def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use_placeholder: bool, badge: Path | None = None) -> tuple[Path, float, list]:
     adur = duration(audio)
     lead = LEAD + (CH_PAUSE if cut.get("chapter") else 0)
@@ -206,6 +191,7 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
             image = tmp / f"fb_{cid}.png"
             fallback_image(src, fb, image)
     video = ep / "videos" / f"{cut['video']}.mp4" if cut.get("video") else None
+    still = None
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
     if video and video.exists():
@@ -221,8 +207,10 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
                 raise SystemExit(f"그림이 없습니다: {image} (임시 화면으로 보려면 --placeholder)")
             image = tmp / f"ph_{cid}.png"
             placeholder(cut.get("image", cid), image)
-        cmd += ["-loop", "1", "-framerate", str(FPS), "-i", str(image)]
-        base = f"[0:v]{motion_filter(cut.get('motion', 'in'), nf)},setsar=1,trim=duration={dur:.3f}"
+        # 카메라 연출(camera.py)로 그린 화면을 파이프로 받는다
+        cmd += ["-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-framerate", str(FPS), "-i", "-"]
+        base = f"[0:v]setsar=1,trim=duration={dur:.3f}"
+        still = image
     cmd += ["-i", str(audio)]
 
     overlays: list[tuple[Path, float, float]] = []
@@ -240,7 +228,9 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
     total = sum(len(c) for c in parts)
     t = lead
     subs = []
+    chunk_starts = []
     for i, c in enumerate(parts):
+        chunk_starts.append(t)
         span = adur * len(c) / total
         p = tmp / f"sub_{cid}_{i}.png"
         sub_png(c, p)
@@ -262,7 +252,14 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
     out = tmp / f"clip_{cid}.mp4"
     cmd += ["-filter_complex", ";".join(fg), "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", str(out)]
-    run(cmd)
+    if still is None:
+        run(cmd)
+    else:
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        camera.render(still, cut, chunk_starts, dur, FPS, (W, H), proc)
+        proc.stdin.close()
+        if proc.wait():
+            raise SystemExit(f"ffmpeg 실패: {cid}")
     return out, dur, subs
 
 
