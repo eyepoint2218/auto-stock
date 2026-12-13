@@ -12,11 +12,15 @@ model: ssfm-v30
 tempo: 0.95
 
 # 컷 위아래 위치 (머리가 잘리지 않게). -1 위쪽 끝 ~ 1 아래쪽 끝
+# 배경음악: 컷의 music: m1 부터 다음 music 까지 ep01/music/m1.mp3 를 깐다 (music.md 참고)
+music_volume: 0.12
+
 crop_shift: {c02: -0.7, c03: -0.6, c10: -0.5, c15: -0.5}
 
 cuts:
   - id: a1
     part: A
+    music: m1
     image: c20
     motion: in
     title_card: "고려 특집 1편\n왕을 버린 장수들"
@@ -46,6 +50,7 @@ cuts:
   # 시트 2: 왕비 강씨
   - id: c05
     part: B
+    music: m2
     fallback: {image: c01, focus: [0.42, 0.25, 0.55], dim: 0.35}   # 시트 2가 없을 때: 궁궐 확대(밤처럼 어둡게)
     chapter: 왕비 강씨
     year: "915년"
@@ -74,6 +79,7 @@ cuts:
   # 시트 3: 의심받는 왕건
   - id: c09
     part: B
+    music: m3
     chapter: 의심받는 왕건
     motion: right
     text: "그 무렵 궁예의 가장 뛰어난 장수는 송악 출신의 왕건이었습니다. 왕건은 수군을 이끌고 바닷길로 나주를 차지해, 후백제의 뒤를 찔렀습니다. 궁예는 그를 시중, 신하로서 가장 높은 자리에까지 올렸습니다."
@@ -93,6 +99,7 @@ cuts:
   # 시트 4: 918년 6월의 밤
   - id: c13
     part: B
+    music: m4
     chapter: 918년 6월의 밤
     year: "918년 6월"
     motion: in
@@ -114,6 +121,7 @@ cuts:
   # 시트 5: 궁예의 최후
   - id: c17
     part: B
+    music: m5
     chapter: 궁예의 최후
     motion: out
     video: v17    # 시댄스
@@ -136,6 +144,7 @@ cuts:
   # 시트 6: 새 나라
   - id: c21
     part: B
+    music: m6
     chapter: 새 나라
     year: "918년 · 태조 원년"
     motion: in

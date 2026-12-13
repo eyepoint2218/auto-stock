@@ -26,12 +26,13 @@
    ```
    인물 머리가 잘린 컷이 있으면 위아래 위치를 옮겨 다시 자른다. 예: `--shift c07=-0.3`
 4. 시댄스 컷(`c15`, `c17`, `c21`)을 시작 이미지로 넣고 영상을 만들어 `videos/v15.mp4` 처럼 넣는다. 영상이 없는 컷은 정지 그림으로 나간다.
-5. 영상을 조립한다.
+5. 배경음악: `music.md` 의 Suno 프롬프트로 장마다 1곡씩 만들어 `music/m1.mp3` ~ `m6.mp3` 로 넣는다.
+6. 영상을 조립한다.
    ```
-   python tools/build.py ep01 --bgm 배경음악.mp3
+   python tools/build.py ep01
    ```
    그림 없이 길이와 자막만 먼저 보려면 `--placeholder` 를 붙인다.
-6. 결과물: `out/ep01_full.mp4` (업로드용), `ep01_full.srt`, `chapters.txt` (유튜브 설명란 챕터)
+7. 결과물: `out/ep01_full.mp4` (업로드용), `ep01_full.srt`, `chapters.txt` (유튜브 설명란 챕터)
 
 ## 합본 만들기
 

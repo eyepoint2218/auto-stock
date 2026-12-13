@@ -256,18 +256,60 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
     return out, dur, subs
 
 
-def concat(clips: list[Path], out: Path, bgm: Path | None = None) -> None:
+def concat(clips: list[Path], out: Path) -> None:
     lst = out.with_suffix(".txt")
     lst.write_text("".join(f"file '{c.resolve()}'\n" for c in clips))
-    if not bgm:
-        run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)])
-    else:
-        tot = sum(duration(c) for c in clips)
-        run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-             "-stream_loop", "-1", "-i", str(bgm), "-filter_complex",
-             f"[1:a]volume=0.12,afade=t=out:st={max(0, tot - 3):.2f}:d=3[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]",
-             "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{tot:.3f}", str(out)])
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)])
     lst.unlink()
+
+
+# ---------- 배경음악 ----------
+XF = 2.0  # 장면 음악이 바뀔 때 겹치는 시간(초)
+
+
+def find_music(ep: Path, name: str) -> Path | None:
+    if Path(name).exists():
+        return Path(name)
+    for ext in (".mp3", ".wav", ".m4a"):
+        f = ep / "music" / f"{name}{ext}"
+        if f.exists():
+            return f
+    return None
+
+
+def make_bed(ep: Path, cues: list[tuple[float, str]], total: float, vol: float, out: Path) -> bool:
+    """장면별 음악을 이어 붙인 배경음악 한 줄(전체 길이)을 만든다. 파일이 없는 장면은 조용히."""
+    inputs, fg, labels = [], [], []
+    for i, (start, name) in enumerate(cues):
+        f = find_music(ep, name)
+        if not f:
+            print(f"  (배경음악 없음: {name}, 이 구간은 음악 없이)")
+            continue
+        end = cues[i + 1][0] if i + 1 < len(cues) else total
+        last = i + 1 == len(cues)
+        length = end - start + (0 if last else XF)
+        fade_in = 1.0 if start == 0 else XF
+        fade_out = 3.0 if last else XF
+        k = len(labels)
+        inputs += ["-stream_loop", "-1", "-i", str(f)]
+        ms = int(start * 1000)
+        fg.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=duration={length:.3f},asetpts=PTS-STARTPTS,"
+                  f"afade=t=in:d={fade_in},afade=t=out:st={max(0, length - fade_out):.3f}:d={fade_out},adelay={ms}|{ms}[m{k}]")
+        labels.append(f"[m{k}]")
+    if not labels:
+        return False
+    fg.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,volume={vol},apad,atrim=duration={total:.3f}[bed]")
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fg),
+         "-map", "[bed]", "-c:a", "pcm_s16le", str(out)])
+    return True
+
+
+def add_bed(video: Path, bed: Path, offset: float, out: Path) -> None:
+    """영상 소리(나레이션)에 배경음악의 offset~ 구간을 섞는다."""
+    dur = duration(video)
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video), "-ss", f"{offset:.3f}", "-i", str(bed),
+         "-filter_complex", "[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]",
+         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", str(out)])
 
 
 def srt_time(t: float) -> str:
@@ -302,6 +344,7 @@ def main() -> None:
     name = ep.name
     by_part: dict[str, list[Path]] = {"A": [], "B": [], "C": []}
     srt_full, srt_b, chapters = [], [], []
+    cues: list[tuple[float, str]] = []
     t_full = t_b = 0.0
     badge = None
     if cfg.get("series"):
@@ -311,6 +354,8 @@ def main() -> None:
         clip, dur, subs = make_clip(ep, c, audios[c["id"]], c.get("year"), tmp, args.placeholder, badge)
         print(f"  {c['id']} {dur:5.1f}초")
         by_part[c["part"]].append(clip)
+        if c.get("music"):
+            cues.append((t_full, c["music"]))
         srt_full += [(t_full + a, t_full + b, s) for a, b, s in subs]
         if c["part"] == "B":
             if c.get("chapter"):
@@ -319,10 +364,23 @@ def main() -> None:
             t_b += dur
         t_full += dur
 
-    for part, clips in by_part.items():
-        if clips:
-            concat(clips, out_dir / f"{name}_{part}.mp4")
-    concat(by_part["A"] + by_part["B"] + by_part["C"], out_dir / f"{name}_full.mp4", args.bgm)
+    if args.bgm:  # 음악 하나로 통째로
+        cues = [(0.0, str(args.bgm))]
+    bed = tmp / "bed.wav"
+    has_bed = bool(cues) and make_bed(ep, cues, t_full, cfg.get("music_volume", 0.12), bed)
+    parts = {"A": by_part["A"], "B": by_part["B"], "C": by_part["C"], "full": by_part["A"] + by_part["B"] + by_part["C"]}
+    offsets = {"A": 0.0, "B": sum(map(duration, by_part["A"])), "full": 0.0}
+    offsets["C"] = offsets["B"] + sum(map(duration, by_part["B"]))
+    for part, clips in parts.items():
+        if not clips:
+            continue
+        out = out_dir / f"{name}_{part}.mp4"
+        if has_bed:
+            raw = tmp / f"raw_{part}.mp4"
+            concat(clips, raw)
+            add_bed(raw, bed, offsets[part], out)
+        else:
+            concat(clips, out)
     write_srt(srt_full, out_dir / f"{name}_full.srt")
     write_srt(srt_b, out_dir / f"{name}_B.srt")
     if chapters and chapters[0][0] < 10:  # 유튜브 챕터는 0:00 에서 시작해야 한다
