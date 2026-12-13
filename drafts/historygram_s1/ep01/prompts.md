@@ -1,26 +1,40 @@
-# 1편 「왕을 버린 장수들」 GPT·시댄스 프롬프트
+# 1편 「왕을 버린 장수들」 GPT 프롬프트 (역사그램 화풍)
 
-**화풍: 삽화체** (펜 선 + 수채, 역사 그래픽노블 느낌, 2026-12-13 변경. 기준 그림 `style_ref/`). 이미 받은 그림은 아래 「이미 받은 그림을 삽화로 바꾸기」로 바꾸는 것을 권한다.
+**화풍:** 역사그램 채널과 같아요. 크기만 가로 시트(2×2)로 달라요.
+- 화풍 문구는 역사그램 캐러셀 프롬프트의 공통 문구를 그대로 옮겼어요.
+- 왕건은 역사그램 EP.43과 같은 얼굴과 옷이에요. 왕이 된 뒤에는 누런 금빛 포를 입어요.
 
 **쓰는 법**
-- 아래 프롬프트에는 `BIBLE.md` 의 화풍 문구와 시트 형식 문구가 이미 들어 있다. 코드 칸 하나를 통째로 복사해 GPT에 붙여 넣으면 된다.
-- 0번에서 받은 인물 기준 그림을 1~6번 생성 때 함께 첨부한다. 화풍 참고 그림(`style_ref/` 중 1장)도 함께 첨부하면 화풍이 더 잘 맞는다.
-- 받은 시트는 `ep01/sheets/s1.png` ~ `s6.png` 로 저장한다. 자르기와 영상 조립은 `README.md` 를 본다.
+1. 0번을 먼저 그려요. 이때 `style_ref/hg_ep43_wanggeon_face.jpg`(역사그램 EP.43 왕건 얼굴)를 첨부해요.
+2. 1~6번을 그릴 때는 0번에서 받은 인물 기준 그림을 함께 첨부해요.
+3. 코드 칸 하나를 통째로 복사해 GPT에 붙여 넣어요.
+4. 받은 그림은 `ref_characters`, `s1` ~ `s6` 이름으로 보내요.
 
-GPT 생성 횟수: 인물 기준 1장(시즌 1회) + 시트 6장.
+GPT 생성 횟수: 인물 기준 1장 + 시트 6장.
 
 ---
 
-## 0. 인물 기준 시트 (시즌 첫 편에서 1회)
+## 0. 인물 기준 그림 (시즌 처음 1번)
 
 ```
-Korean historical illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo). Detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic: fine black pen linework with light hatching, soft transparent watercolor wash over the lines, visible watercolor paper texture, semi-realistic proportions and expressive but natural faces, clear natural light, fresh colors (sky blue, ochre, deep indigo, jade green, faded red), rich background detail. Historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes and bokdu hats for officials, lamellar armor for soldiers). Fill the whole frame with the scene: no dark gradient band, no border, no frame. No text, no letters, no numbers, no captions, no speech bubbles, no watermark, no modern objects.
+역사 유튜브 영상에 쓸 인물 기준 그림을 한 장 그려줘. 첨부한 그림(역사그램 EP.43 왕건)과 같은 화풍으로, 왕건은 같은 얼굴로 그려줘.
 
-Character reference sheet: ONE landscape image (1536x1024), 2x2 grid of four equal panels separated by thin white lines, plain dark warm-grey background in each panel, each character shown from the knees up, facing slightly to the side, neutral expression, mouth closed.
-Panel 1 (top-left): Gungye, a gaunt man in his 50s, his left eye closed by an old scar (no eyepatch), wearing a long dark purple monk-like robe and a pointed golden cap.
-Panel 2 (top-right): Wang Geon, a sturdy man in his early 40s with a short neat beard, wearing a dark indigo round-collared official robe (dallyeong) and a black bokdu hat.
-Panel 3 (bottom-left): the same Wang Geon in black lamellar armor with a dark red cloak, no helmet.
-Panel 4 (bottom-right): Lady Yu, a calm woman in her 30s, hair in a neat high bun, wearing a pale ochre long jacket over a high-waisted skirt with a silk shawl.
+[공통 화풍: 역사그램과 같게]
+- 한국 역사 웹툰풍 일러스트. 실사와 웹툰의 중간 정도로 자연스럽게 묘사한 인물. 손으로 그린 듯한 선화와 차분하고 자연스러운 채색, 은은한 종이 질감.
+- 신라 말~고려 초(900~918년), 후삼국 시대 태봉의 도읍 철원 배경과 복식 고증.
+- 4명 모두 같은 화풍, 같은 색감, 같은 인물로 일관되게 그릴 것.
+- 지나치게 매끈한 AI 질감, 과한 광택, 과장된 표정, 시대에 맞지 않는 복식, 중국·일본풍 복식 금지.
+- 그림 안에 글자·한자·로고·서명·워터마크를 넣지 말 것.
+- 인물은 말하지 않는다(입을 다문 자연스러운 표정). 피·상처·잔혹한 장면은 그리지 않는다.
+
+[판 구성]
+- 가로 1536×1024 한 장을 같은 크기의 컷 4개(2줄 × 2칸)로 나눈다. 칸 사이는 얇은 흰 선. 컷 번호는 그리지 않는다.
+- 컷마다 인물 한 명의 허리 위 모습, 살짝 옆을 본 자연스러운 표정, 배경은 철원 궁궐을 흐리게.
+
+1컷. 궁예: 50대 후반의 마른 왕. 날카롭고 차가운 인상, 왼쪽 눈은 오래된 흉터로 감겨 있다(안대 없음). 짙은 자주색 승복풍 긴 비단 포, 머리에 금빛 고깔형 관, 손에 염주.
+2컷. 왕건: 40대 초반의 장수(송악 호족 출신). 넓은 어깨, 넉넉하고 너그러운 인상, 짙은 수염. 이 컷에서는 조정 차림: 짙은 감색(남보라빛) 단령과 검은 복두, 싸움터에서는 비늘 갑옷과 짙은 감색 망토. 왕이 된 뒤에는 짙은 황색(누런 금빛) 비단 포와 검은 관. (역사그램 EP.43 왕건과 같은 얼굴)
+3컷. 같은 왕건의 비늘 갑옷과 짙은 감색 망토 차림.
+4컷. 부인 유씨: 30대 여성. 단정하게 올린 머리, 연한 황토색 긴 저고리와 높은 허리 치마, 비단 숄. 차분하고 굳센 눈빛.
 ```
 
 ---
@@ -28,89 +42,186 @@ Panel 4 (bottom-right): Lady Yu, a calm woman in her 30s, hair in a neat high bu
 ## 1. 시트 1 — 철원의 궁예 (c01~c04)
 
 ```
-Korean historical illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo). Detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic: fine black pen linework with light hatching, soft transparent watercolor wash over the lines, visible watercolor paper texture, semi-realistic proportions and expressive but natural faces, clear natural light, fresh colors (sky blue, ochre, deep indigo, jade green, faded red), rich background detail. Historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes and bokdu hats for officials, lamellar armor for soldiers). Fill the whole frame with the scene: no dark gradient band, no border, no frame. No text, no letters, no numbers, no captions, no speech bubbles, no watermark, no modern objects.
-Make ONE landscape image (1536x1024) divided into a 2x2 grid of four equal panels separated by thin straight white lines. Each panel is a separate wide cinematic shot. Keep the main subject in the vertical middle of each panel, because the top and bottom of each panel will be cropped to 16:9. Order: top-left = 1, top-right = 2, bottom-left = 3, bottom-right = 4. Keep the same characters, faces, costumes, lighting and color grade across all four panels. Do not draw numbers or labels. Characters do not speak: mouths closed or neutral, no shouting faces.
-Use the attached character reference for Gungye.
-Panel 1: Wide establishing shot of a 10th-century Korean palace complex at Cheorwon at dawn, wooden halls with grey tiled roofs on a plain surrounded by low mountains, morning mist.
-Panel 2: Gungye seated on a raised wooden throne in a dim hall, his scarred closed left eye visible, cold stare, candle light from the side.
-Panel 3: Gungye standing before kneeling courtiers, wearing his pointed golden cap and purple robe, raising one hand like a Buddha, incense smoke, two young boys in silk robes standing behind him.
-Panel 4: Rows of officials in round-collared robes and bokdu hats bowing low on a stone courtyard, faces tense and fearful, guards with spears at the edges.
+역사 유튜브 영상에 쓸 그림을 한 장 그려줘. 첨부한 인물 기준 그림과 같은 얼굴·같은 옷으로 그려줘.
+
+[공통 화풍: 역사그램과 같게]
+- 한국 역사 웹툰풍 일러스트. 실사와 웹툰의 중간 정도로 자연스럽게 묘사한 인물. 손으로 그린 듯한 선화와 차분하고 자연스러운 채색, 은은한 종이 질감.
+- 신라 말~고려 초(900~918년), 후삼국 시대 태봉의 도읍 철원 배경과 복식 고증.
+- 4컷 모두 같은 화풍, 같은 색감, 같은 인물로 일관되게 그릴 것.
+- 지나치게 매끈한 AI 질감, 과한 광택, 과장된 표정, 시대에 맞지 않는 복식, 중국·일본풍 복식 금지.
+- 그림 안에 글자·한자·로고·서명·워터마크를 넣지 말 것.
+- 인물은 말하지 않는다(입을 다문 자연스러운 표정). 피·상처·잔혹한 장면은 그리지 않는다.
+
+[판 구성]
+- 가로 1536×1024 한 장을 같은 크기의 가로 컷 4개(2줄 × 2칸)로 나눈다. 칸 사이는 굵기가 일정한 얇은 흰 선.
+- 순서: 윗줄 왼쪽 1컷, 윗줄 오른쪽 2컷, 아랫줄 왼쪽 3컷, 아랫줄 오른쪽 4컷. 컷 번호는 그리지 않는다.
+- 컷마다 위아래가 조금 잘려 16:9가 되므로, 얼굴과 중요한 요소는 컷의 가운데에 두고 위아래 가장자리에 두지 않는다.
+- 컷 아래쪽을 어둡게 비우지 말고 컷 전체를 장면으로 채운다.
+
+[인물: 4컷 모두 같은 얼굴·같은 옷]
+- 궁예: 50대 후반의 마른 왕. 날카롭고 차가운 인상, 왼쪽 눈은 오래된 흉터로 감겨 있다(안대 없음). 짙은 자주색 승복풍 긴 비단 포, 머리에 금빛 고깔형 관, 손에 염주.
+
+[분위기] 새벽 안개와 차가운 궁궐, 불길하고 신비로운 기운.
+
+1컷. 새벽 안개 속 10세기 철원의 궁궐. 낮은 산으로 둘러싸인 들판 위 기와지붕 전각들을 멀리서 본 장면. 사람은 작게만.
+2컷. 어두운 전각의 높은 나무 옥좌에 앉은 궁예. 흉터로 감긴 왼쪽 눈, 차가운 눈빛, 옆에서 비치는 촛불.
+3컷. 향 연기 속에서 무릎 꿇은 신하들 앞에 서서 부처처럼 한 손을 든 궁예(금빛 관, 자주색 포). 뒤에 비단 옷의 어린 두 아들이 서 있다.
+4컷. 돌 마당에 줄지어 엎드린 관복 차림 신하들의 굳은 얼굴, 가장자리에 창을 든 병사들.
 ```
 
 ## 2. 시트 2 — 왕비 강씨 (c05~c08)
 
 ```
-Korean historical illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo). Detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic: fine black pen linework with light hatching, soft transparent watercolor wash over the lines, visible watercolor paper texture, semi-realistic proportions and expressive but natural faces, clear natural light, fresh colors (sky blue, ochre, deep indigo, jade green, faded red), rich background detail. Historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes and bokdu hats for officials, lamellar armor for soldiers). Fill the whole frame with the scene: no dark gradient band, no border, no frame. No text, no letters, no numbers, no captions, no speech bubbles, no watermark, no modern objects.
-Make ONE landscape image (1536x1024) divided into a 2x2 grid of four equal panels separated by thin straight white lines. Each panel is a separate wide cinematic shot. Keep the main subject in the vertical middle of each panel, because the top and bottom of each panel will be cropped to 16:9. Order: top-left = 1, top-right = 2, bottom-left = 3, bottom-right = 4. Keep the same characters, faces, costumes, lighting and color grade across all four panels. Do not draw numbers or labels. Characters do not speak: mouths closed or neutral, no shouting faces.
-Use the attached character reference for Gungye. Night interior of the palace, cold blue light with warm candles.
-Panel 1: Queen Kang, a dignified woman in her 30s in red silk with gold ornaments, kneeling before Gungye and bowing her head, earnestly appealing.
-Panel 2: Close shot of Gungye glaring down, his face half in shadow, the single open eye narrowed with suspicion.
-Panel 3: Only shadows on a paper screen: a tall figure raising an iron rod above a kneeling figure. No blood, no gore, symbolic and restrained.
-Panel 4: An empty royal chamber at night, an overturned cup and a fallen gold hairpin on the wooden floor, a single candle burning out.
+역사 유튜브 영상에 쓸 그림을 한 장 그려줘. 첨부한 인물 기준 그림과 같은 얼굴·같은 옷으로 그려줘.
+
+[공통 화풍: 역사그램과 같게]
+- 한국 역사 웹툰풍 일러스트. 실사와 웹툰의 중간 정도로 자연스럽게 묘사한 인물. 손으로 그린 듯한 선화와 차분하고 자연스러운 채색, 은은한 종이 질감.
+- 신라 말~고려 초(900~918년), 후삼국 시대 태봉의 도읍 철원 배경과 복식 고증.
+- 4컷 모두 같은 화풍, 같은 색감, 같은 인물로 일관되게 그릴 것.
+- 지나치게 매끈한 AI 질감, 과한 광택, 과장된 표정, 시대에 맞지 않는 복식, 중국·일본풍 복식 금지.
+- 그림 안에 글자·한자·로고·서명·워터마크를 넣지 말 것.
+- 인물은 말하지 않는다(입을 다문 자연스러운 표정). 피·상처·잔혹한 장면은 그리지 않는다.
+
+[판 구성]
+- 가로 1536×1024 한 장을 같은 크기의 가로 컷 4개(2줄 × 2칸)로 나눈다. 칸 사이는 굵기가 일정한 얇은 흰 선.
+- 순서: 윗줄 왼쪽 1컷, 윗줄 오른쪽 2컷, 아랫줄 왼쪽 3컷, 아랫줄 오른쪽 4컷. 컷 번호는 그리지 않는다.
+- 컷마다 위아래가 조금 잘려 16:9가 되므로, 얼굴과 중요한 요소는 컷의 가운데에 두고 위아래 가장자리에 두지 않는다.
+- 컷 아래쪽을 어둡게 비우지 말고 컷 전체를 장면으로 채운다.
+
+[인물: 4컷 모두 같은 얼굴·같은 옷]
+- 궁예: 50대 후반의 마른 왕. 날카롭고 차가운 인상, 왼쪽 눈은 오래된 흉터로 감겨 있다(안대 없음). 짙은 자주색 승복풍 긴 비단 포, 머리에 금빛 고깔형 관, 손에 염주.
+- 왕비 강씨: 30대 여성. 붉은 비단 옷과 금 장신구, 꼿꼿하고 기품 있는 자세.
+
+[분위기] 밤의 궁궐, 차가운 푸른 빛과 따뜻한 촛불.
+
+1컷. 옥좌에 앉은 궁예 앞에 무릎 꿇고 고개 숙여 간절히 간언하는 왕비 강씨.
+2컷. 의심에 찬 눈으로 내려다보는 궁예의 얼굴 근접. 얼굴 반은 그늘.
+3컷. 창호지에 비친 그림자만: 쇠몽둥이를 든 큰 그림자와 무릎 꿇은 여인의 그림자. 피 없이 절제된 상징.
+4컷. 밤의 빈 방. 나무 바닥에 엎어진 잔과 떨어진 금비녀, 꺼져 가는 촛불 하나. 사람 없이.
 ```
 
 ## 3. 시트 3 — 의심받는 왕건 (c09~c12)
 
 ```
-Korean historical illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo). Detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic: fine black pen linework with light hatching, soft transparent watercolor wash over the lines, visible watercolor paper texture, semi-realistic proportions and expressive but natural faces, clear natural light, fresh colors (sky blue, ochre, deep indigo, jade green, faded red), rich background detail. Historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes and bokdu hats for officials, lamellar armor for soldiers). Fill the whole frame with the scene: no dark gradient band, no border, no frame. No text, no letters, no numbers, no captions, no speech bubbles, no watermark, no modern objects.
-Make ONE landscape image (1536x1024) divided into a 2x2 grid of four equal panels separated by thin straight white lines. Each panel is a separate wide cinematic shot. Keep the main subject in the vertical middle of each panel, because the top and bottom of each panel will be cropped to 16:9. Order: top-left = 1, top-right = 2, bottom-left = 3, bottom-right = 4. Keep the same characters, faces, costumes, lighting and color grade across all four panels. Do not draw numbers or labels. Characters do not speak: mouths closed or neutral, no shouting faces.
-Use the attached character references for Gungye and Wang Geon.
-Panel 1: A fleet of wooden Korean warships with square sails on a grey sea along a southwestern coastline, Wang Geon in lamellar armor standing at the bow of the lead ship.
-Panel 2: Inside the throne hall, Gungye seated high and pointing at Wang Geon, who stands below in his indigo robe, calm but alert; courtiers lining the walls.
-Panel 3: A young scribe (Choe Eung, thin, green round-collared robe, bokdu hat) stepping down into the courtyard to pick up a brush he dropped, glancing sideways at Wang Geon as he passes close to him.
-Panel 4: Wang Geon prostrate on the floor before the throne, forehead to the ground, while Gungye on the throne leans back laughing silently, a servant bringing a saddle decorated with gold and silver.
+역사 유튜브 영상에 쓸 그림을 한 장 그려줘. 첨부한 인물 기준 그림과 같은 얼굴·같은 옷으로 그려줘.
+
+[공통 화풍: 역사그램과 같게]
+- 한국 역사 웹툰풍 일러스트. 실사와 웹툰의 중간 정도로 자연스럽게 묘사한 인물. 손으로 그린 듯한 선화와 차분하고 자연스러운 채색, 은은한 종이 질감.
+- 신라 말~고려 초(900~918년), 후삼국 시대 태봉의 도읍 철원 배경과 복식 고증.
+- 4컷 모두 같은 화풍, 같은 색감, 같은 인물로 일관되게 그릴 것.
+- 지나치게 매끈한 AI 질감, 과한 광택, 과장된 표정, 시대에 맞지 않는 복식, 중국·일본풍 복식 금지.
+- 그림 안에 글자·한자·로고·서명·워터마크를 넣지 말 것.
+- 인물은 말하지 않는다(입을 다문 자연스러운 표정). 피·상처·잔혹한 장면은 그리지 않는다.
+
+[판 구성]
+- 가로 1536×1024 한 장을 같은 크기의 가로 컷 4개(2줄 × 2칸)로 나눈다. 칸 사이는 굵기가 일정한 얇은 흰 선.
+- 순서: 윗줄 왼쪽 1컷, 윗줄 오른쪽 2컷, 아랫줄 왼쪽 3컷, 아랫줄 오른쪽 4컷. 컷 번호는 그리지 않는다.
+- 컷마다 위아래가 조금 잘려 16:9가 되므로, 얼굴과 중요한 요소는 컷의 가운데에 두고 위아래 가장자리에 두지 않는다.
+- 컷 아래쪽을 어둡게 비우지 말고 컷 전체를 장면으로 채운다.
+
+[인물: 4컷 모두 같은 얼굴·같은 옷]
+- 궁예: 50대 후반의 마른 왕. 날카롭고 차가운 인상, 왼쪽 눈은 오래된 흉터로 감겨 있다(안대 없음). 짙은 자주색 승복풍 긴 비단 포, 머리에 금빛 고깔형 관, 손에 염주.
+- 왕건: 40대 초반의 장수(송악 호족 출신). 넓은 어깨, 넉넉하고 너그러운 인상, 짙은 수염. 조정에서는 짙은 감색(남보라빛) 단령과 검은 복두, 싸움터에서는 비늘 갑옷과 짙은 감색 망토. 왕이 된 뒤에는 짙은 황색(누런 금빛) 비단 포와 검은 관. (역사그램 EP.43 왕건과 같은 얼굴)
+- 최응: 20대의 마른 젊은 문관. 녹색 단령과 검은 복두, 붓과 두루마리.
+
+[분위기] 흐린 바다와 긴장된 궁궐.
+
+1컷. 흐린 바다 위 돛을 단 나무 전선 함대. 맨 앞 배 뱃머리에 비늘 갑옷과 짙은 감색 망토를 두른 왕건이 서 있다.
+2컷. 전각 안, 높은 옥좌의 궁예가 아래에 선 왕건(감색 단령)을 손가락으로 가리킨다. 왕건은 침착하지만 긴장한 모습, 벽을 따라 늘어선 신하들.
+3컷. 젊은 문관 최응이 떨어뜨린 붓을 주우러 뜰로 내려오며 곁을 지나는 왕건을 곁눈질한다.
+4컷. 옥좌 앞 바닥에 이마를 대고 엎드린 왕건, 옥좌에서 소리 없이 크게 웃는 궁예, 금은으로 꾸민 말안장을 들고 오는 시종.
 ```
 
 ## 4. 시트 4 — 918년 6월의 밤 (c13~c16)
 
 ```
-Korean historical illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo). Detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic: fine black pen linework with light hatching, soft transparent watercolor wash over the lines, visible watercolor paper texture, semi-realistic proportions and expressive but natural faces, clear natural light, fresh colors (sky blue, ochre, deep indigo, jade green, faded red), rich background detail. Historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes and bokdu hats for officials, lamellar armor for soldiers). Fill the whole frame with the scene: no dark gradient band, no border, no frame. No text, no letters, no numbers, no captions, no speech bubbles, no watermark, no modern objects.
-Make ONE landscape image (1536x1024) divided into a 2x2 grid of four equal panels separated by thin straight white lines. Each panel is a separate wide cinematic shot. Keep the main subject in the vertical middle of each panel, because the top and bottom of each panel will be cropped to 16:9. Order: top-left = 1, top-right = 2, bottom-left = 3, bottom-right = 4. Keep the same characters, faces, costumes, lighting and color grade across all four panels. Do not draw numbers or labels. Characters do not speak: mouths closed or neutral, no shouting faces.
-Use the attached character references for Wang Geon (indigo robe, then armor) and Lady Yu. Summer night, a nobleman's wooden house in Cheorwon, warm candle light.
-Panel 1: Four armored generals in dark red cloaks (Hong Yu, Bae Hyeon-gyeong, Sin Sung-gyeom the largest of them, Bok Ji-gyeom) quietly entering a courtyard gate at night, one holding a covered lantern.
-Panel 2: The four generals kneeling on the floor of a room, facing Wang Geon in his indigo robe, who sits upright and raises a hand to refuse, stern expression.
-Panel 3: Lady Yu stepping out from behind a hanging curtain, holding black lamellar armor in both hands and lifting it onto Wang Geon's shoulders, determined calm face, candle light.
-Panel 4: Wang Geon in black lamellar armor and red cloak walking out through the gate, surrounded by the four generals, men with torches gathering in the dark street beyond.
+역사 유튜브 영상에 쓸 그림을 한 장 그려줘. 첨부한 인물 기준 그림과 같은 얼굴·같은 옷으로 그려줘.
+
+[공통 화풍: 역사그램과 같게]
+- 한국 역사 웹툰풍 일러스트. 실사와 웹툰의 중간 정도로 자연스럽게 묘사한 인물. 손으로 그린 듯한 선화와 차분하고 자연스러운 채색, 은은한 종이 질감.
+- 신라 말~고려 초(900~918년), 후삼국 시대 태봉의 도읍 철원 배경과 복식 고증.
+- 4컷 모두 같은 화풍, 같은 색감, 같은 인물로 일관되게 그릴 것.
+- 지나치게 매끈한 AI 질감, 과한 광택, 과장된 표정, 시대에 맞지 않는 복식, 중국·일본풍 복식 금지.
+- 그림 안에 글자·한자·로고·서명·워터마크를 넣지 말 것.
+- 인물은 말하지 않는다(입을 다문 자연스러운 표정). 피·상처·잔혹한 장면은 그리지 않는다.
+
+[판 구성]
+- 가로 1536×1024 한 장을 같은 크기의 가로 컷 4개(2줄 × 2칸)로 나눈다. 칸 사이는 굵기가 일정한 얇은 흰 선.
+- 순서: 윗줄 왼쪽 1컷, 윗줄 오른쪽 2컷, 아랫줄 왼쪽 3컷, 아랫줄 오른쪽 4컷. 컷 번호는 그리지 않는다.
+- 컷마다 위아래가 조금 잘려 16:9가 되므로, 얼굴과 중요한 요소는 컷의 가운데에 두고 위아래 가장자리에 두지 않는다.
+- 컷 아래쪽을 어둡게 비우지 말고 컷 전체를 장면으로 채운다.
+
+[인물: 4컷 모두 같은 얼굴·같은 옷]
+- 왕건: 40대 초반의 장수(송악 호족 출신). 넓은 어깨, 넉넉하고 너그러운 인상, 짙은 수염. 조정에서는 짙은 감색(남보라빛) 단령과 검은 복두, 싸움터에서는 비늘 갑옷과 짙은 감색 망토. 왕이 된 뒤에는 짙은 황색(누런 금빛) 비단 포와 검은 관. (역사그램 EP.43 왕건과 같은 얼굴)
+- 부인 유씨: 30대 여성. 단정하게 올린 머리, 연한 황토색 긴 저고리와 높은 허리 치마, 비단 숄. 차분하고 굳센 눈빛.
+- 네 장수(홍유·배현경·신숭겸·복지겸): 30~40대, 비늘 갑옷과 짙은 붉은 망토. 신숭겸이 가장 큰 체격.
+
+[분위기] 여름밤, 철원의 나무 집, 따뜻한 촛불과 등불.
+
+1컷. 밤에 대문 안으로 조용히 들어서는 네 장수. 한 사람이 가린 등불을 들었다.
+2컷. 방바닥에 무릎 꿇은 네 장수, 그 앞에 감색 단령 차림으로 곧게 앉아 손을 들어 거절하는 왕건. 엄한 표정.
+3컷. 늘어진 장막 뒤에서 나온 부인 유씨가 두 손으로 비늘 갑옷을 들어 왕건의 어깨에 입혀 준다. 굳센 얼굴, 촛불.
+4컷. 비늘 갑옷과 짙은 감색 망토 차림의 왕건이 네 장수에게 둘러싸여 대문을 나선다. 그 너머 어두운 거리에 횃불 든 사람들이 모여든다.
 ```
 
 ## 5. 시트 5 — 궁예의 최후 (c17~c20)
 
 ```
-Korean historical illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo). Detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic: fine black pen linework with light hatching, soft transparent watercolor wash over the lines, visible watercolor paper texture, semi-realistic proportions and expressive but natural faces, clear natural light, fresh colors (sky blue, ochre, deep indigo, jade green, faded red), rich background detail. Historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes and bokdu hats for officials, lamellar armor for soldiers). Fill the whole frame with the scene: no dark gradient band, no border, no frame. No text, no letters, no numbers, no captions, no speech bubbles, no watermark, no modern objects.
-Make ONE landscape image (1536x1024) divided into a 2x2 grid of four equal panels separated by thin straight white lines. Each panel is a separate wide cinematic shot. Keep the main subject in the vertical middle of each panel, because the top and bottom of each panel will be cropped to 16:9. Order: top-left = 1, top-right = 2, bottom-left = 3, bottom-right = 4. Keep the same characters, faces, costumes, lighting and color grade across all four panels. Do not draw numbers or labels. Characters do not speak: mouths closed or neutral, no shouting faces.
-Use the attached character reference for Gungye.
-Panel 1: High wide shot at night: a huge crowd of soldiers and townspeople with torches flowing through streets toward a palace gate, more than ten thousand people, flames and smoke.
-Panel 2: Gungye, no longer wearing his golden cap, dressed in plain rough commoner clothes, slipping out of a small north gate of the palace in the dark, looking back over his shoulder.
-Panel 3: Gungye alone in a rocky mountain ravine at grey dawn, exhausted and hungry, crouching by the edge of a barley field and holding ears of barley.
-Panel 4: Very wide distant shot of a lonely mountain path in Bupyeong at dusk, a few villagers' silhouettes surrounding one small figure far away. No blood, no violence shown, restrained and somber.
+역사 유튜브 영상에 쓸 그림을 한 장 그려줘. 첨부한 인물 기준 그림과 같은 얼굴·같은 옷으로 그려줘.
+
+[공통 화풍: 역사그램과 같게]
+- 한국 역사 웹툰풍 일러스트. 실사와 웹툰의 중간 정도로 자연스럽게 묘사한 인물. 손으로 그린 듯한 선화와 차분하고 자연스러운 채색, 은은한 종이 질감.
+- 신라 말~고려 초(900~918년), 후삼국 시대 태봉의 도읍 철원 배경과 복식 고증.
+- 4컷 모두 같은 화풍, 같은 색감, 같은 인물로 일관되게 그릴 것.
+- 지나치게 매끈한 AI 질감, 과한 광택, 과장된 표정, 시대에 맞지 않는 복식, 중국·일본풍 복식 금지.
+- 그림 안에 글자·한자·로고·서명·워터마크를 넣지 말 것.
+- 인물은 말하지 않는다(입을 다문 자연스러운 표정). 피·상처·잔혹한 장면은 그리지 않는다.
+
+[판 구성]
+- 가로 1536×1024 한 장을 같은 크기의 가로 컷 4개(2줄 × 2칸)로 나눈다. 칸 사이는 굵기가 일정한 얇은 흰 선.
+- 순서: 윗줄 왼쪽 1컷, 윗줄 오른쪽 2컷, 아랫줄 왼쪽 3컷, 아랫줄 오른쪽 4컷. 컷 번호는 그리지 않는다.
+- 컷마다 위아래가 조금 잘려 16:9가 되므로, 얼굴과 중요한 요소는 컷의 가운데에 두고 위아래 가장자리에 두지 않는다.
+- 컷 아래쪽을 어둡게 비우지 말고 컷 전체를 장면으로 채운다.
+
+[인물: 4컷 모두 같은 얼굴·같은 옷]
+- 궁예: 50대 후반의 마른 왕. 날카롭고 차가운 인상, 왼쪽 눈은 오래된 흉터로 감겨 있다(안대 없음). 짙은 자주색 승복풍 긴 비단 포, 머리에 금빛 고깔형 관, 손에 염주.
+
+[분위기] 횃불의 밤에서 쓸쓸한 새벽과 노을로.
+
+1컷. 높은 곳에서 본 밤 거리. 횃불을 든 1만이 넘는 병사와 백성이 궁궐 문으로 밀려간다. 불빛과 연기.
+2컷. 금빛 관을 벗고 거친 평민 옷을 입은 궁예가 어둠 속 궁궐 북쪽 작은 문으로 빠져나가며 뒤를 돌아본다.
+3컷. 잿빛 새벽, 바위 골짜기의 보리밭 가에 홀로 웅크려 보리 이삭을 쥔 지치고 굶주린 궁예.
+4컷. 노을 진 부양의 외딴 산길을 아주 멀리서 본 장면. 마을 사람 몇의 실루엣이 멀리 작은 사람 하나를 둘러싼다. 폭력은 보이지 않게, 쓸쓸하게.
 ```
 
 ## 6. 시트 6 — 새 나라 (c21~c24)
 
 ```
-Korean historical illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo). Detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic: fine black pen linework with light hatching, soft transparent watercolor wash over the lines, visible watercolor paper texture, semi-realistic proportions and expressive but natural faces, clear natural light, fresh colors (sky blue, ochre, deep indigo, jade green, faded red), rich background detail. Historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes and bokdu hats for officials, lamellar armor for soldiers). Fill the whole frame with the scene: no dark gradient band, no border, no frame. No text, no letters, no numbers, no captions, no speech bubbles, no watermark, no modern objects.
-Make ONE landscape image (1536x1024) divided into a 2x2 grid of four equal panels separated by thin straight white lines. Each panel is a separate wide cinematic shot. Keep the main subject in the vertical middle of each panel, because the top and bottom of each panel will be cropped to 16:9. Order: top-left = 1, top-right = 2, bottom-left = 3, bottom-right = 4. Keep the same characters, faces, costumes, lighting and color grade across all four panels. Do not draw numbers or labels. Characters do not speak: mouths closed or neutral, no shouting faces.
-Use the attached character reference for Wang Geon.
-Panel 1: Morning in the great hall (Pojeongjeon), Wang Geon in a royal red robe ascending the steps to the throne, rows of officials bowing on both sides, sunbeams through the doors.
-Panel 2: A large silk banner and a royal seal on a lacquered table in the throne hall, scholars kneeling and writing on scrolls (no readable text on the banner or scrolls), symbolizing the new state name.
-Panel 3: Old East Asian thread-bound books (soft paper covers stitched with thread, no leather or hardcover) and paper scrolls on a low dark wooden desk lit by a single candle, an ink stone and brush beside them, quiet and contemplative.
-Panel 4: A silhouette of an armored warlord on horseback (Gyeon Hwon) on a hilltop to the south at sunset, banners behind him, ominous red sky.
-```
+역사 유튜브 영상에 쓸 그림을 한 장 그려줘. 첨부한 인물 기준 그림과 같은 얼굴·같은 옷으로 그려줘.
 
----
+[공통 화풍: 역사그램과 같게]
+- 한국 역사 웹툰풍 일러스트. 실사와 웹툰의 중간 정도로 자연스럽게 묘사한 인물. 손으로 그린 듯한 선화와 차분하고 자연스러운 채색, 은은한 종이 질감.
+- 신라 말~고려 초(900~918년), 후삼국 시대 태봉의 도읍 철원 배경과 복식 고증.
+- 4컷 모두 같은 화풍, 같은 색감, 같은 인물로 일관되게 그릴 것.
+- 지나치게 매끈한 AI 질감, 과한 광택, 과장된 표정, 시대에 맞지 않는 복식, 중국·일본풍 복식 금지.
+- 그림 안에 글자·한자·로고·서명·워터마크를 넣지 말 것.
+- 인물은 말하지 않는다(입을 다문 자연스러운 표정). 피·상처·잔혹한 장면은 그리지 않는다.
 
----
+[판 구성]
+- 가로 1536×1024 한 장을 같은 크기의 가로 컷 4개(2줄 × 2칸)로 나눈다. 칸 사이는 굵기가 일정한 얇은 흰 선.
+- 순서: 윗줄 왼쪽 1컷, 윗줄 오른쪽 2컷, 아랫줄 왼쪽 3컷, 아랫줄 오른쪽 4컷. 컷 번호는 그리지 않는다.
+- 컷마다 위아래가 조금 잘려 16:9가 되므로, 얼굴과 중요한 요소는 컷의 가운데에 두고 위아래 가장자리에 두지 않는다.
+- 컷 아래쪽을 어둡게 비우지 말고 컷 전체를 장면으로 채운다.
 
-## 이미 받은 그림을 삽화로 바꾸기 (구도 유지, 7장)
+[인물: 4컷 모두 같은 얼굴·같은 옷]
+- 왕건: 40대 초반의 장수(송악 호족 출신). 넓은 어깨, 넉넉하고 너그러운 인상, 짙은 수염. 조정에서는 짙은 감색(남보라빛) 단령과 검은 복두, 싸움터에서는 비늘 갑옷과 짙은 감색 망토. 왕이 된 뒤에는 짙은 황색(누런 금빛) 비단 포와 검은 관. (역사그램 EP.43 왕건과 같은 얼굴)
 
-새로 그리는 것보다 이 방법을 권한다. 지금 그림의 구도와 인물 배치가 그대로 남아서 원고와 컷이 맞는다.
-GPT에 **받았던 시트 한 장 + 화풍 참고 그림 1장(`style_ref/ref2_sea.png` 권장)**을 첨부하고 아래 프롬프트를 붙여 넣는다. 0번(인물 기준)부터 바꾸고, 1~6번은 바뀐 인물 기준 그림을 함께 첨부한다.
-받은 그림은 전과 같은 이름(`sheets/s1.png` ~ `s6.png`, 인물 기준은 `sheets/ref_characters.png`)으로 보낸다.
+[분위기] 아침 햇살의 장엄함, 마지막 컷만 불길한 노을.
 
-```
-Redraw the first attached image (the 2x2 sheet) in the illustration style of the other attached style-reference image. Keep EXACTLY the same layout: the same 2x2 grid of four panels separated by thin straight white lines, the same composition, camera angle, characters, poses, costumes and objects in each panel. Change only the rendering style. Do not copy the content of the style reference.
-Style: detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic. Fine black pen linework with light hatching, soft transparent watercolor wash, visible watercolor paper texture, semi-realistic natural faces, clear natural light, fresh colors (sky blue, ochre, deep indigo, jade green, faded red).
-Fill every panel completely: no dark gradient band, no border. Same size (1536x1024). No text, no letters, no numbers, no captions, no speech bubbles, no watermark.
+1컷. 아침의 큰 전각(포정전). 짙은 황색(누런 금빛) 비단 포와 검은 관 차림의 왕건이 옥좌로 오르는 계단을 오른다(뒷모습). 양옆에 엎드린 신하들, 문으로 드는 햇살.
+2컷. 전각 안 칠한 탁자 위의 큰 비단 깃발과 옥새, 무릎 꿇고 두루마리에 붓으로 쓰는 학자들(읽히는 글씨 없이).
+3컷. 촛불 하나가 비추는 낮은 나무 서안 위, 실로 꿰맨 옛 책(가죽·양장 아님)과 두루마리, 벼루와 붓. 사람 없이 고요하게.
+4컷. 노을 진 남쪽 언덕 위 말을 탄 갑옷 차림 장수(견훤)의 실루엣, 뒤로 깃발들. 불길한 붉은 하늘.
 ```
 
 ---

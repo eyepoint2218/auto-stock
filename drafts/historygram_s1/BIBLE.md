@@ -31,31 +31,30 @@
 - 승자의 기록이라는 한계는 필요한 곳에서 밝힌다.
 - 야사·드라마 설정(궁예 안대 등)은 쓰지 않는다.
 
-## 4. 화풍 문구 (모든 GPT 프롬프트 맨 앞에 붙인다)
+## 4. 화풍 (역사그램과 같게, 크기만 다름)
 
-삽화체: 펜 선 + 수채, 역사 그래픽노블 느낌. 사진·실사 느낌은 쓰지 않는다. (2026-12-13 변경)
-기준 그림: `style_ref/` 의 4장. GPT에서 그릴 때 1~2장을 **화풍 참고용**으로 함께 첨부한다(내용은 따라 하지 않음).
-
-```
-Korean historical illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo).
-Detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic:
-fine black pen linework with light hatching, soft transparent watercolor wash over the lines, visible watercolor paper texture,
-semi-realistic proportions and expressive but natural faces, clear natural light, fresh colors
-(sky blue, ochre, deep indigo, jade green, faded red), rich background detail.
-Historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes
-and bokdu hats for officials, lamellar armor for soldiers).
-Fill the whole frame with the scene: no dark gradient band, no border, no frame.
-No text, no letters, no numbers, no captions, no speech bubbles, no watermark, no modern objects.
-```
-
-## 5. 시트 형식 문구 (화풍 문구 다음에 붙인다)
+역사그램 캐러셀(`historygram/prompt.py` 의 STYLE)과 같은 화풍 문구를 쓴다. 2026-12-13 사용자 결정: "이미지 스타일은 사이즈 빼고 역사그램과 동일".
 
 ```
-Make ONE landscape image (1536x1024) divided into a 2x2 grid of four equal panels separated by thin straight white lines.
-Each panel is a separate wide cinematic shot. Keep the main subject in the vertical middle of each panel,
-because the top and bottom of each panel will be cropped to 16:9. Order: top-left = 1, top-right = 2, bottom-left = 3, bottom-right = 4.
-Keep the same characters, faces, costumes, lighting and color grade across all four panels. Do not draw numbers or labels.
-Characters do not speak: mouths closed or neutral, no shouting faces.
+- 한국 역사 웹툰풍 일러스트. 실사와 웹툰의 중간 정도로 자연스럽게 묘사한 인물. 손으로 그린 듯한 선화와 차분하고 자연스러운 채색, 은은한 종이 질감.
+- {시대·장소} 배경과 복식 고증.
+- 같은 화풍, 같은 색감, 같은 인물로 일관되게 그릴 것.
+- 지나치게 매끈한 AI 질감, 과한 광택, 과장된 표정, 시대에 맞지 않는 복식, 중국·일본풍 복식 금지.
+- 그림 안에 글자·한자·로고·서명·워터마크를 넣지 말 것.
+```
+
+- 역사그램에서 이미 그린 인물은 그 얼굴·옷을 따른다. 고려 왕의 포 색은 역사그램 회차별 색을 따른다(왕건 누런 금빛, 혜종 청록, 정종 황갈색, 광종 진홍, 경종 회록색, 성종 남색, 목종 청회색, 현종 적갈색 …).
+- 다른 점(크기 때문): 가로 2×2 시트, 컷 아래 1/3을 비우지 않고 장면으로 채운다, 정체 숨기기(뒷모습만) 규칙은 쓰지 않는다.
+- 참고 그림: `style_ref/` (역사그램 EP.43 왕건 등).
+
+## 5. 시트 형식 (판 구성)
+
+```
+[판 구성]
+- 가로 1536×1024 한 장을 같은 크기의 가로 컷 4개(2줄 × 2칸)로 나눈다. 칸 사이는 굵기가 일정한 얇은 흰 선.
+- 순서: 윗줄 왼쪽 1컷, 윗줄 오른쪽 2컷, 아랫줄 왼쪽 3컷, 아랫줄 오른쪽 4컷. 컷 번호는 그리지 않는다.
+- 컷마다 위아래가 조금 잘려 16:9가 되므로, 얼굴과 중요한 요소는 컷의 가운데에 두고 위아래 가장자리에 두지 않는다.
+- 컷 아래쪽을 어둡게 비우지 말고 컷 전체를 장면으로 채운다.
 ```
 
 ## 6. 인물 기준 (시즌 시작 때 1장 생성, 이후 매 시트에 첨부)
@@ -65,7 +64,7 @@ Characters do not speak: mouths closed or neutral, no shouting faces.
 | 인물 | 고정 외모 |
 |---|---|
 | 궁예 | 50대 남성, 마른 얼굴, 왼쪽 눈은 오래된 흉터로 감겨 있음(안대 없음), 짙은 자주색 승복풍 긴 도포, 금빛 고깔형 관 |
-| 왕건 | 40대 초반 남성, 단단한 체격, 짧게 다듬은 수염, 평소엔 짙은 남색 단령·복두, 거사 때는 검은 찰갑 |
+| 왕건 | 역사그램 EP.43과 같은 얼굴. 40대 초반, 넓은 어깨, 넉넉하고 너그러운 인상, 짙은 수염. 조정에선 짙은 감색 단령·복두, 싸움터에선 비늘 갑옷+짙은 감색 망토, 왕이 된 뒤 누런 금빛 포+검은 관 |
 | 부인 유씨 (신혜왕후) | 30대 여성, 단정한 올림머리, 연한 황토색 긴 저고리와 높은 허리 치마, 비단 숄 |
 | 왕비 강씨 | 30대 여성, 붉은 비단 옷, 금 장신구, 꼿꼿한 자세 |
 | 최응 | 20대 문관, 마른 체구, 녹색 단령·복두, 붓과 두루마리 |
