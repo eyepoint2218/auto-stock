@@ -1,0 +1,43 @@
+# 혜택알람: bhc '메리 치킨 박스' 어드벤트 캘린더 (12/1~12/25, bhc 앱, 매일 쿠폰 1종 + 누적 출석 보너스)
+# 확인 2026-12-14 05:25 (KST) — 출처(검색 결과로 확인, 이 세션에서 기사 본문 직접 열람은 네트워크 차단), 기사 12/8~12/9:
+#   뉴스1 https://www.news1.kr/industry/distribution/6380676
+#   네이트뉴스 https://news.nate.com/view/20261209n10121
+#   이코노미사이언스 https://www.e-science.co.kr/news/articleView.html?idxno=141833
+#   스마트경제 http://www.dailysmart.co.kr/news/articleView.html?idxno=133841
+#   스페셜타임스 https://www.specialtimes.co.kr/news/articleView.html?idxno=496043
+#   인사이트 https://www.insight.co.kr/news/585381
+#   딜사이트경제TV https://news.dealsitetv.com/articles/179837
+#   더페어 https://www.thefairnews.co.kr/news/articleView.html?idxno=97015
+#   확인된 내용: 12/1~12/25 bhc 자사 앱 이벤트 페이지에서 날짜별 상자를 열어 치킨·사이드 쿠폰(총 25종, 하루 1종 공개) 받기, 받은 쿠폰은 당일 사용.
+#   누적 출석 7일 5,000원(2만원 이상)·15일 7,000원(3만원 이상)·25일 10,000원(4만원 이상) 할인 쿠폰, 출석 쿠폰 다운로드·사용 12/31까지.
+#   7일 이상 출석 + 쿠폰 1회 이상 사용 시 경품 응모(36명), 응모자 전원 치즈볼 1,000원 할인 쿠폰.
+# 미확인(카드에 쓰지 않음): 날짜별 쿠폰 내용·할인 금액, 배달·포장 적용 범위, 참여 매장. 12/15 시작이면 12/25까지 최대 11일 출석이라 15·25일 보너스는 카드에 안 씀
+# 이미 시작한 혜택(12/1~) — 승인 시 즉시 업로드 대상
+publish_at: "2026-12-15 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://www.news1.kr/industry/distribution/6380676
+cover_candidates: true
+theme: dark
+title: "bhc\n매일 치킨 쿠폰\n12/25까지"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      12/1~12/25 bhc 앱 이벤트 페이지 접속
+      오늘 날짜 상자 열고 쿠폰 받기 (당일 사용)
+      누적 7일 출석 시 5,000원 쿠폰 추가 (2만원 이상 주문)
+caption: |
+  bhc 치킨 쿠폰 매일 받기, 메리 치킨 박스 할인 이벤트 (12월 25일까지)
+
+  기간: 2026년 12월 1일 ~ 12월 25일 (출석 보너스 쿠폰은 12월 31일까지 다운로드·사용)
+  대상: bhc 앱 이용 고객
+  혜택: 하루 한 종씩 공개되는 치킨·사이드 메뉴 할인 쿠폰 (받은 날 당일 사용), 누적 출석 7일 5,000원(2만원 이상 주문)·15일 7,000원(3만원 이상)·25일 10,000원(4만원 이상) 할인 쿠폰
+  방법: bhc 앱 이벤트 페이지에서 날짜별 상자를 열어 쿠폰 받기
+
+  날짜별 쿠폰 내용과 세부 조건은 bhc 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [bhc, bhc쿠폰, 치킨쿠폰, 메리치킨박스]
