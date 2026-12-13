@@ -1,0 +1,32 @@
+# 후킹: 결과 먼저 + 숫자 / 최신작 2 + 명작 1
+publish_at: "2027-01-07 18:00"
+format: carousel
+label: MOOD
+theme: light
+title: "최악의 하루 끝에\n웃게 되는 영화 3편"
+subtitle: "오늘 망했다 싶은 날 틀어 보세요"
+bubble: "오늘 망함"
+items:
+  - title: 배드 데이
+    ott: 넷플릭스
+    genre: 코미디
+    tmdb: movie/1515392
+    desc: 인생 최악의 하루를 보내는 싱글맘 조이, 딸과의 작은 약속 하나만은 지키려 안간힘을 써요. 카메론 디아즈 주연.
+    bubble: "나보다 최악"
+  - title: 호퍼스
+    ott: 디즈니+
+    genre: 애니메이션
+    tmdb: movie/1327819
+    desc: 로봇 비버가 되어 동물들의 세계에 잠입한 메이블, 동물들의 말을 알아듣게 되면서 모험이 시작돼요.
+  - title: 인사이드 아웃
+    ott: 디즈니+
+    genre: 애니메이션
+    tmdb: "movie:Inside Out"
+    desc: 열한 살 라일리의 머릿속 감정들, 기쁨과 슬픔이 함께 길을 잃으면서 벌어지는 이야기.
+caption: |
+  오늘 하루 정말 망했다 싶다면
+  보고 나면 조금은 웃게 되는 영화 3편이에요.
+
+  저장해두고 힘든 날 꺼내 보세요
+hashtags: [배드데이, 호퍼스, 인사이드아웃]
+credits: "이미지 출처: 각 OTT 공식 포스터·스틸 (via TMDB). 모든 이미지의 저작권은 각 제작사에 있습니다."
