@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[3]  # 저장소 루트
 FONT_B = ROOT / "assets/fonts/Pretendard-Bold.otf"
 FONT_K = ROOT / "assets/fonts/Pretendard-Black.otf"
 LEAD, TAIL = 0.4, 0.8  # 컷마다 나레이션 앞뒤 여백(초)
-SUB_SIZE, SUB_LINE = 50, 20  # 자막 글자 크기, 한 줄 최대 글자 수
+SUB_SIZE, SUB_LINE = 48, 22  # 자막 글자 크기, 한 줄 최대 글자 수
 
 
 def run(cmd: list[str]) -> None:
@@ -102,17 +102,23 @@ def wrap(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
 
 
 def sub_png(text: str, out: Path) -> None:
+    """영화 자막처럼: 배경 상자 없이 흰 글씨 + 얇은 검은 테두리 + 부드러운 그림자."""
+    from PIL import ImageFilter
     font = ImageFont.truetype(str(FONT_B), SUB_SIZE)
-    lines = wrap(text, font, int(SUB_SIZE * SUB_LINE * 0.95))
-    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    lh = int(SUB_SIZE * 1.35)
-    bottom = H - 70
+    lines = wrap(text, font, int(SUB_SIZE * SUB_LINE * 1.05))
+    lh = int(SUB_SIZE * 1.32)
+    bottom = H - 72
     top = bottom - lh * len(lines)
-    tw = max(font.getlength(l) for l in lines)
-    d.rounded_rectangle((W / 2 - tw / 2 - 30, top - 18, W / 2 + tw / 2 + 30, bottom + 12), 14, fill=(0, 0, 0, 150))
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
     for i, l in enumerate(lines):
-        d.text((W / 2, top + i * lh), l, font=font, fill="white", anchor="ma")
+        sd.text((W / 2 + 2, top + i * lh + 3), l, font=font, fill=(0, 0, 0, 200), anchor="ma",
+                stroke_width=4, stroke_fill=(0, 0, 0, 200))
+    img = shadow.filter(ImageFilter.GaussianBlur(5))
+    d = ImageDraw.Draw(img)
+    for i, l in enumerate(lines):
+        d.text((W / 2, top + i * lh), l, font=font, fill=(255, 255, 255, 255), anchor="ma",
+               stroke_width=2, stroke_fill=(0, 0, 0, 230))
     img.save(out)
 
 
