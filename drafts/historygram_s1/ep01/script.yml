@@ -15,7 +15,7 @@ tempo: 0.95
 # 배경음악: 컷의 music: m1 부터 다음 music 까지 ep01/music/m1.mp3 를 깐다 (music.md 참고)
 music_volume: 0.12
 
-crop_shift: {c02: -0.7, c03: -0.6, c10: -0.5, c15: -0.5}
+crop_shift: {c02: -0.7, c03: -0.6, c10: -0.5, c13: -0.4, c14: -0.5, c15: -0.9}
 
 cuts:
   - id: a1
