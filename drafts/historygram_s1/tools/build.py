@@ -254,7 +254,7 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
         fg.append(f"[{last}][{k + 2}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[v{k + 1}]")
         last = f"v{k + 1}"
     fg.append(f"[{last}]format=yuv420p[vout]")
-    fg.append(f"[1:a]aresample=44100,aformat=channel_layouts=stereo,adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad,atrim=duration={dur:.3f}[aout]")
+    fg.append(f"[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,aformat=channel_layouts=stereo,adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad,atrim=duration={dur:.3f}[aout]")
     out = tmp / f"clip_{cid}.mp4"
     cmd += ["-filter_complex", ";".join(fg), "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", str(out)]
