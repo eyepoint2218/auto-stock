@@ -19,6 +19,7 @@ channel: deals
 draft: true
 cover_style: photo
 cover_image: img/cover.jpg   # bhc 공식 홍보 배너 '메리 치킨 박스' (스마트경제 기사 게재), 사람 없음
+cover_fit: contain   # 가로 배너라 잘리지 않게 전체 표시 (사용자 요청)
 theme: dark
 title: "bhc\n매일 치킨 쿠폰\n12/25까지"
 items:
