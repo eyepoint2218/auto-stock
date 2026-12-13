@@ -147,6 +147,18 @@ def title_png(text: str, out: Path) -> None:
     img.save(out)
 
 
+def fallback_image(src: Path, fb: dict, out: Path) -> None:
+    """src 의 focus 영역(가로·세로 비율 0~1: [x0, y0, 너비])을 16:9 로 잘라 키우고, dim 만큼 어둡게."""
+    from PIL import ImageEnhance
+    img = Image.open(src).convert("RGB")
+    x0, y0, fw = fb.get("focus", [0, 0, 1])
+    box = (int(x0 * W), int(y0 * H), int((x0 + fw) * W), int((y0 + fw) * H))
+    img = img.crop(box).resize((W, H), Image.LANCZOS)
+    if fb.get("dim"):
+        img = ImageEnhance.Brightness(img).enhance(1 - fb["dim"])
+    img.save(out)
+
+
 def placeholder(cid: str, out: Path) -> None:
     img = Image.new("RGB", (W, H), (58, 56, 52))
     d = ImageDraw.Draw(img)
@@ -178,6 +190,12 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
     nf = int(round(dur * FPS))
     cid = cut["id"]
     image = ep / "cuts" / f"{cut.get('image', cid)}.png"
+    fb = cut.get("fallback")
+    if fb and not image.exists():  # 아직 그림이 없으면 다른 컷 일부를 확대해 임시로 쓴다
+        src = ep / "cuts" / f"{fb['image']}.png"
+        if src.exists():
+            image = tmp / f"fb_{cid}.png"
+            fallback_image(src, fb, image)
     video = ep / "videos" / f"{cut['video']}.mp4" if cut.get("video") else None
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]

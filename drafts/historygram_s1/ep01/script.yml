@@ -46,6 +46,7 @@ cuts:
   # 시트 2: 왕비 강씨
   - id: c05
     part: B
+    fallback: {image: c01, focus: [0.42, 0.25, 0.55], dim: 0.35}   # 시트 2가 없을 때: 궁궐 확대(밤처럼 어둡게)
     chapter: 왕비 강씨
     year: "915년"
     motion: in
@@ -53,16 +54,19 @@ cuts:
     text: "915년, 왕비 강씨가 나섰습니다. 왕이 법도에 어긋난 일을 많이 한다며, 얼굴빛을 바로 하고 간언했습니다."
   - id: c06
     part: B
+    fallback: {image: c02, focus: [0.25, 0.0, 0.65], dim: 0.2}    # 궁예 얼굴 확대
     motion: in
     emotion: tonedown
     text: "궁예는 관심법으로 보았다며, 왕비가 다른 사내와 정을 통했다고 몰아세웠습니다."
   - id: c07
     part: B
+    fallback: {image: c23, focus: [0.55, 0.0, 0.45], dim: 0.3}    # 꺼져 가는 촛불
     motion: out
     emotion: tonedown
     text: "삼국사기에 따르면 궁예는 왕비를 잔혹하게 죽였고, 뒤이어 두 아들마저 죽였습니다."
   - id: c08
     part: B
+    fallback: {image: c10, focus: [0.0, 0.25, 0.5], dim: 0.25}   # 줄지어 선 신하들
     motion: left
     emotion: tonedown
     text: "그 뒤로 의심은 더 깊어졌습니다. 장수와 관리부터 백성까지, 죄 없이 죽는 사람이 잇따랐다고 기록은 전합니다."
