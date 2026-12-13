@@ -35,7 +35,7 @@ FONT_K = ROOT / "assets/fonts/Pretendard-Black.otf"
 LEAD, TAIL = 0.6, 1.2  # 컷마다 나레이션 앞뒤 여백(초)
 CH_PAUSE = 0.6  # 새 장(chapter)이 시작하는 컷은 앞 여백을 더 둔다
 XD = 0.8  # 장면 전환 디졸브 길이(초). 앞 컷 꼬리와 다음 컷 머리가 겹친다 (여백 합 LEAD+TAIL 보다 짧게)
-SUB_SIZE, SUB_LINE = 48, 22  # 자막 글자 크기, 한 줄 최대 글자 수
+SUB_SIZE, SUB_LINE = 62, 22  # 자막 글자 크기, 한 줄 최대 글자 수 (SUB_LINE 을 바꾸면 문장 나눔이 달라져 camera 의 at 번호가 어긋난다)
 
 
 def run(cmd: list[str]) -> None:
@@ -117,12 +117,12 @@ def sub_png(text: str, out: Path) -> None:
     sd = ImageDraw.Draw(shadow)
     for i, l in enumerate(lines):
         sd.text((W / 2 + 2, top + i * lh + 3), l, font=font, fill=(0, 0, 0, 200), anchor="ma",
-                stroke_width=4, stroke_fill=(0, 0, 0, 200))
+                stroke_width=5, stroke_fill=(0, 0, 0, 200))
     img = shadow.filter(ImageFilter.GaussianBlur(5))
     d = ImageDraw.Draw(img)
     for i, l in enumerate(lines):
         d.text((W / 2, top + i * lh), l, font=font, fill=(255, 255, 255, 255), anchor="ma",
-               stroke_width=2, stroke_fill=(0, 0, 0, 230))
+               stroke_width=3, stroke_fill=(0, 0, 0, 230))
     img.save(out)
 
 
