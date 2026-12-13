@@ -1,0 +1,30 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "http://www.dailysmart.co.kr/news/articleView.html?idxno=133841",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://cdn.dailysmart.co.kr/news/photo/202612/133841_133146_2642.jpg"
+      },
+      {
+        "image": "img/cand_02.jpg",
+        "src": "https://cdn.dailysmart.co.kr/news/thumbnail/custom/20261214/133591_132890_2212_1796271732_270.jpg"
+      },
+      {
+        "image": "img/cand_07.jpg",
+        "src": "https://cdn.dailysmart.co.kr/news/thumbnail/custom/20261214/134053_133352_2025_1796980826_250.jpg"
+      },
+      {
+        "image": "img/cand_08.jpg",
+        "src": "https://cdn.dailysmart.co.kr/news/thumbnail/custom/20261214/134048_133347_346_1796978046_250.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "http://www.dailysmart.co.kr/news/articleView.html?idxno=133841",
+    "page_url": "http://www.dailysmart.co.kr/news/articleView.html?idxno=133841",
+    "image": "img/cover_web.jpg",
+    "src": "https://cdn.dailysmart.co.kr/news/photo/202612/133841_133146_2642.jpg"
+  }
+}
