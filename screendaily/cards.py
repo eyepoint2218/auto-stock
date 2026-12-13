@@ -1570,9 +1570,10 @@ def crop_mapper(src_size, target, centering):
 
 
 def draw_speech(canvas: Image.Image, text: str, center, speaker, size: int = 40, max_tail: int = 120,
-                pull: bool = False):
+                pull: bool = False, gap: int = 30):
     """말풍선: 타원 + 말하는 사람(speaker) 쪽으로 뻗는 꼬리.
-    pull: 꼬리가 말하는 사람에게 닿지 않을 만큼 멀면 풍선을 그쪽으로 당긴다."""
+    pull: 꼬리가 말하는 사람에게 닿지 않을 만큼 멀면 풍선을 그쪽으로 당긴다.
+    gap: 꼬리 끝과 말하는 사람(입) 사이에 남기는 거리(px)."""
     import math
     f = font(B, size)
     lines = wrap(text, f, 380)
@@ -1584,16 +1585,19 @@ def draw_speech(canvas: Image.Image, text: str, center, speaker, size: int = 40,
     ang = math.atan2(sy - cy, sx - cx)
 
     def edge(a, shrink=0.0):
-        return (cx + (ew / 2 - shrink) * math.cos(a), cy + (eh / 2 - shrink) * math.sin(a))
+        # 중심에서 a 방향으로 쏜 선이 타원과 만나는 점 (꼬리가 정확히 말하는 사람 쪽을 향하게)
+        ax, by = ew / 2 - shrink, eh / 2 - shrink
+        r = 1 / math.hypot(math.cos(a) / ax, math.sin(a) / by)
+        return (cx + r * math.cos(a), cy + r * math.sin(a))
 
     e = edge(ang)
     dist = math.hypot(sx - e[0], sy - e[1])
-    if pull and dist - 30 > max_tail:
-        move = dist - 30 - max_tail
+    if pull and dist - gap > max_tail:
+        move = dist - gap - max_tail
         cx, cy = cx + move * math.cos(ang), cy + move * math.sin(ang)
         e = edge(ang)
         dist = math.hypot(sx - e[0], sy - e[1])
-    tail = max(30.0, min(max_tail, dist - 30))
+    tail = max(30.0, min(max_tail, dist - gap))
     tip = (e[0] + tail * math.cos(ang), e[1] + tail * math.sin(ang))
     spread = 0.16 if ew > eh * 1.6 else 0.22
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))

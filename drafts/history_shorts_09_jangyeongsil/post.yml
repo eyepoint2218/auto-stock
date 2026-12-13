@@ -51,7 +51,7 @@ shots:
       - text: "세종은 그를\n이렇게 *아꼈다*"
         say: "세종은 그를 이렇게 아꼈습니다."
         bubble: "이 사람 아니면\n못 만들었다"
-        bubble_pos: "0.64,0.09>0.33,0.30"
+        bubble_pos: "0.64,0.09>0.30,0.245"
         speaker: 왕
   - image: img/s08.jpg
     beats:
@@ -84,7 +84,7 @@ shots:
       - text: "세종은\n벌을 줄여 준다"
         say: "세종은 벌을 줄여 주었습니다."
         bubble: "두 등급을\n줄여 주어라"
-        bubble_pos: "0.80,0.10>0.52,0.34"
+        bubble_pos: "0.80,0.10>0.40,0.35"
         speaker: 왕
       - text: "그래도\n곤장 *80대*"
         say: "그래도 곤장 80대."

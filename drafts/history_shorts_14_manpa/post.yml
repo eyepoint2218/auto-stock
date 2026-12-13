@@ -60,14 +60,14 @@ shots:
         say: "왕이 대나무에 대해 물었습니다."
         bubble: "대나무는 왜\n갈라지는가"
         speaker: 왕
-        bubble_pos: "0.74,0.12>0.47,0.37"
+        bubble_pos: "0.74,0.12>0.43,0.39"
   - image: img/s09.jpg
     beats:
       - text: "손뼉도 *두 손*이\n맞아야 소리가 나듯"
         say: "용은, 손뼉도 두 손이 맞아야 소리가 나듯,"
         bubble: "합쳐야\n소리가 납니다"
         speaker: 장군
-        bubble_pos: "0.24,0.14>0.40,0.38"
+        bubble_pos: "0.24,0.14>0.43,0.40"
   - image: img/s10.jpg
     beats:
       - text: "이 대나무로 *피리*를\n만들어 불라고 한다"

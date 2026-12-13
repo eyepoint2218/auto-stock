@@ -35,14 +35,14 @@ shots:
         say: "왕은, 아무리 정숙한 여인이라도 남몰래 달콤한 말로 꾀면 넘어간다며,"
         bubble: "꾀면 넘어가지\n않겠느냐"
         speaker: 왕
-        bubble_pos: "0.18,0.10>0.52,0.32"
+        bubble_pos: "0.20,0.08>0.57,0.29"
   - image: img/s04.jpg
     beats:
       - text: "도미는 아내가\n*죽어도* 변치 않는다고 답한다"
         say: "도미는 제 아내만은 죽어도 변하지 않을 거라고 답했습니다."
         bubble: "제 아내는\n죽어도 안 변합니다"
         speaker: 장군
-        bubble_pos: "0.82,0.07>0.55,0.32"
+        bubble_pos: "0.80,0.06>0.54,0.275"
   - image: img/s05.jpg
     beats:
       - text: "왕은 도미를\n궁에 *붙잡아* 두고"
@@ -61,7 +61,7 @@ shots:
         say: "아내는 순순히 따르겠다며,"
         bubble: "먼저 방에\n들어가 계세요"
         speaker: 젊은여성
-        bubble_pos: "0.84,0.07>0.47,0.34"
+        bubble_pos: "0.80,0.12>0.42,0.36"
   - image: img/s08.jpg
     beats:
       - text: "그런데 방에 들어간 건\n*몸종*이었다"
@@ -86,7 +86,7 @@ shots:
         say: "아내는 지금은 몸이 깨끗하지 않으니 다른 날 오겠다며,"
         bubble: "다른 날\n씻고 오겠습니다"
         speaker: 젊은여성
-        bubble_pos: "0.84,0.06>0.50,0.38"
+        bubble_pos: "0.78,0.07>0.43,0.39"
   - image: img/s13.jpg
     beats:
       - text: "그 길로 *달아난다*"

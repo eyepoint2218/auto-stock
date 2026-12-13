@@ -182,7 +182,7 @@ def beat_layer(post, shot: dict, beat: dict) -> Image.Image:
             sx, sy = m(*sp)
             cx = min(max(cx, 240), W - 240)
             cy = min(max(cy + TOP, TOP + 110), BUBBLE_BOTTOM - 80)
-            draw_speech(lay, text, (cx, cy), (sx, sy + TOP), size=46, pull=True)
+            draw_speech(lay, text, (cx, cy), (sx, sy + TOP), size=46, pull=True, gap=8, max_tail=300)  # 꼬리 끝이 입에 거의 닿게, 풍선은 얼굴을 덜 가리게 떨어뜨려 둠
     d = ImageDraw.Draw(lay)
     size = int(beat.get("size", 0) or 0) or (86 if shot.get("big") else 74)
     draw_text(d, str(beat.get("text", "")), SUB_X, SUB_Y if not shot.get("big") else (TOP + IMG_H * 0.45),

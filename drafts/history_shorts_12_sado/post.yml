@@ -34,7 +34,7 @@ shots:
       - text: "왕은 칼을 들고\n*자결*을 명한다"
         say: "그런데 왕은 칼을 들고, 아들에게 스스로 목숨을 끊으라 명했습니다."
         bubble: "어서\n자결하라"
-        bubble_pos: "0.80,0.11>0.58,0.24"
+        bubble_pos: "0.80,0.11>0.55,0.265"
         speaker: 장군
   - image: img/s04.jpg
     beats:
@@ -95,7 +95,7 @@ shots:
       - text: "왕이 된 정조가\n*신하들* 앞에서 한 말"
         say: "왕이 된 정조가 신하들 앞에서 한 말."
         bubble: "과인은\n사도세자의\n아들이다"
-        bubble_pos: "0.82,0.12>0.63,0.29"
+        bubble_pos: "0.82,0.12>0.64,0.295"
         speaker: 왕
   - image: img/s17.jpg
     beats:
