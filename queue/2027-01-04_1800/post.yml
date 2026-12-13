@@ -1,0 +1,32 @@
+# 후킹: 상황 공감 + 숫자 / 최신작 1 + 명작 2
+publish_at: "2027-01-04 18:00"
+format: carousel
+label: MOOD
+theme: light
+title: "새해엔 연애할래요\n설레는 드라마 3편"
+subtitle: "새해 첫 월요일, 연애 세포 깨우기"
+bubble: "나도 연애"
+items:
+  - title: 미혼남녀의 효율적 만남
+    ott: 티빙
+    genre: 로맨스
+    tmdb: tv/287344
+    desc: 일은 잘하는데 연애만큼은 안 풀리는 서른 넘은 이의영, 직접 사랑을 찾아 나서기로 해요. 한지민·박성훈 주연.
+    bubble: "효율 연애?"
+  - title: 사내맞선
+    ott: 넷플릭스
+    genre: 로맨틱 코미디
+    tmdb: "tv:Business Proposal"
+    desc: 친구 대신 나간 맞선 자리, 하필 상대가 우리 회사 사장님. 안효섭·김세정 주연.
+  - title: 그 해 우리는
+    ott: 넷플릭스
+    genre: 로맨스
+    tmdb: "tv:Our Beloved Summer"
+    desc: 고등학교 때 다큐멘터리를 찍었던 전 연인이 10년 뒤 다시 카메라 앞에 서요. 최우식·김다미 주연.
+caption: |
+  새해엔 연애 좀 해보고 싶다면
+  보다 보면 연애 세포가 깨어나는 드라마 3편이에요.
+
+  저장해두고 이번 주 퇴근길에 꺼내 보세요
+hashtags: [미혼남녀의효율적만남, 사내맞선, 그해우리는]
+credits: "이미지 출처: 각 OTT 공식 포스터·스틸 (via TMDB). 모든 이미지의 저작권은 각 제작사에 있습니다."
