@@ -22,6 +22,7 @@ items:
     ott: 넷플릭스
     genre: 다큐멘터리
     tmdb: "movie:American Murder: The Family Next Door"
+    image: img/0d7007_poster.jpg   # 스틸에 실제 피해 가족 사진이 있어 포스터 사용
     desc: 평범해 보이던 한 가족이 사라진 실제 사건을 실제 영상과 메시지만으로 따라가는 다큐멘터리.
 caption: |
   밤에 혼자 보기엔 조금 무서운, 실제 사건을 다룬 작품 3편이에요
