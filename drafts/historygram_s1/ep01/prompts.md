@@ -97,21 +97,22 @@ Panel 4: A silhouette of an armored warlord on horseback (Gyeon Hwon) on a hillt
 
 ---
 
-## 시댄스 프롬프트 (3컷, 각 5초, 이미지→영상)
+## 시댄스 프롬프트 (3컷, 이미지→영상, 16:9, 10초 권장)
 
-시작 프레임은 자른 컷 이미지(`ep01/cuts/c15.png` 등)를 쓴다. 받은 영상은 `ep01/videos/v15.mp4`, `v17.mp4`, `v21.mp4` 로 저장한다.
+시작 이미지는 자른 컷(`ep01/cuts/c15.png`, `c17.png`, `c21.png`, 1920×1080)을 쓴다. 받은 영상은 `ep01/videos/v15.mp4`, `v17.mp4`, `v21.mp4` 로 저장한다.
+컷 길이는 약 11~15초라서 10초로 만들기를 권한다. 영상이 짧으면 마지막 장면을 멈춘 채 나레이션이 끝날 때까지 이어진다.
 
 ### v15 — 유씨가 갑옷을 입혀 줌 (c15)
 ```
-Slow cinematic push-in. The woman lifts the black lamellar armor and gently settles it onto the man's shoulders; he straightens up. Candle flames flicker, the curtain behind sways slightly. No one speaks, mouths stay closed, no lip movement. Keep faces and costumes exactly as in the image. Warm candle light, film grain.
+Slow cinematic push-in toward the couple. The woman gently presses and straightens the black lamellar armor on the man's shoulders; he slowly lifts his chin and takes a deep breath, eyes fixed ahead with resolve. Candle flames flicker, the sheer curtain on the left sways slightly. No one speaks, mouths stay closed, no lip movement. Keep faces, hairstyles and costumes exactly as in the image. Warm candle light, subtle film grain, no text.
 ```
 
 ### v17 — 궁궐로 향하는 횃불 행렬 (c17)
 ```
-Slow aerial pull-back over the night city. The torch-carrying crowd flows forward toward the palace gate, flames flicker, sparks and smoke drift upward. No one speaks, no shouting faces, no lip movement. Keep the architecture and costumes as in the image. Dark blue night, orange firelight.
+Slow crane shot rising and gliding forward over the crowd. The torch-carrying soldiers and townspeople surge toward the palace gate, banners wave, torch flames flicker, sparks and smoke drift up into the night sky. Faces are seen from behind, no one speaks, no shouting faces, no lip movement. Keep the palace architecture and costumes as in the image. Dark blue night, orange firelight, no text.
 ```
 
 ### v21 — 왕건 즉위 (c21)
 ```
-Slow dolly forward along the hall toward the throne. The man in the red royal robe climbs the last step and turns to face the hall; the officials on both sides bow deeper in unison. Dust floats in the sunbeams. No one speaks, mouths stay closed, no lip movement. Keep faces and costumes exactly as in the image.
+Slow dolly forward following the man in the red dragon robe as he climbs the stone steps toward the golden throne, back to the camera. The officials on both sides remain bowed and bow slightly deeper in unison. Dust floats in the sunbeams from the windows. No one speaks, no lip movement, do not show the man's face. Keep costumes and architecture exactly as in the image. Warm morning light, no text.
 ```

@@ -200,8 +200,9 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
     if video and video.exists():
-        cmd += ["-stream_loop", "-1", "-i", str(video)]
-        base = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,trim=duration={dur:.3f}"
+        cmd += ["-i", str(video)]  # 영상이 컷보다 짧으면 마지막 장면을 멈춘 채 이어 간다
+        base = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,"
+                f"tpad=stop_mode=clone:stop_duration={dur:.3f},trim=duration={dur:.3f}")
     else:
         if not image.exists():
             if not use_placeholder:
