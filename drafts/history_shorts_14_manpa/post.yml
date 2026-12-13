@@ -12,7 +12,7 @@ draft: true
 title: "피리 하나로\n*적*이 물러난다"
 youtube_title: "불면 적이 물러가는 신라의 피리 | 삼국유사 만파식적"
 video_name: "만파식적_신문왕_감은사"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a   # Suno 곡을 받으면 넣는다 (SUNO.md)
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -60,12 +60,14 @@ shots:
         say: "왕이 대나무에 대해 물었습니다."
         bubble: "대나무는 왜\n갈라지는가"
         speaker: 왕
+        bubble_pos: "0.74,0.12>0.47,0.37"
   - image: img/s09.jpg
     beats:
       - text: "손뼉도 *두 손*이\n맞아야 소리가 나듯"
         say: "용은, 손뼉도 두 손이 맞아야 소리가 나듯,"
         bubble: "합쳐야\n소리가 납니다"
         speaker: 장군
+        bubble_pos: "0.24,0.14>0.40,0.38"
   - image: img/s10.jpg
     beats:
       - text: "이 대나무로 *피리*를\n만들어 불라고 한다"
