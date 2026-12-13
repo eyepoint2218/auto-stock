@@ -13,7 +13,7 @@ draft: true
 title: "돌아온 지 두 달\n세자가 *죽었다*"
 youtube_title: "청에서 돌아온 지 두 달 만에 죽은 세자 | 소현세자 미스터리"
 video_name: "소현세자_인조_독살설"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a   # Suno 곡을 받으면 넣는다 (SUNO.md)
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -81,12 +81,14 @@ shots:
         say: "신하들은 치료를 맡은 의관을 벌하라고 청했습니다."
         bubble: "의관을\n벌하소서"
         speaker: 장군
+        bubble_pos: "0.78,0.09>0.57,0.27"
   - image: img/s12.jpg
     beats:
       - text: "하지만 인조는\n*허락하지* 않았다"
         say: "하지만 인조는 끝내 허락하지 않았습니다."
         bubble: "허락하지\n않는다"
         speaker: 왕
+        bubble_pos: "0.24,0.13>0.62,0.35"
   - image: img/s13.jpg
     beats:
       - text: "그런데 실록에는\n*염습* 때의 모습이"
