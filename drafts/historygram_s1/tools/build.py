@@ -30,7 +30,9 @@ W, H, FPS = 1920, 1080, 30
 ROOT = Path(__file__).resolve().parents[3]  # 저장소 루트
 FONT_B = ROOT / "assets/fonts/Pretendard-Bold.otf"
 FONT_K = ROOT / "assets/fonts/Pretendard-Black.otf"
-LEAD, TAIL = 0.4, 0.8  # 컷마다 나레이션 앞뒤 여백(초)
+LEAD, TAIL = 0.6, 1.2  # 컷마다 나레이션 앞뒤 여백(초)
+CH_PAUSE = 0.6  # 새 장(chapter)이 시작하는 컷은 앞 여백을 더 둔다
+XD = 0.8  # 장면 전환 디졸브 길이(초). 앞 컷 꼬리와 다음 컷 머리가 겹친다 (여백 합 LEAD+TAIL 보다 짧게)
 SUB_SIZE, SUB_LINE = 48, 22  # 자막 글자 크기, 한 줄 최대 글자 수
 
 
@@ -192,7 +194,8 @@ def motion_filter(motion: str, nf: int) -> str:
 
 def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use_placeholder: bool, badge: Path | None = None) -> tuple[Path, float, list]:
     adur = duration(audio)
-    dur = LEAD + adur + TAIL
+    lead = LEAD + (CH_PAUSE if cut.get("chapter") else 0)
+    dur = lead + adur + TAIL
     nf = int(round(dur * FPS))
     cid = cut["id"]
     image = ep / "cuts" / f"{cut.get('image', cid)}.png"
@@ -235,13 +238,14 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
         overlays.append((p, 0, dur))
     parts = chunks(cut["text"])
     total = sum(len(c) for c in parts)
-    t = LEAD
+    t = lead
     subs = []
     for i, c in enumerate(parts):
         span = adur * len(c) / total
         p = tmp / f"sub_{cid}_{i}.png"
         sub_png(c, p)
-        start, end = (0 if i == 0 else t), (dur if i == len(parts) - 1 else t + span)
+        # 자막은 장면 전환(디졸브) 구간에 걸치지 않게: 앞 컷 마지막 자막은 전환 전에 내리고, 첫 자막은 나레이션 직전에 올린다
+        start, end = (max(0.0, lead - 0.2) if i == 0 else t), (dur - XD if i == len(parts) - 1 else t + span)
         overlays.append((p, start, end))
         subs.append((t, t + span, c))
         t += span
@@ -254,7 +258,7 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
         fg.append(f"[{last}][{k + 2}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[v{k + 1}]")
         last = f"v{k + 1}"
     fg.append(f"[{last}]format=yuv420p[vout]")
-    fg.append(f"[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,aformat=channel_layouts=stereo,adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad,atrim=duration={dur:.3f}[aout]")
+    fg.append(f"[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,aformat=channel_layouts=stereo,adelay={int(lead * 1000)}|{int(lead * 1000)},apad,atrim=duration={dur:.3f}[aout]")
     out = tmp / f"clip_{cid}.mp4"
     cmd += ["-filter_complex", ";".join(fg), "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", str(out)]
@@ -262,15 +266,39 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
     return out, dur, subs
 
 
-def concat(clips: list[Path], out: Path) -> None:
-    lst = out.with_suffix(".txt")
-    lst.write_text("".join(f"file '{c.resolve()}'\n" for c in clips))
-    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)])
-    lst.unlink()
+def starts_of(durs: list[float]) -> list[float]:
+    """디졸브로 XD 초씩 겹칠 때 각 컷이 시작하는 시각."""
+    out, t = [], 0.0
+    for d in durs:
+        out.append(t)
+        t += d - XD
+    return out
+
+
+def join(clips: list[Path], durs: list[float], kinds: list[str], out: Path) -> None:
+    """컷들을 디졸브(xfade)로 잇는다. kinds[k] 는 k번째 컷으로 넘어갈 때 전환 (fade: 디졸브, fadeblack: 검은 화면 거쳐).
+    소리는 겹치지 않고 각 컷 시작 시각에 그대로 놓는다 (겹치는 구간은 여백이라 나레이션이 잘리지 않는다)."""
+    st = starts_of(durs)
+    total = st[-1] + durs[-1]
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    for c in clips:
+        cmd += ["-i", str(c)]
+    fg, last = [], "0:v"
+    for k in range(1, len(clips)):
+        fg.append(f"[{last}][{k}:v]xfade=transition={kinds[k]}:duration={XD}:offset={st[k]:.3f}[x{k}]")
+        last = f"x{k}"
+    fg.append(f"[{last}]fade=t=in:d=0.5,fade=t=out:st={total - 1.0:.3f}:d=1.0,format=yuv420p[vout]")
+    for k in range(len(clips)):
+        ms = int(round(st[k] * 1000))
+        fg.append(f"[{k}:a]adelay={ms}|{ms}[a{k}]")
+    fg.append(f"{''.join(f'[a{k}]' for k in range(len(clips)))}amix=inputs={len(clips)}:normalize=0,atrim=duration={total:.3f}[aout]")
+    cmd += ["-filter_complex", ";".join(fg), "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.3f}",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", str(out)]
+    run(cmd)
 
 
 # ---------- 배경음악 ----------
-XF = 2.0  # 장면 음악이 바뀔 때 겹치는 시간(초)
+XF = 6.0  # 장 음악이 바뀔 때 앞 음악과 다음 음악이 겹치며 바뀌는 시간(초). 경계 앞뒤로 절반씩
 
 
 def find_music(ep: Path, name: str) -> Path | None:
@@ -293,14 +321,16 @@ def make_bed(ep: Path, cues: list[tuple[float, str]], total: float, vol: float, 
             continue
         end = cues[i + 1][0] if i + 1 < len(cues) else total
         last = i + 1 == len(cues)
-        length = end - start + (0 if last else XF)
-        fade_in = 1.0 if start == 0 else XF
-        fade_out = 3.0 if last else XF
+        first = start == 0
+        start = start if first else max(0.0, start - XF / 2)
+        length = (end if last else end + XF / 2) - start
+        fade_in = 1.0 if first else XF
+        fade_out = 4.0 if last else XF
         k = len(labels)
         inputs += ["-stream_loop", "-1", "-i", str(f)]
         ms = int(start * 1000)
         fg.append(f"[{k}:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,aformat=channel_layouts=stereo,atrim=duration={length:.3f},asetpts=PTS-STARTPTS,"
-                  f"afade=t=in:d={fade_in},afade=t=out:st={max(0, length - fade_out):.3f}:d={fade_out},adelay={ms}|{ms}[m{k}]")
+                  f"afade=t=in:d={fade_in}:curve=qsin,afade=t=out:st={max(0, length - fade_out):.3f}:d={fade_out}:curve=qsin,adelay={ms}|{ms}[m{k}]")
         labels.append(f"[m{k}]")
     if not labels:
         return False
@@ -349,6 +379,7 @@ def main() -> None:
     tmp.mkdir(parents=True, exist_ok=True)
     name = ep.name
     by_part: dict[str, list[Path]] = {"A": [], "B": [], "C": []}
+    info: dict[Path, tuple[float, str]] = {}  # 컷 → (길이, 들어올 때 전환)
     srt_full, srt_b, chapters = [], [], []
     cues: list[tuple[float, str]] = []
     t_full = t_b = 0.0
@@ -360,6 +391,7 @@ def main() -> None:
         clip, dur, subs = make_clip(ep, c, audios[c["id"]], c.get("year"), tmp, args.placeholder, badge)
         print(f"  {c['id']} {dur:5.1f}초")
         by_part[c["part"]].append(clip)
+        info[clip] = (dur, "fadeblack" if c.get("chapter") or c.get("title_card") else "fade")
         if c.get("music"):
             cues.append((t_full, c["music"]))
         srt_full += [(t_full + a, t_full + b, s) for a, b, s in subs]
@@ -367,26 +399,27 @@ def main() -> None:
             if c.get("chapter"):
                 chapters.append((t_full, c["chapter"]))
             srt_b += [(t_b + a, t_b + b, s) for a, b, s in subs]
-            t_b += dur
-        t_full += dur
+            t_b += dur - XD
+        t_full += dur - XD
 
+    t_full += XD  # 마지막 컷은 겹치지 않는다
     if args.bgm:  # 음악 하나로 통째로
         cues = [(0.0, str(args.bgm))]
     bed = tmp / "bed.wav"
     has_bed = bool(cues) and make_bed(ep, cues, t_full, cfg.get("music_volume", 0.12), bed)
     parts = {"A": by_part["A"], "B": by_part["B"], "C": by_part["C"], "full": by_part["A"] + by_part["B"] + by_part["C"]}
-    offsets = {"A": 0.0, "B": sum(map(duration, by_part["A"])), "full": 0.0}
-    offsets["C"] = offsets["B"] + sum(map(duration, by_part["B"]))
+    offsets = {"A": 0.0, "B": sum(info[c][0] - XD for c in by_part["A"]), "full": 0.0}
+    offsets["C"] = offsets["B"] + sum(info[c][0] - XD for c in by_part["B"])
     for part, clips in parts.items():
         if not clips:
             continue
         out = out_dir / f"{name}_{part}.mp4"
         if has_bed:
             raw = tmp / f"raw_{part}.mp4"
-            concat(clips, raw)
+            join(clips, [info[c][0] for c in clips], [info[c][1] for c in clips], raw)
             add_bed(raw, bed, offsets[part], out)
         else:
-            concat(clips, out)
+            join(clips, [info[c][0] for c in clips], [info[c][1] for c in clips], out)
     write_srt(srt_full, out_dir / f"{name}_full.srt")
     write_srt(srt_b, out_dir / f"{name}_B.srt")
     if chapters and chapters[0][0] < 10:  # 유튜브 챕터는 0:00 에서 시작해야 한다
