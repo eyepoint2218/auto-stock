@@ -293,7 +293,7 @@ def make_bed(ep: Path, cues: list[tuple[float, str]], total: float, vol: float, 
         k = len(labels)
         inputs += ["-stream_loop", "-1", "-i", str(f)]
         ms = int(start * 1000)
-        fg.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=duration={length:.3f},asetpts=PTS-STARTPTS,"
+        fg.append(f"[{k}:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,aformat=channel_layouts=stereo,atrim=duration={length:.3f},asetpts=PTS-STARTPTS,"
                   f"afade=t=in:d={fade_in},afade=t=out:st={max(0, length - fade_out):.3f}:d={fade_out},adelay={ms}|{ms}[m{k}]")
         labels.append(f"[m{k}]")
     if not labels:
