@@ -33,15 +33,18 @@
 
 ## 4. 화풍 문구 (모든 GPT 프롬프트 맨 앞에 붙인다)
 
-삽화체(먹 선 + 수채·석채 담채, 종이 질감). 사진·실사 느낌은 쓰지 않는다. (2026-12-13 변경)
+삽화체: 펜 선 + 수채, 역사 그래픽노블 느낌. 사진·실사 느낌은 쓰지 않는다. (2026-12-13 변경)
+기준 그림: `style_ref/` 의 4장. GPT에서 그릴 때 1~2장을 **화풍 참고용**으로 함께 첨부한다(내용은 따라 하지 않음).
 
 ```
-Korean historical book illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo).
-Hand-drawn illustration style, NOT photorealistic: clean ink linework with soft watercolor and mineral-pigment wash
-(traditional Korean sumuk-damchae feel), visible paper texture, flat-ish shading, gently simplified faces,
-muted earthy palette (ochre, deep indigo, charcoal, faded red, pale jade), calm storybook lighting,
-historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes
+Korean historical illustration set in the late 9th to early 11th century (late Unified Silla / early Goryeo).
+Detailed hand-drawn illustration like a high-quality Korean historical graphic novel, NOT photorealistic:
+fine black pen linework with light hatching, soft transparent watercolor wash over the lines, visible watercolor paper texture,
+semi-realistic proportions and expressive but natural faces, clear natural light, fresh colors
+(sky blue, ochre, deep indigo, jade green, faded red), rich background detail.
+Historically plausible clothing and architecture (wooden palaces with grey tiled roofs, round-collared dallyeong robes
 and bokdu hats for officials, lamellar armor for soldiers).
+Fill the whole frame with the scene: no dark gradient band, no border, no frame.
 No text, no letters, no numbers, no captions, no speech bubbles, no watermark, no modern objects.
 ```
 
