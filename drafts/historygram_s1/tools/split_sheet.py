@@ -84,7 +84,12 @@ def main() -> None:
     args = ap.parse_args()
 
     ep = Path(args.episode)
-    shifts = {k: float(v) for k, v in (s.split("=") for s in args.shift)}
+    shifts = {}
+    script = ep / "script.yml"
+    if script.exists():  # script.yml 의 crop_shift: {c02: -0.7} 를 기본값으로
+        import yaml
+        shifts.update({k: float(v) for k, v in (yaml.safe_load(script.read_text()).get("crop_shift") or {}).items()})
+    shifts.update({k: float(v) for k, v in (s.split("=") for s in args.shift)})
     out_dir = ep / "cuts"
     out_dir.mkdir(parents=True, exist_ok=True)
     sheets = sorted(p for p in (ep / "sheets").glob("s*") if p.suffix.lower() in EXTS)
