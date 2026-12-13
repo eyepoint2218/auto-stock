@@ -93,7 +93,7 @@ Make ONE landscape image (1536x1024) divided into a 2x2 grid of four equal panel
 Use the attached character reference for Wang Geon.
 Panel 1: Morning in the great hall (Pojeongjeon), Wang Geon in a royal red robe ascending the steps to the throne, rows of officials bowing on both sides, sunbeams through the doors.
 Panel 2: A large silk banner and a royal seal on a lacquered table in the throne hall, scholars kneeling and writing on scrolls (no readable text on the banner or scrolls), symbolizing the new state name.
-Panel 3: Old bound books and scrolls on a dark wooden desk lit by a single candle, an ink stone and brush beside them, quiet and contemplative.
+Panel 3: Old East Asian thread-bound books (soft paper covers stitched with thread, no leather or hardcover) and paper scrolls on a low dark wooden desk lit by a single candle, an ink stone and brush beside them, quiet and contemplative.
 Panel 4: A silhouette of an armored warlord on horseback (Gyeon Hwon) on a hilltop to the south at sunset, banners behind him, ominous red sky.
 ```
 
