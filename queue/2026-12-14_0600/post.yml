@@ -16,7 +16,7 @@
 publish_at: "2026-12-14 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # Wikimedia Commons Latte_and_dark_coffee.jpg (Bex Walton, CC BY 2.0), 사람 없음. 헤럴드경제 기사 사진은 모델 얼굴, Caffè Americano 사진은 타 브랜드 로고가 커서 제외
 theme: dark
