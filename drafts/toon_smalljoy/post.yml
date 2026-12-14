@@ -1,0 +1,58 @@
+# 인스타툰 캐러셀 시안: 즐거운 일 하나씩 해 보기 (식빵찐빵 채널)
+# 기준 그림: assets/brand/toon_duo_sheet.png, 캐릭터 설명·검수: docs/sikppang_prompt.md, 그림 6컷: PROMPTS.md
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "재미없는 하루에\n즐거운 일 하나씩"
+subtitle: "찐빵의 작은 즐거움 찾기"
+bubble: "오늘도 똑같네"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "식빵이 작은 상자를 내밀었어요"
+    desc: "즐거운 일 쪽지가 가득"
+    image: img/p2.jpg
+    bubble: "이게 뭐야?"
+    bubble_pos: left-top
+  - type: toon
+    title: "월요일엔"
+    desc: "좋아하는 노래 크게 듣기"
+    image: img/p3.jpg
+    bubble: "신난다!"
+    bubble_pos: left-top
+  - type: toon
+    title: "수요일엔"
+    desc: "처음 가 보는 길로 산책"
+    image: img/p4.jpg
+    bubble: "여기 예쁘다"
+    bubble_pos: left-top
+  - type: toon
+    title: "작은 즐거움이 모이니"
+    desc: "하루가 조금씩 반짝였어요"
+    image: img/p5.jpg
+    bubble: "내일은 뭐 하지?"
+    bubble_pos: left-top
+  - type: toon
+    title: "오늘 해 볼 즐거운 일 하나는?"
+    desc: "댓글로 알려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "오늘 해 볼 즐거운 일 하나는?"
+caption: |
+  매일 똑같은 하루가 지루하게 느껴질 때,
+  거창한 계획 말고 즐거운 일 딱 하나만 해 보세요.
+
+  좋아하는 노래 크게 듣기,
+  처음 가 보는 길로 걸어 보기,
+  맛있는 빵 하나 사 먹기.
+
+  작은 즐거움이 하나씩 모이면
+  평범한 하루도 조금씩 반짝여요.
+
+  오늘 해 볼 즐거운 일 하나는? 댓글로 알려주세요.
+hashtags: [식빵찐빵, 소확행]
