@@ -12,7 +12,7 @@ draft: true
 title: "미친 척으로\n*왕위*를 양보했다?"
 youtube_title: "동생 세종에게 왕위를 양보한 형? | 양녕대군의 진실"
 video_name: "양녕대군_폐세자_세종"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a   # Suno 곡을 받으면 넣는다 (SUNO.md)
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -42,6 +42,7 @@ shots:
         say: "1418년, 세자는 아버지에게 대드는 글을 올립니다."
         bubble: "전하의 여인은\n다 들이시면서"
         speaker: 장군
+        bubble_pos: "0.24,0.07>0.70,0.23"
       - text: "왜 제 *여인*만\n내치시냐고"
         say: "전하의 여인은 다 궁에 들이시면서, 왜 제 여인만 내치시냐고요."
   - image: img/s06.jpg
@@ -54,6 +55,7 @@ shots:
         say: "그리고 1418년 6월, 양녕은 세자 자리에서 쫓겨났습니다."
         bubble: "세자를\n폐하노라"
         speaker: 왕
+        bubble_pos: "0.82,0.08>0.58,0.22"
   - image: img/s08.jpg
     beats:
       - text: "새 세자는 셋째\n*충녕대군*"
