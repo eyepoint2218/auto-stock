@@ -1,0 +1,32 @@
+# 식빵찐빵 더빙 쇼츠: 즐거운 일 하나씩 (카드: drafts/toon_smalljoy/out)
+# who: jjin(찐빵, Toby) / sik(식빵, Woony) / 감정: normal happy sad angry tonedown toneup whisper
+cards: drafts/toon_smalljoy/out
+title: "재미없는 하루에 즐거운 일 하나씩"
+slides:
+  - card: 01.jpg
+    lines:
+      - [jjin, sad, "하아... 오늘도 똑같네."]
+      - [sik, tonedown, "그럼 즐거운 일, 하나만 해 봐."]
+  - card: 02.jpg
+    lines:
+      - [sik, tonedown, "이거 열어 봐."]
+      - [jjin, toneup, "이게 뭐야? 쪽지가 가득하네!"]
+  - card: 03.jpg
+    lines:
+      - [jjin, happy, "월요일엔 좋아하는 노래 크게 듣기! 신난다!"]
+      - [sik, tonedown, "꼬리는... 그냥 움직인 거야."]
+  - card: 04.jpg
+    lines:
+      - [jjin, happy, "수요일엔 처음 가 보는 길로 산책! 여기 예쁘다~"]
+  - card: 05.jpg
+    lines:
+      - [jjin, happy, "작은 즐거움이 모이니까 하루가 반짝반짝해. 내일은 뭐 하지?"]
+      - [sik, tonedown, "빵 먹기."]
+  - card: 06.jpg
+    lines:
+      - [jjin, toneup, "여러분은 오늘 어떤 즐거운 일 할 거예요? 댓글로 알려줘!"]
+  - card: 07.jpg
+    lines:
+      - [sik, tonedown, "팔로우."]
+      - [jjin, happy, "해 줘!"]
+output: "식빵찐빵_즐거운일_쇼츠.mp4"
