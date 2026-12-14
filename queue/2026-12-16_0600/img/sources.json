@@ -1,0 +1,46 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.etnews.com/20261214000280",
+    "files": [
+      {
+        "image": "img/cand_01.png",
+        "src": "https://img.etnews.com/news/article/2026/12/14/news-p.v1.20261214.984cfcb732dc4db49331e0478f959c05_P1.png"
+      },
+      {
+        "image": "img/cand_02.png",
+        "src": "https://img.etnews.com/news/reporter/2024/07/03/cms_temp_reporter_03163723326479.png"
+      },
+      {
+        "image": "img/cand_03.jpg",
+        "src": "https://img.etnews.com/photo_main/conference/2026/11/23/cms_conference_list_23163912149517.jpg"
+      },
+      {
+        "image": "img/cand_04.jpg",
+        "src": "https://img.etnews.com/photo_main/conference/2026/11/26/cms_conference_list_26140355551883.jpg"
+      },
+      {
+        "image": "img/cand_06.jpg",
+        "src": "https://img.etnews.com/photo_main/conference/2026/11/03/cms_conference_list_03111415906348.jpg"
+      },
+      {
+        "image": "img/cand_07.jpg",
+        "src": "https://img.etnews.com/photo_main/conference/2026/12/09/cms_conference_list_09114627917722.jpg"
+      },
+      {
+        "image": "img/cand_08.jpg",
+        "src": "https://img.etnews.com/photo_main/conference/2026/12/02/cms_conference_list_02133746001497.jpg"
+      },
+      {
+        "image": "img/cand_11.jpg",
+        "src": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.22e61f2e41bb481b9591ad472296fddd_T1.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.etnews.com/20261214000280",
+    "page_url": "https://www.etnews.com/20261214000280",
+    "image": "img/cover_web.png",
+    "src": "https://img.etnews.com/news/article/2026/12/14/news-p.v1.20261214.984cfcb732dc4db49331e0478f959c05_P1.png"
+  }
+}
