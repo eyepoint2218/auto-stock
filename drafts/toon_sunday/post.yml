@@ -34,8 +34,6 @@ items:
     title: "걱정은 메모지에 맡기고"
     desc: "오늘 밤은 푹 자기"
     image: img/p5.jpg
-    bubble: "잘 자, 일요일"
-    bubble_pos: left-top
   - type: toon
     title: "월요일을 버티는 나만의 방법은?"
     desc: "댓글로 알려주세요"
