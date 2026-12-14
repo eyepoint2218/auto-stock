@@ -12,7 +12,7 @@ draft: true
 title: "대장금은\n*요리사*가 아니었다"
 youtube_title: "대장금은 요리사가 아니었다 | 중종실록 속 의녀 장금"
 video_name: "대장금_중종실록_의녀"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a   # Suno 곡을 받으면 넣는다 (SUNO.md)
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -44,12 +44,14 @@ shots:
         say: "신하들은 왕비를 돌본 의녀 장금을 벌하라고 했습니다."
         bubble: "의녀 장금을\n벌하소서"
         speaker: 장군
+        bubble_pos: "0.78,0.08>0.485,0.30"
   - image: img/s06.jpg
     beats:
       - text: "하지만 중종은 끝내\n*벌하지* 않았다"
         say: "하지만 중종은 끝내 장금을 벌하지 않았죠."
         bubble: "벌할 수\n없다"
         speaker: 왕
+        bubble_pos: "0.80,0.10>0.46,0.225"
   - image: img/s07.jpg
     beats:
       - text: "몇 년 뒤 실록은\n이렇게 적는다"
@@ -76,12 +78,14 @@ shots:
         say: "중종은 신하들에게, 내 증세는 의녀가 안다고 했습니다."
         bubble: "내 증세는\n의녀가 안다"
         speaker: 왕
+        bubble_pos: "0.82,0.08>0.67,0.385"
   - image: img/s12.jpg
     beats:
       - text: "장금은 왕의 증세를\n신하들에게 *알린다*"
         say: "장금은 왕의 증세를 신하들에게 직접 알렸습니다."
         bubble: "사흘째\n통하지 않으십니다"
         speaker: 젊은여성
+        bubble_pos: "0.80,0.12>0.53,0.42"
   - image: img/s13.jpg
     beats:
       - text: "그해 11월,\n중종이 세상을 *떠난다*"
