@@ -13,7 +13,7 @@ draft: true
 title: "기생 하나 구했더니\n*나라*가 살았다?"
 youtube_title: "기생을 구한 통역관이 나라를 구했다? | 홍순언과 석성 부인"
 video_name: "홍순언_석성부인_보은단"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -37,7 +37,7 @@ shots:
         say: "부모가 돌림병으로 세상을 떠났는데, 장례를 치를 돈이 없어서,"
         bubble: "장례 치를\n돈이 없어서요"
         speaker: 젊은여성
-        bubble_pos: "0.78,0.08>0.50,0.30"
+        bubble_pos: "0.80,0.08>0.57,0.31"
       - text: "몸을 팔러\n나왔다고"
         say: "몸을 팔러 나왔다는 겁니다."
   - image: img/s04.jpg
@@ -46,7 +46,7 @@ shots:
         say: "홍순언은 가진 돈을 모두 내주었습니다."
         bubble: "어서 가서\n장례를 치르시오"
         speaker: 장군
-        bubble_pos: "0.22,0.08>0.50,0.30"
+        bubble_pos: "0.80,0.07>0.35,0.27"
       - text: "손끝 하나\n*대지 않고*"
         say: "그녀에게 손끝 하나 대지 않고요."
   - image: img/s05.jpg
@@ -81,7 +81,7 @@ shots:
         say: "바로 통주의 그 여인이었죠."
         bubble: "은인을\n이제야 뵙습니다"
         speaker: 젊은여성
-        bubble_pos: "0.78,0.08>0.50,0.30"
+        bubble_pos: "0.22,0.07>0.75,0.364"
   - image: img/s11.jpg
     beats:
       - text: "석성이 힘을 써\n종계변무가 *풀렸다*고"
