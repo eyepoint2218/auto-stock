@@ -13,7 +13,7 @@ draft: true
 title: "종에 *아이*를\n넣었다?"
 youtube_title: "에밀레종에 정말 아이를 넣었을까? | 성덕대왕신종의 진실"
 video_name: "에밀레종_성덕대왕신종_전설"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -41,7 +41,7 @@ shots:
         say: "어느 가난한 집에 이르자, 여인이 아이를 안고 말했습니다."
         bubble: "드릴 것은\n이 아이뿐입니다"
         speaker: 젊은여성
-        bubble_pos: "0.78,0.08>0.50,0.30"
+        bubble_pos: "0.22,0.08>0.358,0.436"
   - image: img/s05.jpg
     beats:
       - text: "그날 밤 스님의 *꿈*,\n종에는 그 아이가 필요하다고"
@@ -66,7 +66,7 @@ shots:
         say: "경덕왕이 아버지 성덕왕을 기리려고 종을 만들기 시작했고,"
         bubble: "아버지를 위한\n종을 만들라"
         speaker: 왕
-        bubble_pos: "0.22,0.08>0.50,0.30"
+        bubble_pos: "0.78,0.07>0.338,0.355"
   - image: img/s10.jpg
     beats:
       - text: "경덕왕은 끝을 보지 못하고\n*765년* 세상을 떠난다"
