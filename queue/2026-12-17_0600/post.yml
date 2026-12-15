@@ -13,8 +13,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.ggilbo.com/news/articleView.html?idxno=1199458
-cover_candidates: true
+cover_image: img/cover.jpg   # 버거킹 공식 홍보 포스터 '와퍼 4900원' (금강일보 기사 게재), 손만 나오고 얼굴 없음
 theme: dark
 title: "버거킹\n와퍼·불고기와퍼\n4,900원"
 items:
