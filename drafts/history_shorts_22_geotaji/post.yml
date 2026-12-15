@@ -12,7 +12,7 @@ draft: true
 title: "활 한 발로\n*용*의 사위가 됐다"
 youtube_title: "활 한 발로 용의 사위가 된 신라 궁수 | 삼국유사 거타지"
 video_name: "거타지_서해용_늙은여우"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
