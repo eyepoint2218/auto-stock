@@ -30,6 +30,7 @@
   - 편마다 `PROMPTS.md`: 공통 규칙 + 인물 기준 시트 1장 → 장면 15~18장을 **세로 2:3 한 장씩** (한 판에 그려 자르면 해상도가 낮음).
   - 구도: 얼굴·중요 동작은 그림 위쪽 15~65%, 아래쪽 30%는 자막 자리, 대사 장면은 위쪽 20%를 비워 말풍선 자리.
   - 그림체 고정: 한국 역사 웹툰 삽화 (섬세한 펜선, 수채 질감, 실사 아님). 시대 복식 고증 주의 (삼국시대 ≠ 조선 한복).
+  - **시대에 맞는 복식**: GPT 프롬프트의 `[시대와 옷]` 칸은 `drafts/history_yasa/COSTUME.md` 에서 그 편 시대 블록을 그대로 붙이고, `[복식 금지]` 칸(공통 + 시대 금지)을 꼭 넣는다. 인물 칸 옷도 그 시대 말로. 없으면 lint 경고.
   - 그림 안 글자·말풍선 금지 (영상에서 넣음).
   - 설명(caption)에 'AI 이미지 생성(ChatGPT)으로 그린 재구성 삽화' 와 출처를 밝힌다.
 - 예전 시안(참고용, 만들지 않는 형식): 캐러셀 `drafts/history_ep02_seodong_carousel/`·`drafts/history_jeongjo_sample/`, 드라마 스틸 릴스 `drafts/history_ep01_gonggil/`·`drafts/history_ep02_seodong/`.
@@ -81,7 +82,7 @@
 
 1. **금요일 오전 8시**: Claude 가 다음 편을 골라 사실 확인 → `drafts/history_shorts_NN_<이름>/` 에
    - `post.yml` (`format: shorts`, `channel: history`, `draft: true`, 자막 36개 안팎·약 80초, 그림 s01~s18 기준, 말풍선 위치는 비워 둠)
-   - `PROMPT_SHEET.md`: **프롬프트 하나로 그림 두 장**(세로 2:3, 3x3, 9컷씩 = 18컷). 서동요 편 프롬프트 형식 그대로
+   - `PROMPT_SHEET.md`: **프롬프트 하나로 그림 두 장**(세로 2:3, 3x3, 9컷씩 = 18컷). 서동요 편 프롬프트 형식 그대로 (`[시대와 옷]`·`[복식 금지]` 는 `COSTUME.md` 에서)
    를 만들어 커밋·푸시하고, 채팅에 GPT 프롬프트와 Suno 프롬프트를 붙여 준다.
    - `SUNO.md`: **Suno 배경음악 프롬프트**. 가사 없는 연주곡(Instrumental), Style of Music(영어, 국악기+시대 분위기), Exclude Styles,
      가사 칸에는 영상 흐름(시간표)에 맞춘 구간 태그만, 제목. 예시 `drafts/history_ep02_seodong_shorts/SUNO.md`.

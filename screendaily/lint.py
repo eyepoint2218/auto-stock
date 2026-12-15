@@ -227,6 +227,14 @@ def lint_history(p: Post) -> list[str]:
             m = rx.search(text)
             if m and m.group(0) not in allowed:
                 w.append(f"[내용 검수] {where} '{m.group(0)}': {t['msg']}")
+    # 그림 프롬프트: 시대에 맞는 복식 (drafts/history_yasa/COSTUME.md), 그림을 받기 전에만 검사
+    sheet = p.dir / "PROMPT_SHEET.md"
+    if sheet.exists() and not any((p.dir / "img").glob("s*.jpg")):
+        sb = sheet.read_text(encoding="utf-8")
+        if "[시대와 옷" not in sb:
+            w.append("[복식] PROMPT_SHEET.md 프롬프트에 '[시대와 옷]' 칸이 없어요. drafts/history_yasa/COSTUME.md 에서 그 시대 블록을 붙이세요.")
+        if "[복식 금지]" not in sb:
+            w.append("[복식] PROMPT_SHEET.md 프롬프트에 '[복식 금지]' 칸이 없어요. drafts/history_yasa/COSTUME.md 의 공통 금지 + 시대 금지를 붙이세요.")
     if not review.exists():
         w.append("[내용 검수] REVIEW.md(자막별 출처·판정 검수표)가 없어요. 업로드 전에 만들어요.")
     else:
