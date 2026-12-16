@@ -12,7 +12,7 @@ draft: true
 title: "대나무 잎을 꽂은\n*귀신 군사*가 나타났다"
 youtube_title: "귀에 대나무 잎을 꽂은 귀신 군사 | 미추왕 죽엽군과 김유신의 혼령"
 video_name: "미추왕_죽엽군_김유신혼령"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -76,6 +76,7 @@ shots:
         say: "그리고 무덤 안에서, 울며 하소연하는 소리가 들려왔습니다."
         bubble: "평생 이 나라를\n지켰거늘"
         speaker: 장군
+        bubble_pos: "0.80,0.07>0.555,0.248"
   - image: img/s13.jpg
     beats:
       - text: "내 자손이 *죄 없이*\n죽임을 당했으니"
@@ -88,6 +89,7 @@ shots:
         say: "미추왕의 혼령은 세 번이나 그를 말렸습니다."
         bubble: "우리가 아니면\n백성은 어찌하오"
         speaker: 왕
+        bubble_pos: "0.20,0.08>0.61,0.24"
   - image: img/s15.jpg
     beats:
       - text: "회오리바람은\n김유신의 무덤으로 *돌아간다*"
