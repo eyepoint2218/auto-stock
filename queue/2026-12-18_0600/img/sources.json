@@ -1,18 +1,9 @@
 {
   "by_title": {},
-  "cover_candidates": {
-    "page_url": "https://www.etoday.co.kr/news/view/2620976",
-    "files": [
-      {
-        "image": "img/cand_01.jpg",
-        "src": "https://img.etoday.co.kr/pto_db/2026/09/20260902111048_2382034_773_1093.jpg"
-      }
-    ]
-  },
   "cover": {
-    "key": "https://www.etoday.co.kr/news/view/2620976",
+    "image": "img/cover.jpg",
     "page_url": "https://www.etoday.co.kr/news/view/2620976",
-    "image": "img/cover_web.jpg",
-    "src": "https://img.etoday.co.kr/pto_db/2026/09/20260902111048_2382034_773_1093.jpg"
+    "src": "https://img.etoday.co.kr/pto_db/2026/09/20260902111048_2382034_773_1093.jpg",
+    "credit": "전시 '툴루즈 로트렉 & 수잔 발라동: 몽마르트르의 화가들' 공식 포스터 (주최 가우디움어소시에이츠 등, 이투데이 2026-09-02 기사 게재)"
   }
 }

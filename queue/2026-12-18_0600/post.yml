@@ -15,8 +15,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.etoday.co.kr/news/view/2620976
-cover_candidates: true
+cover_image: img/cover.jpg   # 전시 공식 포스터 (이투데이 기사 게재), 그림 속 인물은 얼굴이 가려져 보이지 않음 (실존 인물 사진 아님)
+cover_fit: contain
 theme: dark
 title: "SKT T멤버십\n로트렉 전시\n본인 40% 할인"
 items:
