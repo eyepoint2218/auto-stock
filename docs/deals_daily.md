@@ -45,7 +45,7 @@ CLAUDE.md 의 혜택알람 규칙을 모두 지킨다. 아래는 그 순서다.
 1. `queue/<날짜>_0600/shorts/script.yml` 작성:
    - `cards: queue/<날짜>_0600/out`, `voice: tc_6050baed630c0d0906e65cc5` (E-seller Sherri, 고정).
    - `hook`: 위쪽 검은 칸 두 줄. 첫 줄 핵심 혜택(흰색), 둘째 줄 마감(노란색, 예 `12/20까지만`). 줄당 12자 이하.
-   - `slides`: 01.png 에 2줄(혜택 한 문장, `toneup`/`happy`), 02.png 에 3~4줄(기간·장소/방법·한도·제외 조건, `normal`), 03.png 에 1줄 `[toneup, "이런 혜택 놓치기 싫다면? 혜택알람 구독!"]`.
+   - `slides`: 01.png 에 2줄(혜택 한 문장, `toneup`/`happy`), 02.png 에 3~4줄(기간·장소/방법·한도·제외 조건, `normal`), 03.png 에 1줄 `[happy, "인스타·유튜브에서 혜택알람 구독하시고 혜택 정보 받아가세요", "인스타, 유튜브에서 혜택알람 구독하시고, 혜택 정보 받아가세요!"]` (마지막 멘트 고정, 사용자 요청 2026-12-16).
    - 줄마다 `[감정, 문장, 읽을 문장]`. **화면 아래 자막(멘트)은 넣지 않는다 (사용자 요청 2026-12-16, `subtitles` 를 쓰지 않음)**. 둘째 칸은 대본 기록용으로 24자 안팎. 읽을 문장은 숫자·날짜를 한글로 풀어 쓴다(4,900원 → 사천구백 원, 12/20 → 십이월 이십일).
    - **post.yml·caption 에 있는 확인된 내용만** 쓴다. 새 사실·과장 금지, 이모지 금지. 전체 18~30초.
 2. `python tools/deal_shorts.py queue/<날짜>_0600/shorts/script.yml` → `shorts/shorts.mp4`(1080x1920)와 `shorts/thumb.jpg`. (`output: shorts.mp4` 를 script.yml 에 적는다)
