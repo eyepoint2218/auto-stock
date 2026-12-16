@@ -16,8 +16,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://view.asiae.co.kr/article/2026121608025492540
-cover_candidates: true
+cover_image: img/cover.jpg   # 이마트 공식 홍보 배너 '33주년 삼삼초월 고객감사제' (아시아경제 기사 게재), 사람 없음
+cover_fit: contain   # 가로 배너라 잘리지 않게 전체 표시
 theme: dark
 title: "이마트\n앱 룰렛 쿠폰\n매일 선착순 2만명"
 items:
@@ -25,7 +25,7 @@ items:
     title: 혜택 받는 법
     desc: |
       12/17~12/23 이마트 앱에서 룰렛 참여
-      매일 선착순 2만 명 할인쿠폰 (행사 기간 사용)
+      매일 선착순 2만 명 할인쿠폰 지급
       10만 명은 e머니 당첨 (3일간 사용)
 caption: |
   이마트 창립 33주년 삼삼초월 고객감사제, 앱 룰렛 할인쿠폰 매일 선착순 2만 명 (12월 23일까지)
