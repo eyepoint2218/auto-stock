@@ -1,0 +1,60 @@
+# 인스타툰 캐러셀 시안: 신경성 위염이 다시 찾아왔다 (식빵찐빵 채널, 작가 경험)
+# 의학 정보는 단정하지 않음. 증상이 이어지면 병원 진료 안내.
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "스트레스가\n배로 먼저 온 날"
+subtitle: "신경성 위염이 다시 찾아왔다"
+bubble: "배가 콕콕..."
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "괜찮은 척 버텼는데"
+    desc: "마음보다 배가 먼저 알았어요"
+    image: img/p2.jpg
+    bubble: "또 왔구나..."
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 따뜻한 물주머니를"
+    desc: "배 위에 살며시 올려 줬어요"
+    image: img/p3.jpg
+    bubble: "따뜻해"
+    bubble_pos: left-top
+  - type: toon
+    title: "오늘 저녁은"
+    desc: "부드러운 죽 한 그릇"
+    image: img/p4.jpg
+    bubble: "천천히 먹자"
+    bubble_pos: left-top
+  - type: toon
+    title: "배가 보내는 신호는"
+    desc: "좀 쉬라는 뜻이었나 봐요"
+    image: img/p5.jpg
+    bubble: "오늘은 쉴게"
+    bubble_pos: left-top
+  - type: toon
+    title: "스트레스 받으면 어디가 먼저 아파요?"
+    desc: "댓글로 들려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "스트레스 받으면 어디가 먼저 아파요?"
+caption: |
+  신경성 위염이 다시 찾아왔어요.
+
+  괜찮은 척 버티고 있었는데
+  마음보다 배가 먼저 알아차렸나 봐요.
+
+  오늘은 따뜻한 물주머니를 배에 올리고,
+  부드러운 죽 한 그릇 천천히 먹고, 일찍 쉬려고요.
+  몸이 보내는 신호는 좀 쉬라는 뜻인 것 같아요.
+
+  아픈 게 오래가거나 심해지면 꼭 병원에 가 보세요.
+  여러분도 오늘은 몸 먼저 챙기기로 해요.
+
+  스트레스 받으면 어디가 먼저 아파요? 댓글로 들려주세요.
+hashtags: [식빵찐빵, 신경성위염]
