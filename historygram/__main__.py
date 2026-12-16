@@ -80,6 +80,22 @@ def check(ep: dict) -> list[str]:
         base = ep["slides"][no].get("size", 104 if no == 1 else R.DEFAULTS.get(no, R.DEFAULTS[2])["size"])
         if R.fit_size(lines, R.BLACK_F, base, 0) < 60:
             warn.append(f"{no}장 글자가 길어 60px 미만으로 줄어듦 → 줄을 나누거나 줄이기")
+    # EP.140부터: 쇼츠 30초대, 표지 후킹 유형 번갈아 쓰기
+    num = int(ep.get("ep", 0) or 0)
+    if num >= 140:
+        dub = "".join(ep.get("dub") or [])
+        if len(dub) > 230:
+            warn.append(f"더빙 대사 {len(dub)}자 (EP.140부터 190~220자, 30초대)")
+        first = "".join(ep["slides"][1]["lines"]).replace("[", "").replace("]", "")
+        if re.search(r"있(었)?어요\.?$", first):
+            warn.append("1장이 '~가 있어요' 틀로 끝남 → 통념 깨기·질문·숫자·대사·반전 등 다른 유형으로")
+        kind = ep.get("hook_type")
+        if not kind:
+            warn.append("hook_type(표지 후킹 유형) 비어 있음")
+        else:
+            prev = sorted(EPISODES.glob(f"ep{num - 1:02d}_*"))
+            if prev and kind == (load(prev[0]).get("hook_type")):
+                warn.append(f"hook_type '{kind}' 가 앞 회차와 같음 → 번갈아 쓰기")
     return warn
 
 
