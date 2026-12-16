@@ -7,13 +7,14 @@ script.yml
   cards: published/2026-12-17_0600/out     # 01.png·02.png·03.png 가 있는 폴더
   hook: "와퍼 4,900원\n12/20까지"            # 위쪽 검은 칸 문구 (1~2줄, 둘째 줄 노란색)
   voice: tc_6050baed630c0d0906e65cc5        # 생략 시 기본 목소리
+  extra: false                              # 번외(정규 매일 제작이 아닌 추가 제작)면 true → 파일 이름 끝에 n
   subtitles: false                          # 아래 자막 박스 (기본 끔)
   slides:
     - card: 01.png
       lines:
         - [toneup, "화면 자막", "읽을 문장(생략하면 자막 그대로)"]
 """
-import json, subprocess, sys, urllib.request
+import json, re, subprocess, sys, urllib.request
 from pathlib import Path
 import yaml
 from PIL import Image, ImageDraw
@@ -76,6 +77,23 @@ def frame(card: Path, hook: str, text: str, out: Path):
     im.save(out, quality=92)
 
 
+ROOT = Path(__file__).resolve().parents[1]
+NAME_RE = re.compile(r"^(\d{8})_(\d+)(n?)\.mp4$")
+
+
+def auto_name(base: Path, extra: bool) -> str:
+    """쇼츠 파일 이름: 게시일_차수.mp4 (예 20261218_02.mp4), 번외는 끝에 n (20261217_01n.mp4).
+    차수는 queue/·published/ 의 쇼츠 중 가장 큰 번호 + 1 (번외 포함, 사용자 요청 2026-12-16)."""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", base.parent.name)
+    date = "".join(m.groups()) if m else ""
+    nums = [int(NAME_RE.match(f.name).group(2)) for d in ("queue", "published")
+            for f in (ROOT / d).glob("*/shorts/*.mp4") if NAME_RE.match(f.name)]
+    for f in base.glob("*.mp4"):           # 다시 만들 때는 기존 번호 그대로
+        if NAME_RE.match(f.name):
+            return f.name
+    return f"{date}_{max(nums, default=0) + 1:02d}{'n' if extra else ''}.mp4"
+
+
 def main(script_path):
     sp = Path(script_path); base = sp.parent
     cfg = yaml.safe_load(sp.read_text())
@@ -98,7 +116,8 @@ def main(script_path):
                             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-ac", "2", str(seg)], check=True)
             segs.append(seg)
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p.name}'\n" for p in segs))
-    out = base / (cfg.get("output") or (base.name + ".mp4"))
+    name = cfg.get("output") or (auto_name(base, bool(cfg.get("extra"))) if base.name == "shorts" else base.name + ".mp4")
+    out = base / name
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out)], check=True)
     # 썸네일·검수용으로 첫 장면 저장

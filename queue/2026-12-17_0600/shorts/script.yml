@@ -2,7 +2,7 @@
 # 내용은 ../post.yml 에서 확인된 것만 씀 (출처는 그 파일 주석)
 cards: queue/2026-12-17_0600/out
 hook: "이마트 앱 룰렛 쿠폰\n12/23까지만"
-output: shorts.mp4
+extra: true   # 번외 (사용자 요청으로 정규 제작 외에 만든 편)
 voice: tc_6050baed630c0d0906e65cc5
 slides:
   - card: 01.png
