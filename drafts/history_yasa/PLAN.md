@@ -82,7 +82,7 @@
 
 1. **금요일 오전 8시**: Claude 가 다음 편을 골라 사실 확인 → `drafts/history_shorts_NN_<이름>/` 에
    - `post.yml` (`format: shorts`, `channel: history`, `draft: true`, 자막 36개 안팎·약 80초, 그림 s01~s18 기준, 말풍선 위치는 비워 둠)
-   - `PROMPT_SHEET.md`: **프롬프트 하나로 그림 두 장**(세로 2:3, 3x3, 9컷씩 = 18컷). 서동요 편 프롬프트 형식 그대로 (`[시대와 옷]`·`[복식 금지]` 는 `COSTUME.md` 에서)
+   - `PROMPT_SHEET.md`: **메시지 두 번으로 그림 두 장**(메시지 1 → 1~9컷 한 장, 메시지 2 → 10~18컷 한 장, 세로 2:3, 3x3). 한 번에 두 장을 부탁하면 ChatGPT 가 18컷을 한 이미지에 몰아 그리는 일이 잦다 (24편부터, 예시 `drafts/history_shorts_24_bihyeong/PROMPT_SHEET.md`). 서동요 편 프롬프트 형식 그대로 (`[시대와 옷]`·`[복식 금지]` 는 `COSTUME.md` 에서)
    를 만들어 커밋·푸시하고, 채팅에 GPT 프롬프트와 Suno 프롬프트를 붙여 준다.
    - `SUNO.md`: **Suno 배경음악 프롬프트**. 가사 없는 연주곡(Instrumental), Style of Music(영어, 국악기+시대 분위기), Exclude Styles,
      가사 칸에는 영상 흐름(시간표)에 맞춘 구간 태그만, 제목. 예시 `drafts/history_ep02_seodong_shorts/SUNO.md`.
