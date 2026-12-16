@@ -1,0 +1,42 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://view.asiae.co.kr/article/2026121608025492540",
+    "files": [
+      {
+        "image": "img/cand_03.jpg",
+        "src": "https://cwcontent.asiae.co.kr/amgimagelink/98/2026111014143746205A.jpg"
+      },
+      {
+        "image": "img/cand_04.jpg",
+        "src": "https://cwcontent.asiae.co.kr/amgimagelink/98/2025120210184443956A.jpg"
+      },
+      {
+        "image": "img/cand_06.jpg",
+        "src": "https://cwcontent.asiae.co.kr/amgimagelink/98/2026031811021787671A.jpg"
+      },
+      {
+        "image": "img/cand_07.jpg",
+        "src": "https://cphoto.asiae.co.kr/listimglink/1/2026121608021947640_1797375739.jpg"
+      },
+      {
+        "image": "img/cand_08.jpg",
+        "src": "https://cwcontent.asiae.co.kr/asiaresize/93/2026070710133836699_1783386818.jpg"
+      },
+      {
+        "image": "img/cand_12.jpg",
+        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2026121607342747607_1797374067.jpg"
+      },
+      {
+        "image": "img/cand_13.jpg",
+        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2024060920063699834_1717931195.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://view.asiae.co.kr/article/2026121608025492540",
+    "page_url": "https://view.asiae.co.kr/article/2026121608025492540",
+    "image": "img/cover_web.jpg",
+    "src": "https://cphoto.asiae.co.kr/listimglink/1/2026121608021947640_1797375739.jpg"
+  }
+}
