@@ -1,0 +1,42 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://mediahub.seoul.go.kr/archives/2006119",
+    "files": [
+      {
+        "image": "img/cand_02.png",
+        "src": "https://mediahub.seoul.go.kr/uploads/mediahub/2022/11/YOPxTsaHySYxLNUUktMNuycYTMgUCHuf.png"
+      },
+      {
+        "image": "img/cand_03.png",
+        "src": "https://mediahub.seoul.go.kr/uploads/mediahub/2022/11/vXXLKtrIvMSrfSjuZcMUkskedlwYVFDr.png"
+      },
+      {
+        "image": "img/cand_04.png",
+        "src": "https://mediahub.seoul.go.kr/uploads/mediahub/2022/11/TpXzseZKwxkeiHYDQfQmxRyuyfPUWWXr.png"
+      },
+      {
+        "image": "img/cand_06.jpg",
+        "src": "https://mediahub.seoul.go.kr/uploads/mediahub/2026/01/DIVCQfeaTlKRFwxtLxawjEyiywEBifsA.jpg"
+      },
+      {
+        "image": "img/cand_07.png",
+        "src": "https://mediahub.seoul.go.kr/uploads/mediahub/2026/01/dcRPmncmbwzuFaxwylwOTazwlAAGBAwX.png"
+      },
+      {
+        "image": "img/cand_08.png",
+        "src": "https://mediahub.seoul.go.kr/uploads/mediahub/2026/03/XEQPTHdbZLKTUyOPkKZXxoorPKfwsLPZ.png"
+      },
+      {
+        "image": "img/cand_12.png",
+        "src": "https://mediahub.seoul.go.kr/images/news/news_bnr.png"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://mediahub.seoul.go.kr/archives/2006119",
+    "page_url": "https://mediahub.seoul.go.kr/archives/2006119",
+    "image": "img/cover_web.png",
+    "src": "https://mediahub.seoul.go.kr/uploads/mediahub/2022/11/cAmzLNILRUiRtCebRfxgIauFnJBUTQaD.png?ver=1.0"
+  }
+}
