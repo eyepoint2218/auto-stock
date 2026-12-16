@@ -7,6 +7,7 @@ script.yml
   cards: published/2026-12-17_0600/out     # 01.png·02.png·03.png 가 있는 폴더
   hook: "와퍼 4,900원\n12/20까지"            # 위쪽 검은 칸 문구 (1~2줄, 둘째 줄 노란색)
   voice: tc_6050baed630c0d0906e65cc5        # 생략 시 기본 목소리
+  subtitles: false                          # 아래 자막 박스 (기본 끔)
   slides:
     - card: 01.png
       lines:
@@ -64,7 +65,7 @@ def frame(card: Path, hook: str, text: str, out: Path):
     ys = [CARD_Y / 2] if len(hl) == 1 else [CARD_Y / 2 - 48, CARD_Y / 2 + 48]
     for i, (ln, y) in enumerate(zip(hl, ys)):
         d.text((W / 2, y), ln, font=fh, fill=(255, 255, 255) if i == 0 else YELLOW, anchor="mm")
-    # 자막
+    # 아래 자막: 기본은 넣지 않음 (사용자 요청 2026-12-16). script.yml 에 subtitles: true 일 때만
     if text:
         fs = font(BLACK, 56)
         lines = wrap(d, text, fs, W - 140)[:2]
@@ -88,7 +89,7 @@ def main(script_path):
             say = ln[2] if len(ln) > 2 else text
             a = base / "audio" / f"s{si+1}_{li+1}.mp3"
             tts(voice, emo, say, a)
-            fr = tmp / f"f{si}_{li}.jpg"; frame(cards / s["card"], cfg["hook"], text, fr)
+            fr = tmp / f"f{si}_{li}.jpg"; frame(cards / s["card"], cfg["hook"], text if cfg.get("subtitles") else "", fr)
             pad = 0.5 if li == len(s["lines"]) - 1 else 0.15
             seg = tmp / f"seg{si:02d}_{li:02d}.mp4"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(fr), "-i", str(a),
