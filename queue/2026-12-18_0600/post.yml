@@ -15,8 +15,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://mediahub.seoul.go.kr/archives/2006119
-cover_candidates: true
+cover_url: https://upload.wikimedia.org/wikipedia/commons/5/5d/Sejong_Center_%28%EC%84%B8%EC%A2%85%EB%AC%B8%ED%99%94%ED%9A%8C%EA%B4%80%29_-_panoramio.jpg
 theme: dark
 title: "SKT T멤버십\n로트렉 전시\n본인 40% 할인"
 items:
