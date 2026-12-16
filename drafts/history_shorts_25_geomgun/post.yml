@@ -12,7 +12,7 @@ draft: true
 title: "훔친 곡식 안 받고\n*독*을 먹은 남자"
 youtube_title: "훔친 곡식을 거절하고 독을 먹은 남자 | 신라 사인 검군"
 video_name: "검군_창예창_독이든음식"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -44,6 +44,7 @@ shots:
         say: "검군은 웃으며, 의롭지 않은 것이라면 천금이라도 마음이 움직이지 않는다고 답했죠."
         bubble: "의롭지 않으면\n천금도 싫소"
         speaker: 장군
+        bubble_pos: "0.25,0.07>0.70,0.245"
   - image: img/s06.jpg
     beats:
       - text: "그는 화랑 *근랑*의\n무리에서 배운 낭도"
@@ -62,6 +63,7 @@ shots:
         say: "그리고 오늘이 지나면 다시는 뵙지 못할 거라며 작별 인사를 했습니다."
         bubble: "이제 다시는\n못 뵐 것입니다"
         speaker: 장군
+        bubble_pos: "0.80,0.30>0.525,0.285"
   - image: img/s09.jpg
     beats:
       - text: "근랑이 거듭 묻자\n그제야 *사정*을 털어놓는다"
@@ -72,6 +74,7 @@ shots:
         say: "근랑은 왜 관리에게 알리지 않느냐고 물었죠."
         bubble: "어찌 관리에게\n알리지 않는가"
         speaker: 왕
+        bubble_pos: "0.82,0.06>0.595,0.27"
   - image: img/s11.jpg
     beats:
       - text: "내가 살자고 여럿을\n*죄*에 빠뜨릴 수 없다"
