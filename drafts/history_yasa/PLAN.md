@@ -86,7 +86,7 @@
    (24편에서 목적어가 빠진 자막 '귀신들을 시켜 잡아 죽인다'가 누가 죽었는지 헷갈리게 읽혀 영상을 다시 만든 일이 계기. 대본을 보일 때 주어·목적어가 빠져 헷갈리는 자막이 없는지 먼저 스스로 읽어 본다)
 1. **금요일 오전 8시**: Claude 가 다음 편을 골라 사실 확인 → (대본 승인 뒤) `drafts/history_shorts_NN_<이름>/` 에
    - `post.yml` (`format: shorts`, `channel: history`, `draft: true`, 자막 36개 안팎·약 80초, 그림 s01~s18 기준, 말풍선 위치는 비워 둠)
-   - `PROMPT_SHEET.md`: **메시지 두 번으로 그림 두 장**(메시지 1 → 1~9컷 한 장, 메시지 2 → 10~18컷 한 장, 세로 2:3, 3x3). 한 번에 두 장을 부탁하면 ChatGPT 가 18컷을 한 이미지에 몰아 그리는 일이 잦다 (24편부터, 예시 `drafts/history_shorts_24_bihyeong/PROMPT_SHEET.md`). 서동요 편 프롬프트 형식 그대로 (`[시대와 옷]`·`[복식 금지]` 는 `COSTUME.md` 에서)
+   - `PROMPT_SHEET.md`: **`drafts/history_yasa/IMAGE_GUIDE.md` 의 지침과 틀**로 쓴다 (짧은 프롬프트 하나 → 이미지 2개 따로, 세로 2:3, 3x3, 아래 1/3은 옅게 이어지게, 작은 칸 금지). `[시대와 옷]`·`[복식 금지]` 는 `COSTUME.md` 에서. 18컷이 한 장에 몰리면 메시지 두 번 방식(24편 PROMPT_SHEET 의 메시지 1·2)
    를 만들어 커밋·푸시하고, 채팅에 GPT 프롬프트와 Suno 프롬프트를 붙여 준다.
    - `SUNO.md`: **Suno 배경음악 프롬프트**. 가사 없는 연주곡(Instrumental), Style of Music(영어, 국악기+시대 분위기), Exclude Styles,
      가사 칸에는 영상 흐름(시간표)에 맞춘 구간 태그만, 제목. 예시 `drafts/history_ep02_seodong_shorts/SUNO.md`.

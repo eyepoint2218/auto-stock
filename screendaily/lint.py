@@ -233,6 +233,10 @@ def lint_history(p: Post) -> list[str]:
         sb = sheet.read_text(encoding="utf-8")
         if "[시대와 옷" not in sb:
             w.append("[복식] PROMPT_SHEET.md 프롬프트에 '[시대와 옷]' 칸이 없어요. drafts/history_yasa/COSTUME.md 에서 그 시대 블록을 붙이세요.")
+        if re.search(r"아래[^\n]{0,12}(비워 ?둔다|비운다)", sb) and "옅" not in sb:
+            w.append("[그림] PROMPT_SHEET.md 에 '아래 1/3은 비워 둔다'가 있어요. GPT 가 흰 안개로 채우니, 'drafts/history_yasa/IMAGE_GUIDE.md' 3번처럼 '비우지 말고 위 그림이 옅게 이어지게'로 쓰세요.")
+        if "한 이미지에 넣지 마" not in sb and "이미지 하나만" not in sb:
+            w.append("[그림] PROMPT_SHEET.md 에 '18컷을 한 이미지에 넣지 마'가 없어요. drafts/history_yasa/IMAGE_GUIDE.md 1번을 넣으세요.")
         if "[복식 금지]" not in sb:
             w.append("[복식] PROMPT_SHEET.md 프롬프트에 '[복식 금지]' 칸이 없어요. drafts/history_yasa/COSTUME.md 의 공통 금지 + 시대 금지를 붙이세요.")
     if not review.exists():
