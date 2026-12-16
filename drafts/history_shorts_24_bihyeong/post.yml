@@ -12,7 +12,7 @@ draft: true
 title: "죽은 왕이 낳은 아들,\n*귀신*을 부렸다"
 youtube_title: "죽은 왕의 아들이 귀신을 부렸다 | 도화녀와 비형랑"
 video_name: "비형랑_도화녀_귀신다리"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -34,6 +34,7 @@ shots:
         say: "하지만 도화녀는, 남편이 있는 몸이라며 죽음을 각오하고 맞섰죠."
         bubble: "차라리\n죽겠습니다"
         speaker: 젊은여성
+        bubble_pos: "0.80,0.07>0.585,0.385"
   - image: img/s04.jpg
     beats:
       - text: "왕이 웃으며 묻는다,\n남편이 *없다면*?"
@@ -52,6 +53,7 @@ shots:
         say: "그리고 열흘쯤 지난 한밤중, 죽은 왕이 살아 있을 때 모습 그대로 찾아왔죠."
         bubble: "이제는\n되겠느냐"
         speaker: 왕
+        bubble_pos: "0.78,0.07>0.405,0.205"
   - image: img/s07.jpg
     beats:
       - text: "부모의 허락을 받고\n*7일*을 함께 지내니"
@@ -94,6 +96,7 @@ shots:
         say: "왕이 나랏일을 도울 만한 귀신이 있느냐고 묻자, 비형은 길달을 데려왔습니다."
         bubble: "길달이라는 자가\n있습니다"
         speaker: 장군
+        bubble_pos: "0.80,0.05>0.56,0.175"
   - image: img/s14.jpg
     beats:
       - text: "길달은 벼슬을 받아\n*충직*하게 일했고"
