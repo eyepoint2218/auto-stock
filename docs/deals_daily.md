@@ -51,6 +51,13 @@ CLAUDE.md 의 혜택알람 규칙을 모두 지킨다. 아래는 그 순서다.
 2. `python tools/deal_shorts.py queue/<날짜>_0600/shorts/script.yml` → `shorts/shorts.mp4`(1080x1920)와 `shorts/thumb.jpg`. (`output: shorts.mp4` 를 script.yml 에 적는다)
 3. 영상에서 장면 3개를 뽑아 직접 보고 위쪽 문구 잘림·아래 자막이 없는지 확인한다.
 4. `shorts/youtube.txt`: 제목(40자 이하, 브랜드+혜택+마감, 끝에 `#shorts`) / 설명(혜택·기간·대상·방법, "세부 조건은 ○○에서 확인하세요.", "구독하고 혜택알람 받아보세요", "목소리: Typecast AI 음성") / 해시태그 3~5개. 이모지 금지.
+   설명 끝(목소리 줄 앞)에 **인스타 혜택알람 소개를 꼭 넣는다** (사용자 요청 2026-12-16, 예시 `drafts/shorts_deal_burgerking/youtube.txt`):
+   ```
+   인스타그램에서도 혜택알람을 만나보세요
+   혜택알람 @hyetaek.alarm
+   놓치기 쉬운 무료·할인 혜택, 기간과 받는 법까지 한 장에
+   https://www.instagram.com/hyetaek.alarm/
+   ```
 5. 검수 요청 때 캐러셀과 함께 `shorts.mp4` 와 `youtube.txt` 내용도 보낸다. 유튜브 업로드는 자동이 아니라 사용자가 직접 한다(업로드 때 '변경된 콘텐츠(AI 음성)' 표시 권장 안내).
 
 ## 4. 로그
