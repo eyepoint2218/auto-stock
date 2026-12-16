@@ -50,8 +50,8 @@ CLAUDE.md 의 혜택알람 규칙을 모두 지킨다. 아래는 그 순서다.
    - **post.yml·caption 에 있는 확인된 내용만** 쓴다. 새 사실·과장 금지, 이모지 금지. 전체 18~30초.
 2. `python tools/deal_shorts.py queue/<날짜>_0600/shorts/script.yml` → `shorts/shorts.mp4`(1080x1920)와 `shorts/thumb.jpg`. (`output: shorts.mp4` 를 script.yml 에 적는다)
 3. 영상에서 장면 3개를 뽑아 직접 보고 위쪽 문구 잘림·아래 자막이 없는지 확인한다.
-4. `shorts/youtube.txt`: 제목(40자 이하, 브랜드+혜택+마감, 끝에 `#shorts`) / 설명(혜택·기간·대상·방법, "세부 조건은 ○○에서 확인하세요.", "구독하고 혜택알람 받아보세요", "목소리: Typecast AI 음성") / 해시태그 3~5개. 이모지 금지.
-   설명 끝(목소리 줄 앞)에 **인스타 혜택알람 소개를 꼭 넣는다** (사용자 요청 2026-12-16, 예시 `drafts/shorts_deal_burgerking/youtube.txt`):
+4. `shorts/youtube.txt`: 제목(40자 이하, 브랜드+혜택+마감, 끝에 `#shorts`) / 설명(혜택·기간·대상·방법, "세부 조건은 ○○에서 확인하세요.", "구독하고 혜택알람 받아보세요". 목소리·타입캐스트 표기는 넣지 않는다(사용자 요청 2026-12-16)) / 해시태그 3~5개. 이모지 금지.
+   설명 끝(해시태그 앞)에 **인스타 혜택알람 소개를 꼭 넣는다** (사용자 요청 2026-12-16, 예시 `drafts/shorts_deal_burgerking/youtube.txt`):
    ```
    인스타그램에서도 혜택알람을 만나보세요
    혜택알람 @hyetaek.alarm
