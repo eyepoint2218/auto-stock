@@ -15,7 +15,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://unsplash.com/photos/an-empty-room-with-a-bench-in-the-middle-of-it-RSlh849uDWE
+cover_url: https://mediahub.seoul.go.kr/archives/2006119
+cover_candidates: true
 theme: dark
 title: "SKT T멤버십\n로트렉 전시\n본인 40% 할인"
 items:
