@@ -11,7 +11,7 @@ draft: true
 title: "항복하러 간 남자,\n그릇 속엔 *칼*"
 youtube_title: "항복하러 간 남자, 그릇 속엔 칼이 있었다 | 고구려 왕을 살린 두 신하"
 video_name: "유유와밀우_그릇속의칼_동천왕"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -59,6 +59,7 @@ shots:
         say: "이번에는 유유가 나서서 말했죠."
         bubble: "제게 계책이\n있습니다"
         speaker: 장군
+        bubble_pos: "0.20,0.13>0.47,0.48"
   - image: img/s11.jpg
     beats:
       - text: "음식 그릇 속에\n*칼*을 숨기고"
