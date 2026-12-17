@@ -18,15 +18,14 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.newspim.com/news/view/20261217000162
-cover_candidates: true
+cover_image: img/cover.jpg   # 롯데시네마 공식 멜론 팝콘·멜론 소다 제품 사진 (뉴스핌 기사 게재), 사람 없음
 theme: dark
 title: "롯데시네마\n영화·매점 할인권\n12/27까지"
 items:
   - type: steps
     title: 혜택 받는 법
     desc: |
-      지금~12/27 롯데시네마 이벤트 페이지 참여
+      지금~12/27 이벤트 페이지 참여
       롯돌프가 숨은 영화관 고르기
       영화·매점 할인권 등 랜덤 쿠폰 받기
 caption: |
