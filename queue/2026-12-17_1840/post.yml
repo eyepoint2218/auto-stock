@@ -1,0 +1,43 @@
+# 혜택알람 (번외): 스타벅스 '스위트 딜라이츠' 기획전 푸드 40% 타임딜 (12/18·12/21 11~13시, 기획전 ~12/31)
+# 확인 2026-12-17 18:35 (KST) — 출처(검색 결과로 확인, 이 세션에서 본문 직접 열람은 네트워크 차단), 12/17 보도:
+#   신세계그룹 뉴스룸 https://www.shinsegaegroupnewsroom.com/sweet-delights-special-exhibition/
+#   아시아경제 https://view.asiae.co.kr/article/2026121708410328895
+#   네이트(17·18·21일 40% 할인) https://m.news.nate.com/view/20261217n19436
+#   핀포인트뉴스 https://www.pinpointnews.co.kr/news/articleView.html?idxno=515165
+#   인사이트 https://www.insight.co.kr/news/586528
+#   공감신문 https://www.gokorea.kr/news/articleView.html?idxno=889544
+#   산경투데이 https://www.sankyungtoday.com/news/articleView.html?idxno=64859
+#   싱글리스트 https://www.slist.kr/news/articleView.html?idxno=790480
+#   뉴스후플러스 https://www.newswhoplus.com/news/articleView.html?idxno=77311
+#   확인된 내용: 스타벅스 앱 온라인 스토어 기획전 12/31까지, 12/17·18·21 오전 11시~오후 1시 일부 푸드 40% 타임딜.
+#   상시 할인 일부 상품 10~15%, 일부 홀케이크 구매 시 사은품.
+# 미확인(카드에 쓰지 않음): 날짜별 타임딜 대상 상품(매체마다 다름), 수량, 장바구니 쿠폰(인사이트 1곳), 배송비.
+# 번외(사용자 요청 '지금 번외로 하나 제작해서 올리기') — 즉시 업로드
+publish_at: "2026-12-17 18:40"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://view.asiae.co.kr/article/2026121708410328895
+cover_candidates: true
+theme: dark
+title: "스타벅스\n푸드 40% 타임딜\n12/18·21 11시"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      12/17~12/31 스타벅스 앱 온라인 스토어
+      12/18·21 오전 11시~오후 1시 접속
+      일부 푸드 40% 할인 (대상은 앱에서 확인)
+caption: |
+  스타벅스 스위트 딜라이츠 기획전, 푸드 40% 할인 타임딜 (12월 18일·21일 오전 11시~오후 1시)
+
+  기간: 기획전 2026년 12월 31일까지, 40% 타임딜은 12월 18일·21일 오전 11시~오후 1시
+  대상: 스타벅스 앱 온라인 스토어 이용 고객
+  혜택: 타임딜 시간에 일부 푸드 상품 40% 할인, 기획전 기간 일부 상품 상시 할인
+  방법: 스타벅스 앱 온라인 스토어 기획전에서 구매
+
+  날짜별 타임딜 상품과 세부 조건은 스타벅스 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [스타벅스, 스타벅스할인, 스위트딜라이츠, 스벅케이크]
