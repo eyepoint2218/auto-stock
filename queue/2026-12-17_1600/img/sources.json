@@ -1,0 +1,42 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.newspim.com/news/view/20261217000162",
+    "files": [
+      {
+        "image": "img/cand_02.jpg",
+        "src": "https://www.newspim.com/images/jebo/jebo_kakao.jpg"
+      },
+      {
+        "image": "img/cand_07.jpg",
+        "src": "https://img.newspim.com/news/2026/12/17/2612170847503900.jpg"
+      },
+      {
+        "image": "img/cand_08.jpg",
+        "src": "https://img.newspim.com/news/2026/04/15/2604150215061620_196_tc.jpg"
+      },
+      {
+        "image": "img/cand_10.jpg",
+        "src": "https://img.newspim.com/news/2023/03/24/2303241623401670_565_tc.jpg"
+      },
+      {
+        "image": "img/cand_12.jpg",
+        "src": "https://img.newspim.com/news/2026/12/09/261209114724085_992_tc.jpg"
+      },
+      {
+        "image": "img/cand_13.jpg",
+        "src": "https://img.newspim.com/news/2023/05/15/2305151706227180_350_tc.jpg"
+      },
+      {
+        "image": "img/cand_14.jpg",
+        "src": "https://img.newspim.com/slide_image/2026/12/17/26121711210242700_t1.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.newspim.com/news/view/20261217000162",
+    "page_url": "https://www.newspim.com/news/view/20261217000162",
+    "image": "img/cover_web.jpg",
+    "src": "https://img.newspim.com/news/2026/12/17/2612170847503900_833_tc.jpg"
+  }
+}
