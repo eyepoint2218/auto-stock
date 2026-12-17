@@ -12,7 +12,7 @@ draft: true
 title: "재산은 누나 몫,\n아들은 *종이 한 권*"
 youtube_title: "누나에게 재산 전부, 아들에겐 종이 한 권 | 고려 손변의 명판결"
 video_name: "손변_남매재산소송_아버지의유언"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -34,6 +34,7 @@ shots:
         say: "그러자 누나는 아버지의 유언장을 내밀며 말했죠."
         bubble: "아버지 뜻대로\n했을 뿐입니다"
         speaker: 젊은여성
+        bubble_pos: "0.80,0.06>0.565,0.288"
   - image: img/s04.jpg
     beats:
       - text: "재산은\n*모두* 딸에게"
@@ -68,6 +69,7 @@ shots:
         say: "그가 내놓은 풀이는 이랬습니다."
         bubble: "부모 마음은\n똑같은 법이다"
         speaker: 장군
+        bubble_pos: "0.20,0.10>0.638,0.315"
   - image: img/s11.jpg
     beats:
       - text: "어린 아들이 기댈 곳은\n*누나*뿐이었다"
