@@ -91,6 +91,18 @@ def targets():
 
 
 def main():
+    if "--check" in sys.argv:   # 키 3개로 토큰을 받을 수 있는지만 확인 (업로드 안 함)
+        missing = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.environ.get(k)]
+        if missing:
+            sys.exit(f"유튜브 연결: Secrets 없음 {missing}")
+        r = requests.post("https://oauth2.googleapis.com/token", data={
+            "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+            "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30)
+        if r.status_code != 200:
+            sys.exit(f"유튜브 연결 실패: {r.status_code} {r.json().get('error')} {r.json().get('error_description', '')}")
+        info = requests.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": r.json()["access_token"]}, timeout=30).json()
+        print("유튜브 연결 성공, 권한:", info.get("scope"))
+        return
     dry = "--dry-run" in sys.argv
     todo = list(targets())
     if not todo:
