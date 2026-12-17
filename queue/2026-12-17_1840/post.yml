@@ -13,13 +13,12 @@
 #   상시 할인 일부 상품 10~15%, 일부 홀케이크 구매 시 사은품.
 # 미확인(카드에 쓰지 않음): 날짜별 타임딜 대상 상품(매체마다 다름), 수량, 장바구니 쿠폰(인사이트 1곳), 배송비.
 # 번외(사용자 요청 '지금 번외로 하나 제작해서 올리기') — 즉시 업로드
-publish_at: "2026-12-17 18:40"
+publish_at: "2026-12-17 18:40"   # 사용자 요청 '지금 번외로 하나 제작해서 올리기' — 즉시 업로드
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
-cover_url: https://view.asiae.co.kr/article/2026121708410328895
-cover_candidates: true
+cover_image: img/cover.jpg   # 스타벅스 공식 '스위트 딜라이츠' 기획전 이미지 (아시아경제 기사 게재), 사람 없음
 theme: dark
 title: "스타벅스\n푸드 40% 타임딜\n12/18·21 11시"
 items:
