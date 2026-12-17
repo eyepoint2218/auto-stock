@@ -11,7 +11,7 @@ draft: true
 title: "아이를 묻으려 판 땅에서\n*나온 것*"
 youtube_title: "아이를 묻으려 땅을 팠더니 돌종이 나왔다 | 신라 효자 손순 이야기"
 video_name: "손순매아_땅속의돌종"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -37,6 +37,7 @@ shots:
         say: "그리고 아내에게 말했습니다. 아이는 다시 얻을 수 있지만,"
         bubble: "어머니는 다시\n구할 수 없소"
         speaker: 장군
+        bubble_pos: "0.76,0.10>0.42,0.39"
   - image: img/s05.jpg
     beats:
       - text: "부부는 아이를 업고\n*취산* 북쪽 들로 간다"
@@ -59,6 +60,7 @@ shots:
         say: "그러자 아내가 말했습니다."
         bubble: "아이의 복이니\n묻지 맙시다"
         speaker: 젊은여성
+        bubble_pos: "0.78,0.06>0.455,0.315"
   - image: img/s10.jpg
     beats:
       - text: "부부는 아이와 종을 안고\n*집*으로 돌아온다"
@@ -75,6 +77,7 @@ shots:
         say: "흥덕왕은 서쪽 들에서 들려오는 맑은 종소리를 듣고, 신하에게 말했습니다."
         bubble: "저 종소리를\n알아보아라"
         speaker: 왕
+        bubble_pos: "0.78,0.10>0.395,0.30"
   - image: img/s13.jpg
     beats:
       - text: "신하가 찾아가\n*사연*을 듣는다"
