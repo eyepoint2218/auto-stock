@@ -15,7 +15,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://commons.wikimedia.org/wiki/File:HK_Lunar_New_Year_Fruit_Gift_Basket.JPG   # 기사 사진은 사람 얼굴이 있어 제외 (농민신문 사진 속 공식 안내판으로 기간 12/19~1/22·카드 최대 50%·상품권 600만원 재확인)
+cover_image: img/cover.jpg   # Wikimedia Commons HK_Lunar_New_Year_Fruit_Gift_Basket (Goaname, CC BY-SA 3.0), 사람 없음. 기사 사진은 얼굴이 있어 제외 (농민신문 사진 속 공식 안내판으로 기간 12/19~1/22·카드 최대 50%·상품권 600만원 재확인)
 theme: dark
 title: "하나로마트\n설 선물세트\n최대 50% 할인"
 items:
