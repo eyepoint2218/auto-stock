@@ -1,0 +1,44 @@
+# 혜택알람 (번외): 롯데시네마 '멜론 팝콘' 출시 기념 롯돌프 찾기 이벤트 (~12/27)
+# 확인 2026-12-17 15:40 (KST) — 출처(검색 결과로 확인, 이 세션에서 본문 직접 열람은 네트워크 차단), 12/17 보도:
+#   뉴스핌 https://www.newspim.com/news/view/20261217000162
+#   쿠키뉴스 https://www.kukinews.com/article/view/kuk202612170041
+#   한스경제 http://www.hansbiz.co.kr/news/articleView.html?idxno=895419
+#   일간스포츠 https://isplus.com/article/view/isp202612170047
+#   맥스무비 https://www.maxmovie.com/news/articleView.html?idxno=503522
+#   브레이크뉴스 http://www.breaknews.com/1261148
+#   S저널 https://www.s-journal.co.kr/news/articleView.html?idxno=46461
+#   경제타임스 https://www.ket.kr/news/article.html?no=42766
+#   확인된 내용: 27일까지 롯데시네마 이벤트 페이지에서 롯돌프가 숨어 있을 것 같은 영화관 선택 → 영화 할인권·매점(스위트샵) 할인권 등 랜덤 쿠폰 증정,
+#   쿠폰 사용 고객 추첨 롯데호텔 숙박권·라세느 식사권. 멜론 팝콘 전국 37개 영화관, 멜론 소다 전 직영관.
+#   '한 입 맛보기 멜론 팝콘' 23일까지 500원.
+# 미확인(카드에 쓰지 않음): 시작일(맥스무비 16일 vs 출시 17일 → 카드엔 '지금~12/27'), 쿠폰 100% 증정 여부(일부 기사만), 쿠폰 할인 금액·사용 기한, 1인 참여 횟수, 500원 팝콘 판매 영화관.
+# 번외(사용자 요청으로 정규 매일 제작 외에 만든 편) — 승인 시 즉시 업로드
+publish_at: "2026-12-17 16:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://www.newspim.com/news/view/20261217000162
+cover_candidates: true
+theme: dark
+title: "롯데시네마\n영화·매점 할인권\n12/27까지"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      지금~12/27 롯데시네마 이벤트 페이지 참여
+      롯돌프가 숨은 영화관 고르기
+      영화·매점 할인권 등 랜덤 쿠폰 받기
+caption: |
+  롯데시네마 멜론 팝콘 출시 기념, 영화 할인권·매점 할인권 랜덤 쿠폰 이벤트 (12월 27일까지)
+
+  기간: 지금 ~ 2026년 12월 27일
+  대상: 롯데시네마 이벤트 참여 고객
+  혜택: 영화 할인권, 매점(스위트샵) 할인권 등 랜덤 쿠폰. 쿠폰을 사용하면 추첨으로 롯데호텔 숙박권·라세느 식사권
+  방법: 롯데시네마 이벤트 페이지에서 롯돌프가 숨어 있을 것 같은 영화관 고르기
+
+  12월 23일까지는 한 입 맛보기 멜론 팝콘을 500원에 팔아요.
+  쿠폰 종류와 사용 조건은 롯데시네마 앱·홈페이지에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [롯데시네마, 멜론팝콘, 영화할인, 영화관쿠폰]
