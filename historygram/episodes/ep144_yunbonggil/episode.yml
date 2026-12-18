@@ -33,10 +33,10 @@ slides:
   4:
     lines: ["던진 건 물통 폭탄,", "[도시락 폭탄]은", "자결용이었어요."]
     note: 재구성 연출
+    pos: bottom
     size: 84
-    top: 80
     crop: 0
-    shade: 170
+    shade: 190
   4.5:
     lines: ["12월 19일", "[순국]했지만", "임시정부를 살렸죠."]
     note: 재구성 연출
