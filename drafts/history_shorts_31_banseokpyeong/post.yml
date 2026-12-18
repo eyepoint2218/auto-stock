@@ -11,7 +11,7 @@ draft: true
 title: "판서가 수레에서 내려\n*거지*에게 절했다"
 youtube_title: "판서가 수레에서 내려 거지에게 절했다 | 종에서 판서가 된 반석평"
 video_name: "반석평_거지에게절한판서_중종"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -75,6 +75,7 @@ shots:
         say: "반석평은 곧장 임금께 나아가, 자신이 종이었음을 밝히며 청했죠."
         bubble: "제 벼슬을\n거두어 주소서"
         speaker: 장군
+        bubble_pos: "0.14,0.26>0.36,0.50"
       - text: "그 자리를\n*주인의 아들*에게 달라고"
         say: "그 자리를 옛 주인의 아들에게 주시라고요."
   - image: img/s15.jpg
@@ -83,6 +84,7 @@ shots:
         say: "임금은 그 마음을 기특하게 여겨 말했습니다."
         bubble: "벼슬은\n그대로 두라"
         speaker: 왕
+        bubble_pos: "0.20,0.20>0.62,0.33"
   - image: img/s16.jpg
     beats:
       - text: "옛 주인의 아들에게도\n*벼슬*을 내렸다"
