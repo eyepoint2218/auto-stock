@@ -14,8 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.ggilbo.com/news/articleView.html?idxno=1199457
-cover_candidates: true
+cover_wiki: "Chicken sandwich"   # 기사 사진은 1차(12/14~18, 6,900원) 팝업이라 제외, 사람 없는 치킨버거 사진
 theme: dark
 title: "맘스터치\n싸이+통새우버거\n2개 6,800원"
 items:
