@@ -11,7 +11,7 @@ draft: true
 title: "왕자 *둘*을 빼내고\n혼자 남은 남자"
 youtube_title: "왕자 둘을 빼내고 혼자 남은 남자 | 신라 충신 박제상"
 video_name: "박제상_왕자둘을구한충신_눌지왕"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
