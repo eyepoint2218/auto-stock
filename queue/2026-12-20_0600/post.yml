@@ -14,8 +14,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: "https://www.slist.kr/news/articleView.html?idxno=790795"
-cover_candidates: true
+cover_image: img/cover.jpg   # 더벤티 공식 12월 더벤티데이 홍보 배너 (싱글리스트 게재, 사람 없음)
+cover_fit: contain
 theme: dark
 title: "더벤티\n음료 5종 할인\n12/20 하루만"
 items:
