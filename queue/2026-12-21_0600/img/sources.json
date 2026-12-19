@@ -1,54 +1,9 @@
 {
   "by_title": {},
-  "cover_candidates": {
-    "page_url": "https://view.asiae.co.kr/article/2026121411052684712",
-    "files": [
-      {
-        "image": "img/cand_03.jpg",
-        "src": "https://cwcontent.asiae.co.kr/amgimagelink/98/2026111014143746205A.jpg"
-      },
-      {
-        "image": "img/cand_04.jpg",
-        "src": "https://cwcontent.asiae.co.kr/amgimagelink/98/2025120210184443956A.jpg"
-      },
-      {
-        "image": "img/cand_06.jpg",
-        "src": "https://cwcontent.asiae.co.kr/amgimagelink/98/2026031811021787671A.jpg"
-      },
-      {
-        "image": "img/cand_07.jpg",
-        "src": "https://cphoto.asiae.co.kr/listimglink/1/2026121411050144988_1797213901.jpg"
-      },
-      {
-        "image": "img/cand_08.jpg",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/93/2026121916011152190_1797663671.jpg"
-      },
-      {
-        "image": "img/cand_09.jpg",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2026121914402852157_1797658829.jpg"
-      },
-      {
-        "image": "img/cand_10.jpg",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2024052107495978062_1716245399.jpg"
-      },
-      {
-        "image": "img/cand_13.jpg",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2026121913452452149_1797655525.jpg"
-      },
-      {
-        "image": "img/cand_14.png",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2026121709395649538_1797467997.png"
-      },
-      {
-        "image": "img/cand_15.png",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2026121715414750454_1797489707.png"
-      }
-    ]
-  },
   "cover": {
-    "key": "https://view.asiae.co.kr/article/2026121411052684712",
+    "image": "img/cover.jpg",
     "page_url": "https://view.asiae.co.kr/article/2026121411052684712",
-    "image": "img/cover_web.jpg",
-    "src": "https://cphoto.asiae.co.kr/listimglink/1/2026121411050144988_1797213901.jpg"
+    "src": "https://cphoto.asiae.co.kr/listimglink/1/2026121411050144988_1797213901.jpg",
+    "note": "교촌에프앤비 제공 홍보 이미지"
   }
 }

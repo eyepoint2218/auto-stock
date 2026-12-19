@@ -17,8 +17,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://view.asiae.co.kr/article/2026121411052684712
-cover_candidates: true
+cover_image: img/cover.jpg   # 교촌 공식 LUCKY BOX 홍보 이미지 (아시아경제 12/14 게재, 일러스트 산타·사람 사진 없음)
 theme: dark
 title: "교촌치킨\n럭키박스 100% 당첨\n허니콤보 교환권도"
 items:
