@@ -37,7 +37,7 @@ d = ImageDraw.Draw(img)
 center("고려 특집", big, 250, radio.CREAM)
 
 # 부제
-center("궁예의 몰락부터 광종의 숙청까지 · 10세기", f(FB, 56), 640, radio.CREAM)
+center("고려의 건국부터 이어지는 연속 시리즈", f(FB, 56), 640, radio.CREAM)
 
 # 금색 목소리 파형 (정지 그림)
 rng = np.random.default_rng(3)
@@ -53,9 +53,8 @@ for a in amp:
     x += bw + gap
 
 # 아래: 편 수
-import sys
-N = sys.argv[1] if len(sys.argv) > 1 else "10"  # 편 수 (편이 늘면 python playlist_cover.py 12)
-center(f"전 {N}편  ·  사료로 듣는 고려의 시작", f(FB, 44), 935, (190, 178, 155))
+# 편 수·연도는 넣지 않는다 (시리즈가 이어지므로, 2026-12-19 사용자 요청)
+center("삼국사기 · 고려사로 듣는 역사", f(FB, 44), 935, (190, 178, 155))
 
 OUT.mkdir(exist_ok=True)
 img.save(OUT / "cover.png")
