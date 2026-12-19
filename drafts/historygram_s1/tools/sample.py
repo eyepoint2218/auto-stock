@@ -1,6 +1,7 @@
 """몇 컷만 뽑아 샘플 영상을 만든다 (연출 확인용).
 
-  python tools/sample.py ep01 c09 c12      # c09~c12 를 음악과 함께 → ep01/out/sample_c09-c12.mp4
+  python tools/sample.py ep01 c09 c12          # c09~c12 를 음악과 함께 → ep01/out/sample_c09-c12.mp4
+  python tools/sample.py ep01 c09 c12 --radio  # 라디오 극장판 → ep01/out_radio/sample_c09-c12.mp4
 """
 import sys
 from pathlib import Path
@@ -12,12 +13,17 @@ import build
 
 
 def main() -> None:
-    ep, a, b = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    ep, a, b = Path(args[0]), args[1], args[2]
     cfg = yaml.safe_load((ep / "script.yml").read_text())
+    is_radio = "--radio" in sys.argv
+    if is_radio:
+        build.setup_radio(ep, cfg)
     ids = [c["id"] for c in cfg["cuts"]]
     cuts = cfg["cuts"][ids.index(a): ids.index(b) + 1]
     music = next((c["music"] for c in reversed(cfg["cuts"][: ids.index(a) + 1]) if c.get("music")), None)
-    tmp = ep / "out" / "tmp"
+    out_dir = ep / ("out_radio" if is_radio else "out")
+    tmp = out_dir / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     badge = tmp / "badge.png"
     build.badge_png(f"역사그램 · {cfg['series']}", badge)
@@ -28,7 +34,7 @@ def main() -> None:
         clips.append(clip)
         durs.append(dur)
         kinds.append("fadeblack" if c.get("chapter") else "fade")
-    out = ep / "out" / f"sample_{a}-{b}.mp4"
+    out = out_dir / f"sample_{a}-{b}.mp4"
     raw = tmp / "raw_sample.mp4"
     build.join(clips, durs, kinds, raw)
     total = sum(durs) - build.XD * (len(durs) - 1)

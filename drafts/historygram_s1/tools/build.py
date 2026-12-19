@@ -27,6 +27,11 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 import camera
+import radio
+
+# 라디오 극장판(--radio): 컷 id → 카드 내용(radio.yml). None 이면 그림 영상판
+RADIO: dict | None = None
+RADIO_LABEL = ""
 
 W, H, FPS = 1920, 1080, 30
 ROOT = Path(__file__).resolve().parents[3]  # 저장소 루트
@@ -192,6 +197,12 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
             fallback_image(src, fb, image)
     video = ep / "videos" / f"{cut['video']}.mp4" if cut.get("video") else None
     still = None
+    if RADIO is not None:  # 그림 대신 핵심 내용 카드, 카메라는 아주 느린 밀기만
+        image = tmp / f"card_{cid}.png"
+        radio.card_png(RADIO.get(cid, {}), cut.get("_chapter"), RADIO_LABEL, (FONT_B, FONT_K), image, title=cut.get("title_card"))
+        cut = {k: v for k, v in cut.items() if k not in ("drift", "flicker")}
+        cut["camera"] = [{"from": [0.5, 0.45, 1.0], "to": [0.5, 0.45, 1.025]}]
+        video, year, badge = None, None, None
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
     if video and video.exists():
@@ -214,7 +225,7 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
     cmd += ["-i", str(audio)]
 
     overlays: list[tuple[Path, float, float]] = []
-    if cut.get("title_card"):
+    if cut.get("title_card") and RADIO is None:
         p = tmp / f"title_{cid}.png"
         title_png(cut["title_card"], p)
         overlays.append((p, 0, dur))
@@ -244,11 +255,18 @@ def make_clip(ep: Path, cut: dict, audio: Path, year: str | None, tmp: Path, use
 
     fg = [base + "[v0]"]
     last = "v0"
+    anorm = f"[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,aformat=channel_layouts=stereo,adelay={int(lead * 1000)}|{int(lead * 1000)},apad,atrim=duration={dur:.3f}"
+    if RADIO is not None:  # 목소리 파형
+        fg.append(anorm + ",asplit[aout][aw]")
+        fg.append(radio.wave_filter("[aw]", "[wave]", dur))
+        fg.append(f"[v0][wave]overlay={(W - radio.WAVE_W) // 2}:{radio.WAVE_Y}:shortest=1:format=rgb[vw]")
+        last = "vw"
+    else:
+        fg.append(anorm + "[aout]")
     for k, (_, a, b) in enumerate(overlays):
         fg.append(f"[{last}][{k + 2}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[v{k + 1}]")
         last = f"v{k + 1}"
     fg.append(f"[{last}]format=yuv420p[vout]")
-    fg.append(f"[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,aformat=channel_layouts=stereo,adelay={int(lead * 1000)}|{int(lead * 1000)},apad,atrim=duration={dur:.3f}[aout]")
     out = tmp / f"clip_{cid}.mp4"
     cmd += ["-filter_complex", ";".join(fg), "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", str(out)]
@@ -354,12 +372,28 @@ def write_srt(entries: list[tuple[float, float, str]], out: Path) -> None:
     out.write_text("".join(f"{i}\n{srt_time(a)} --> {srt_time(b)}\n{t}\n\n" for i, (a, b, t) in enumerate(entries, 1)))
 
 
+def setup_radio(ep: Path, cfg: dict) -> None:
+    """라디오 극장판 준비: 카드 내용을 읽고, 컷마다 지금 장 이름을 붙인다."""
+    global RADIO, RADIO_LABEL
+    RADIO = yaml.safe_load((ep / "radio.yml").read_text()) or {}
+    RADIO_LABEL = f"역사그램 라디오 극장 · {cfg['series']}"
+    chapter, n = None, 0
+    for c in cfg["cuts"]:
+        if c.get("chapter"):
+            n += 1
+            chapter = f"{n}장  {c['chapter']}"
+        if c["part"] == "C":
+            chapter = "다음 편 예고"
+        c["_chapter"] = None if c.get("title_card") else chapter
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--tts-only", action="store_true")
     ap.add_argument("--placeholder", action="store_true")
     ap.add_argument("--bgm", type=Path)
+    ap.add_argument("--radio", action="store_true", help="라디오 극장판: 그림 대신 radio.yml 핵심 내용 카드 → out_radio/")
     args = ap.parse_args()
 
     ep = Path(args.episode)
@@ -371,7 +405,9 @@ def main() -> None:
     if args.tts_only:
         return
 
-    out_dir = ep / "out"
+    out_dir = ep / ("out_radio" if args.radio else "out")
+    if args.radio:
+        setup_radio(ep, cfg)
     tmp = out_dir / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     name = ep.name
