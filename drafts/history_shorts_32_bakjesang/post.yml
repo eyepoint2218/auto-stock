@@ -31,6 +31,7 @@ shots:
         say: "동생들이 그리웠던 왕은, 잔치 자리에서 눈물을 흘리며 말했죠."
         bubble: "누가 내 동생들을\n데려오겠는가"
         speaker: 왕
+        bubble_pos: "0.20,0.30>0.57,0.265"
   - image: img/s04.jpg
     beats:
       - text: "신하들은 한 사람을\n*추천*했다"
@@ -73,6 +74,7 @@ shots:
         say: "그러던 어느 날 기회가 오자, 박제상이 미사흔에게 말했습니다."
         bubble: "제가 남아\n뒤쫓는 걸 막겠습니다"
         speaker: 장군
+        bubble_pos: "0.75,0.08>0.405,0.31"
   - image: img/s14.jpg
     beats:
       - text: "미사흔을 몰래\n*신라*로 떠나보내고"
@@ -89,6 +91,7 @@ shots:
         say: "자기 신하가 되면 살려 주겠다고 하자, 박제상이 이렇게 답했다고 전해집니다."
         bubble: "차라리 신라의\n개·돼지가 되겠다"
         speaker: 장군
+        bubble_pos: "0.70,0.12>0.335,0.40"
   - image: img/s17.jpg
     beats:
       - text: "박제상은 끝내\n*죽임*을 당했다"
