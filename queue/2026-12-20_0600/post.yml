@@ -12,7 +12,7 @@
 publish_at: "2026-12-20 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false   # 12/19 사용자 승인
 cover_style: photo
 cover_image: img/cover.jpg   # 더벤티 공식 12월 더벤티데이 홍보 배너 (싱글리스트 게재, 사람 없음)
 cover_fit: contain
