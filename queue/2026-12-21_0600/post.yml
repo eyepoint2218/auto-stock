@@ -14,7 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: "Chicken sandwich"   # 기사 사진은 1차(12/14~18, 6,900원) 팝업이라 제외, 사람 없는 치킨버거 사진
+cover_image: img/cover.jpg   # Wikimedia Commons Fried chicken Burger in Milan, Italy (Pava, CC BY-SA 3.0 it), 사람 없음. 기사 사진은 1차(12/14~18, 6,900원) 팝업·인물이라 제외
 theme: dark
 title: "맘스터치\n싸이+통새우버거\n2개 6,800원"
 items:
@@ -23,7 +23,7 @@ items:
     desc: |
       12/21~12/24 맘스터치 매장 방문
       싸이버거+통새우버거 함께 주문
-      매장 식사·포장만 6,800원
+      배달·앱 제외, 매장·포장만 6,800원
 caption: |
   맘스터치 버거 할인, 싸이버거와 통새우버거 2개 6,800원 (12월 21일~24일)
 
