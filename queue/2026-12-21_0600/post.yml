@@ -12,10 +12,10 @@
 #     발급일로부터 7일간 사용. 최초 1회 이후 앱 주문 1건당 추가 기회 1회, 회원 ID당 하루 최대 3회
 # 미확인(카드에 쓰지 않음): 시작일(12/14 기사 시점 진행 중), 쿠폰별 확률·수량, 최소 주문 금액, 배달·포장 적용, 참여 제외 매장
 # 이미 시작한 혜택 → 승인 시 즉시 업로드 (deals_daily.md 1번)
-publish_at: "2026-12-21 06:00"
+publish_at: "2026-12-20 07:00"   # 12/20 사용자 승인, 이미 시작한 혜택이라 즉시 업로드 (원래 12/21 06:00)
 format: carousel
 channel: deals
-draft: true
+draft: false   # 12/20 사용자 승인
 cover_style: photo
 cover_image: img/cover.jpg   # 교촌 공식 LUCKY BOX 홍보 이미지 (아시아경제 12/14 게재, 일러스트 산타·사람 사진 없음)
 theme: dark
