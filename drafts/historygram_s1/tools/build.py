@@ -376,7 +376,7 @@ def setup_radio(ep: Path, cfg: dict) -> None:
     """라디오 극장판 준비: 카드 내용을 읽고, 컷마다 지금 장 이름을 붙인다."""
     global RADIO, RADIO_LABEL
     RADIO = yaml.safe_load((ep / "radio.yml").read_text()) or {}
-    RADIO_LABEL = f"역사그램 라디오 극장 · {cfg['series']}"
+    RADIO_LABEL = f"역사그램 라디오 극장 · {cfg['series']} {cfg['episode']}편" if cfg.get('episode') else f"역사그램 라디오 극장 · {cfg['series']}"
     chapter, n = None, 0
     for c in cfg["cuts"]:
         if c.get("chapter"):
