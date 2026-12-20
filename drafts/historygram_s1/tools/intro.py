@@ -3,7 +3,7 @@
 python tools/intro.py  → intro/intro.mp4 (1920×1080, 약 9초), intro/intro_frame.png (미리보기 한 장)
 
 구성: 먹색 한지 바탕이 밝아짐 → "역사그램" → 금색 "라디오 극장" → 금색 파형(음악·목소리에 맞춰 움직임)
-→ "틀어 두면 역사, 눈 감으면 극장" → 어두워지며 끝. 목소리(영환)가 "역사그램 라디오 극장."과 카피를 읽는다.
+→ "틀어 두면 역사, 눈 감으면 극장" → 어두워지며 끝. 목소리(영환)가 "역사그램 라디오 극장."과 카피, "이제 시작합니다."를 읽는다.
 음악은 1편 m5(궁예의 최후) 큰북 부분을 잘라 쓴다.
 """
 from __future__ import annotations
@@ -24,11 +24,13 @@ FB, FK = ROOT / "assets/fonts/Pretendard-Bold.otf", ROOT / "assets/fonts/Pretend
 OUT = BASE / "intro"
 W, H = radio.W, radio.H
 
-DUR = 10.5
+DUR = 12.0
 MUSIC, MUSIC_AT = BASE / "ep01/music/m5.mp3", 18.5   # 큰북이 커지는 곳부터
 VOICE_TEXT, VOICE_AT = "역사그램 라디오 극장.", 2.4
 VOICE2_TEXT, VOICE2_AT = "틀어 두면 역사, 눈 감으면 극장.", 4.9
 TAG_AT = 4.5
+VOICE3_TEXT, VOICE3_AT = "이제 시작합니다.", 8.3
+START_AT = 8.1
 CFG = {"voice": "tc_62ce545863c8ddd5a1566299", "model": "ssfm-v30", "tempo": 0.95}
 WAVE_Y = 690
 
@@ -65,12 +67,16 @@ def tagline(im):
     center(ImageDraw.Draw(im), "틀어 두면 역사, 눈 감으면 극장", radio._font(FB, 50), 880, (200, 188, 165, 255))
 
 
+def start(im):
+    center(ImageDraw.Draw(im), "이제 시작합니다", radio._font(FB, 40), 965, radio.GOLD + (255,))
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     tmp = OUT / "tmp"
     tmp.mkdir(exist_ok=True)
     radio.background(seed=21).save(tmp / "bg.png")
-    for name, fn in (("title", title), ("sub", sub), ("tag", tagline)):
+    for name, fn in (("title", title), ("sub", sub), ("tag", tagline), ("start", start)):
         layer(fn).save(tmp / f"{name}.png")
 
     voice = OUT / "intro_voice.mp3"
@@ -79,16 +85,20 @@ def main() -> None:
     voice2 = OUT / "intro_voice2.mp3"
     if not voice2.exists():
         build.tts(VOICE2_TEXT, "normal", CFG, voice2)
+    voice3 = OUT / "intro_voice3.mp3"
+    if not voice3.exists():
+        build.tts(VOICE3_TEXT, "normal", CFG, voice3)
 
     # 소리: 음악(앞 0.6초 서서히, 끝 2초 서서히) + 목소리
     mix = tmp / "mix.wav"
     build.run(["ffmpeg", "-y", "-loglevel", "error",
-               "-ss", str(MUSIC_AT), "-t", str(DUR), "-i", str(MUSIC), "-i", str(voice), "-i", str(voice2),
+               "-ss", str(MUSIC_AT), "-t", str(DUR), "-i", str(MUSIC), "-i", str(voice), "-i", str(voice2), "-i", str(voice3),
                "-filter_complex",
                f"[0:a]volume=0.55,afade=t=in:d=0.6,afade=t=out:st={DUR-2.2}:d=2.2[m];"
                f"[1:a]adelay={int(VOICE_AT*1000)}|{int(VOICE_AT*1000)},volume=1.6[v];"
                f"[2:a]adelay={int(VOICE2_AT*1000)}|{int(VOICE2_AT*1000)},volume=1.6[v2];"
-               f"[m][v][v2]amix=inputs=3:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,volume=1.2dB,alimiter=limit=0.89[a]",
+               f"[3:a]adelay={int(VOICE3_AT*1000)}|{int(VOICE3_AT*1000)},volume=1.6[v3];"
+               f"[m][v][v2][v3]amix=inputs=4:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,volume=1.2dB,alimiter=limit=0.89[a]",
                "-map", "[a]", "-ar", "48000", "-ac", "2", str(mix)])
 
     def fade_in(i, st, d=0.9):
@@ -96,10 +106,10 @@ def main() -> None:
 
     fc = ";".join([
         f"[0:v]scale={W}:{H},fps=30,format=yuv420p,fade=t=in:st=0:d=1.0[bg]",
-        fade_in(1, 1.0), fade_in(2, 2.1), fade_in(3, TAG_AT),
-        radio.wave_filter("[4:a]", "[wv]", DUR).replace(f"s={radio.WAVE_W}x", f"s={radio.WAVE_W}x"),
+        fade_in(1, 1.0), fade_in(2, 2.1), fade_in(3, TAG_AT), fade_in(4, START_AT, 0.6),
+        radio.wave_filter("[5:a]", "[wv]", DUR).replace(f"s={radio.WAVE_W}x", f"s={radio.WAVE_W}x"),
         "[wv]fade=t=in:st=0.6:d=1.2:alpha=1[wv2]",
-        "[bg][l1]overlay=0:0[o1]", "[o1][l2]overlay=0:0[o2]", "[o2][l3]overlay=0:0[o3]",
+        "[bg][l1]overlay=0:0[o1]", "[o1][l2]overlay=0:0[o2]", "[o2][l3]overlay=0:0[o3a]", "[o3a][l4]overlay=0:0[o3]",
         f"[o3][wv2]overlay=(W-w)/2:{WAVE_Y}:shortest=1[o4]",
         f"[o4]fade=t=out:st={DUR-1.2}:d=1.2,format=yuv420p[v]",
     ])
@@ -109,11 +119,12 @@ def main() -> None:
                "-loop", "1", "-t", str(DUR), "-i", str(tmp / "title.png"),
                "-loop", "1", "-t", str(DUR), "-i", str(tmp / "sub.png"),
                "-loop", "1", "-t", str(DUR), "-i", str(tmp / "tag.png"),
+               "-loop", "1", "-t", str(DUR), "-i", str(tmp / "start.png"),
                "-i", str(mix),
-               "-filter_complex", fc, "-map", "[v]", "-map", "4:a",
+               "-filter_complex", fc, "-map", "[v]", "-map", "5:a",
                "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", "30",
                "-c:a", "aac", "-b:a", "192k", "-t", str(DUR), "-movflags", "+faststart", str(out)])
-    build.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "5.5", "-i", str(out), "-frames:v", "1", str(OUT / "intro_frame.png")])
+    build.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "9.5", "-i", str(out), "-frames:v", "1", str(OUT / "intro_frame.png")])
     print(out)
 
 
