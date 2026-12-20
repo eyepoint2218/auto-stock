@@ -13,7 +13,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_wiki: "Bubble tea"   # 기사 사진은 12/16 공차데이 포스터뿐이라 사람 없는 버블티 대표 사진 (자유 라이선스)
+cover_url: "https://commons.wikimedia.org/wiki/Category:Bubble_tea"
+cover_candidates: true
 theme: dark
 title: "공차\n카카오페이 결제\n전 메뉴 15% 할인"
 items:
