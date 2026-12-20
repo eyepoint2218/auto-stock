@@ -3,7 +3,7 @@
 python tools/intro.py  → intro/intro.mp4 (1920×1080, 약 9초), intro/intro_frame.png (미리보기 한 장)
 
 구성: 먹색 한지 바탕이 밝아짐 → "역사그램" → 금색 "라디오 극장" → 금색 파형(음악·목소리에 맞춰 움직임)
-→ "기록으로 듣는 역사" → 어두워지며 끝. 목소리(영환)가 "역사그램 라디오 극장."을 읽는다.
+→ "틀어 두면 역사, 눈 감으면 극장" → 어두워지며 끝. 목소리(영환)가 "역사그램 라디오 극장."을 읽는다.
 음악은 1편 m5(궁예의 최후) 큰북 부분을 잘라 쓴다.
 """
 from __future__ import annotations
@@ -60,7 +60,7 @@ def sub(im):
 
 
 def tagline(im):
-    center(ImageDraw.Draw(im), "기록으로 듣는 역사", radio._font(FB, 46), 880, (200, 188, 165, 255))
+    center(ImageDraw.Draw(im), "틀어 두면 역사, 눈 감으면 극장", radio._font(FB, 50), 880, (200, 188, 165, 255))
 
 
 def main() -> None:
