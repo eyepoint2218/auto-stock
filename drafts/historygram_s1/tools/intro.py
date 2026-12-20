@@ -114,17 +114,17 @@ def main() -> None:
                f"[m][v][v2][v3]amix=inputs=4:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,volume=1.2dB,alimiter=limit=0.89[a]",
                "-map", "[a]", "-ar", "48000", "-ac", "2", str(mix)])
 
-    def fade_in(i, st, d=0.9):
-        return f"[{i}:v]format=rgba,fade=t=in:st={st}:d={d}:alpha=1[l{i}]"
+    def fade_in(i, st, d=0.9):  # 글자는 효과 없이 처음부터 끝까지 그대로 보인다 (2026-12-20 사용자 요청)
+        return f"[{i}:v]format=rgba[l{i}]"
 
     fc = ";".join([
-        f"[0:v]scale={W}:{H},fps=30,format=yuv420p,fade=t=in:st=0:d=1.0[bg]",
+        f"[0:v]scale={W}:{H},fps=30,format=yuv420p[bg]",
         fade_in(1, 1.0), fade_in(2, 2.1), fade_in(3, TAG_AT), fade_in(4, START_AT, 0.6),
         radio.wave_filter("[5:a]", "[wv]", DUR).replace(f"s={radio.WAVE_W}x", f"s={radio.WAVE_W}x"),
-        "[wv]fade=t=in:st=0.6:d=1.2:alpha=1[wv2]",
+        "[wv]null[wv2]",
         "[bg][l1]overlay=0:0[o1]", "[o1][l2]overlay=0:0[o2]", "[o2][l3]overlay=0:0[o3a]", "[o3a][l4]overlay=0:0[o3]",
         f"[o3][wv2]overlay=(W-w)/2:{WAVE_Y}:shortest=1[o4]",
-        f"[o4]fade=t=out:st={DUR-1.2}:d=1.2,format=yuv420p[v]",
+        "[o4]format=yuv420p[v]",
     ])
     out = OUT / f"{V['name']}.mp4"
     build.run(["ffmpeg", "-y", "-loglevel", "error",
