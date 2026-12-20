@@ -1,0 +1,56 @@
+# 인스타툰 캐러셀 시안: 휴가다! 머리를 비워 보자 (식빵찐빵 채널, 작가 경험)
+publish_at: "2026-12-31 21:00"
+format: carousel
+channel: sikppang
+draft: true
+label: MOOD
+cover_style: toon
+cover_image: img/p1.jpg
+title: "휴가 첫날,\n머리 비우기 대작전"
+subtitle: "휴가다!"
+bubble: "휴가다!!"
+bubble_pos: left-top
+items:
+  - type: toon
+    title: "그런데 휴가인데도"
+    desc: "머릿속은 아직 회사"
+    image: img/p2.jpg
+    bubble: "메일 왔나...?"
+    bubble_pos: left-top
+  - type: toon
+    title: "식빵이 휴대폰을"
+    desc: "서랍 속에 쏙 넣었어요"
+    image: img/p3.jpg
+    bubble: "앗, 내 폰!"
+    bubble_pos: left-top
+  - type: toon
+    title: "바다 소리 듣고"
+    desc: "모래 위에 그냥 누워 있기"
+    image: img/p4.jpg
+    bubble: "아무 생각 안 나"
+    bubble_pos: left-top
+  - type: toon
+    title: "머리를 비우니"
+    desc: "그 자리에 바람이 들어왔어요"
+    image: img/p5.jpg
+    bubble: "가볍다~"
+    bubble_pos: left-top
+  - type: toon
+    title: "휴가 때 꼭 하고 싶은 것 하나는?"
+    desc: "댓글로 알려주세요"
+    image: img/p6.jpg
+    bubble: "너는?"
+    bubble_pos: left-top
+outro_question: "휴가 때 꼭 하고 싶은 것 하나는?"
+caption: |
+  휴가다! 오늘은 머리를 비워 보기로 했어요.
+
+  그런데 휴가인데도 자꾸 메일이 생각나고
+  머릿속은 아직 회사에 있더라고요.
+
+  그래서 휴대폰은 서랍에 넣어 두고,
+  파도 소리 들으며 그냥 누워 있기.
+  아무것도 안 하는 것도 휴가의 일이니까요.
+
+  휴가 때 꼭 하고 싶은 것 하나는? 댓글로 알려주세요.
+hashtags: [식빵찐빵, 휴가]
