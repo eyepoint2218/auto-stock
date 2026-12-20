@@ -1,18 +1,34 @@
 {
   "by_title": {},
   "cover_candidates": {
-    "page_url": "https://www.slist.kr/news/articleView.html?idxno=789576",
+    "page_url": "https://www.joongangenews.com/news/articleView.html?idxno=570882",
     "files": [
       {
-        "image": "img/cand_01.jpeg",
-        "src": "https://cdn.slist.kr/news/photo/202612/789576_1204591_4039.jpeg"
+        "image": "img/cand_01.jpg",
+        "src": "https://cdn.joongangenews.com/news/photo/202612/570882_379127_3543.jpg"
+      },
+      {
+        "image": "img/cand_03.jpg",
+        "src": "https://cdn.joongangenews.com/news/thumbnail/custom/20261221/572378_380764_4341_1797745423_260.jpg"
+      },
+      {
+        "image": "img/cand_04.jpg",
+        "src": "https://cdn.joongangenews.com/news/thumbnail/custom/20261221/572389_380775_5844_1797746326_260.jpg"
+      },
+      {
+        "image": "img/cand_07.jpg",
+        "src": "https://cdn.joongangenews.com/news/thumbnail/custom/20261221/572346_380730_621_1797739581_260.jpg"
+      },
+      {
+        "image": "img/cand_15.jpg",
+        "src": "https://cdn.joongangenews.com/news/thumbnail/custom/20261221/572378_380764_4341_1797745423_300.jpg"
       }
     ]
   },
   "cover": {
-    "key": "https://www.slist.kr/news/articleView.html?idxno=789576",
-    "page_url": "https://www.slist.kr/news/articleView.html?idxno=789576",
+    "key": "https://www.joongangenews.com/news/articleView.html?idxno=570882",
+    "page_url": "https://www.joongangenews.com/news/articleView.html?idxno=570882",
     "image": "img/cover_web.jpg",
-    "src": "https://cdn.slist.kr/news/thumbnail/202612/789576_1204591_4039_v150.jpg"
+    "src": "https://cdn.joongangenews.com/news/photo/202612/570882_379127_3543.jpg"
   }
 }
