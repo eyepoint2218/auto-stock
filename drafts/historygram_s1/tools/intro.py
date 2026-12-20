@@ -1,0 +1,115 @@
+"""역사그램 라디오 극장 공통 인트로 (편 영상에는 넣지 않고 따로 쓴다).
+
+python tools/intro.py  → intro/intro.mp4 (1920×1080, 약 9초), intro/intro_frame.png (미리보기 한 장)
+
+구성: 먹색 한지 바탕이 밝아짐 → "역사그램" → 금색 "라디오 극장" → 금색 파형(음악·목소리에 맞춰 움직임)
+→ "기록으로 듣는 역사" → 어두워지며 끝. 목소리(영환)가 "역사그램 라디오 극장."을 읽는다.
+음악은 1편 m5(궁예의 최후) 큰북 부분을 잘라 쓴다.
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).parent))
+import radio  # noqa: E402
+import build  # noqa: E402
+
+BASE = Path(__file__).resolve().parents[1]
+ROOT = BASE.parents[1]
+FB, FK = ROOT / "assets/fonts/Pretendard-Bold.otf", ROOT / "assets/fonts/Pretendard-Black.otf"
+OUT = BASE / "intro"
+W, H = radio.W, radio.H
+
+DUR = 9.0
+MUSIC, MUSIC_AT = BASE / "ep01/music/m5.mp3", 18.5   # 큰북이 커지는 곳부터
+VOICE_TEXT, VOICE_AT = "역사그램 라디오 극장.", 2.4
+CFG = {"voice": "tc_62ce545863c8ddd5a1566299", "model": "ssfm-v30", "tempo": 0.95}
+WAVE_Y = 690
+
+
+def layer(draw_fn) -> Image.Image:
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_fn(im)
+    return im
+
+
+def center(d, text, font, y, fill):
+    d.text((W / 2, y), text, font=font, fill=fill, anchor="ma")
+
+
+def title(im):
+    big = radio._font(FK, 230)
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).text((W / 2 + 6, 250 + 10), "역사그램", font=big, fill=190, anchor="ma")
+    im.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(14)))
+    center(ImageDraw.Draw(im), "역사그램", big, 250, radio.CREAM + (255,))
+
+
+def sub(im):
+    d = ImageDraw.Draw(im)
+    f = radio._font(FB, 92)
+    center(d, "라디오 극장", f, 535, radio.GOLD + (255,))
+    w = d.textlength("라디오 극장", font=f)
+    for sx in (-1, 1):
+        x0 = W / 2 + sx * (w / 2 + 40)
+        d.line([(x0, 588), (x0 + sx * 170, 588)], fill=radio.GOLD + (255,), width=4)
+
+
+def tagline(im):
+    center(ImageDraw.Draw(im), "기록으로 듣는 역사", radio._font(FB, 46), 880, (200, 188, 165, 255))
+
+
+def main() -> None:
+    OUT.mkdir(exist_ok=True)
+    tmp = OUT / "tmp"
+    tmp.mkdir(exist_ok=True)
+    radio.background(seed=21).save(tmp / "bg.png")
+    for name, fn in (("title", title), ("sub", sub), ("tag", tagline)):
+        layer(fn).save(tmp / f"{name}.png")
+
+    voice = OUT / "intro_voice.mp3"
+    if not voice.exists():
+        build.tts(VOICE_TEXT, "normal", CFG, voice)
+
+    # 소리: 음악(앞 0.6초 서서히, 끝 2초 서서히) + 목소리
+    mix = tmp / "mix.wav"
+    build.run(["ffmpeg", "-y", "-loglevel", "error",
+               "-ss", str(MUSIC_AT), "-t", str(DUR), "-i", str(MUSIC), "-i", str(voice),
+               "-filter_complex",
+               f"[0:a]volume=0.55,afade=t=in:d=0.6,afade=t=out:st={DUR-2.2}:d=2.2[m];"
+               f"[1:a]adelay={int(VOICE_AT*1000)}|{int(VOICE_AT*1000)},volume=1.6[v];"
+               f"[m][v]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,volume=3.3dB,alimiter=limit=0.89[a]",
+               "-map", "[a]", "-ar", "48000", "-ac", "2", str(mix)])
+
+    def fade_in(i, st, d=0.9):
+        return f"[{i}:v]format=rgba,fade=t=in:st={st}:d={d}:alpha=1[l{i}]"
+
+    fc = ";".join([
+        f"[0:v]scale={W}:{H},fps=30,format=yuv420p,fade=t=in:st=0:d=1.0[bg]",
+        fade_in(1, 1.0), fade_in(2, 2.1), fade_in(3, 3.8),
+        radio.wave_filter("[4:a]", "[wv]", DUR).replace(f"s={radio.WAVE_W}x", f"s={radio.WAVE_W}x"),
+        "[wv]fade=t=in:st=0.6:d=1.2:alpha=1[wv2]",
+        "[bg][l1]overlay=0:0[o1]", "[o1][l2]overlay=0:0[o2]", "[o2][l3]overlay=0:0[o3]",
+        f"[o3][wv2]overlay=(W-w)/2:{WAVE_Y}:shortest=1[o4]",
+        f"[o4]fade=t=out:st={DUR-1.2}:d=1.2,format=yuv420p[v]",
+    ])
+    out = OUT / "intro.mp4"
+    build.run(["ffmpeg", "-y", "-loglevel", "error",
+               "-loop", "1", "-t", str(DUR), "-i", str(tmp / "bg.png"),
+               "-loop", "1", "-t", str(DUR), "-i", str(tmp / "title.png"),
+               "-loop", "1", "-t", str(DUR), "-i", str(tmp / "sub.png"),
+               "-loop", "1", "-t", str(DUR), "-i", str(tmp / "tag.png"),
+               "-i", str(mix),
+               "-filter_complex", fc, "-map", "[v]", "-map", "4:a",
+               "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", "30",
+               "-c:a", "aac", "-b:a", "192k", "-t", str(DUR), "-movflags", "+faststart", str(out)])
+    build.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "5.5", "-i", str(out), "-frames:v", "1", str(OUT / "intro_frame.png")])
+    print(out)
+
+
+if __name__ == "__main__":
+    main()
