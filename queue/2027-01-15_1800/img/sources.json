@@ -35,6 +35,15 @@
       "image": "img/62ed1f_still.jpg",
       "layout": "cover",
       "poster": "img/62ed1f_poster.jpg"
+    },
+    "나이브스 아웃: 글래스 어니언": {
+      "source": "tmdb",
+      "tmdb": "movie/661374",
+      "tmdb_name": "나이브스 아웃: 글래스 어니언",
+      "page_url": "https://www.themoviedb.org/movie/661374",
+      "image": "img/cfca18_still.jpg",
+      "layout": "cover",
+      "poster": "img/cfca18_poster.jpg"
     }
   }
 }
