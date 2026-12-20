@@ -11,7 +11,7 @@ draft: true
 title: "쌀 *10섬*에\n스스로 종이 된 딸"
 youtube_title: "쌀 10섬에 스스로 종이 된 딸 | 신라 효녀 지은"
 video_name: "효녀지은_쌀열섬에종이된딸_진성왕"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -55,6 +55,7 @@ shots:
         say: "그렇게 며칠이 지나자, 어머니가 물었습니다."
         bubble: "좋은 밥인데\n가슴이 찔리는구나"
         speaker: 왕비
+        bubble_pos: "0.25,0.10>0.54,0.227"
   - image: img/s10.jpg
     beats:
       - text: "지은은 끝내\n*사실*을 털어놓았다"
@@ -65,6 +66,7 @@ shots:
         say: "어머니는 크게 울며 말했죠."
         bubble: "나 때문에\n네가 종이 되다니"
         speaker: 왕비
+        bubble_pos: "0.20,0.06>0.688,0.384"
   - image: img/s12.jpg
     beats:
       - text: "모녀의 울음에\n지나던 사람들도 *슬퍼*했다"
