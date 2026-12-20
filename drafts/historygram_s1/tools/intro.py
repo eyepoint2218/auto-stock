@@ -1,6 +1,8 @@
 """역사그램 라디오 극장 공통 인트로 (편 영상에는 넣지 않고 따로 쓴다).
 
-python tools/intro.py  → intro/intro.mp4 (1920×1080, 약 9초), intro/intro_frame.png (미리보기 한 장)
+python tools/intro.py  → intro/intro.mp4
+python tools/intro.py --series 고려  → intro/intro_goryeo.mp4 (고려 특집 공통, "라디오 극장 · 고려 특집")
+ (1920×1080, 약 9초), intro/intro_frame.png (미리보기 한 장)
 
 구성: 먹색 한지 바탕이 밝아짐 → "역사그램" → 금색 "라디오 극장" → 금색 파형(음악·목소리에 맞춰 움직임)
 → "틀어 두면 역사, 눈 감으면 극장" → 어두워지며 끝. 목소리(영환)가 "역사그램 라디오 극장."과 카피, "이제 시작합니다."를 읽는다.
@@ -24,13 +26,17 @@ FB, FK = ROOT / "assets/fonts/Pretendard-Bold.otf", ROOT / "assets/fonts/Pretend
 OUT = BASE / "intro"
 W, H = radio.W, radio.H
 
-DUR = 12.0
 MUSIC, MUSIC_AT = BASE / "ep01/music/m5.mp3", 18.5   # 큰북이 커지는 곳부터
-VOICE_TEXT, VOICE_AT = "역사그램 라디오 극장.", 2.4
-VOICE2_TEXT, VOICE2_AT = "틀어 두면 역사, 눈 감으면 극장.", 4.9
-TAG_AT = 4.5
-VOICE3_TEXT, VOICE3_AT = "이제 시작합니다.", 8.3
-START_AT = 8.1
+# 판: 공통(시리즈 이름 없음) / 고려 특집 공통. python tools/intro.py [--series 고려]
+VARIANTS = {
+    "": dict(name="intro", sub="라디오 극장", voice1="역사그램 라디오 극장.",
+             dur=12.0, voice1_at=2.4, tag_at=4.5, voice2_at=4.9, start_at=8.1, voice3_at=8.3),
+    "고려": dict(name="intro_goryeo", sub="라디오 극장 · 고려 특집", voice1="역사그램 라디오 극장, 고려 특집.",
+               dur=13.0, voice1_at=2.4, tag_at=5.5, voice2_at=5.9, start_at=9.3, voice3_at=9.5),
+}
+V = VARIANTS[""]
+VOICE2_TEXT = "틀어 두면 역사, 눈 감으면 극장."
+VOICE3_TEXT = "이제 시작합니다."
 CFG = {"voice": "tc_62ce545863c8ddd5a1566299", "model": "ssfm-v30", "tempo": 0.95}
 WAVE_Y = 690
 
@@ -56,8 +62,8 @@ def title(im):
 def sub(im):
     d = ImageDraw.Draw(im)
     f = radio._font(FB, 92)
-    center(d, "라디오 극장", f, 535, radio.GOLD + (255,))
-    w = d.textlength("라디오 극장", font=f)
+    center(d, V["sub"], f, 535, radio.GOLD + (255,))
+    w = d.textlength(V["sub"], font=f)
     for sx in (-1, 1):
         x0 = W / 2 + sx * (w / 2 + 40)
         d.line([(x0, 588), (x0 + sx * 170, 588)], fill=radio.GOLD + (255,), width=4)
@@ -72,6 +78,13 @@ def start(im):
 
 
 def main() -> None:
+    global V
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--series", default="", choices=list(VARIANTS))
+    V = VARIANTS[ap.parse_args().series]
+    DUR = V["dur"]
+    VOICE_AT, TAG_AT, VOICE2_AT, START_AT, VOICE3_AT = V["voice1_at"], V["tag_at"], V["voice2_at"], V["start_at"], V["voice3_at"]
     OUT.mkdir(exist_ok=True)
     tmp = OUT / "tmp"
     tmp.mkdir(exist_ok=True)
@@ -79,9 +92,9 @@ def main() -> None:
     for name, fn in (("title", title), ("sub", sub), ("tag", tagline), ("start", start)):
         layer(fn).save(tmp / f"{name}.png")
 
-    voice = OUT / "intro_voice.mp3"
+    voice = OUT / ("intro_voice.mp3" if V["name"] == "intro" else f"{V['name']}_voice.mp3")
     if not voice.exists():
-        build.tts(VOICE_TEXT, "normal", CFG, voice)
+        build.tts(V["voice1"], "normal", CFG, voice)
     voice2 = OUT / "intro_voice2.mp3"
     if not voice2.exists():
         build.tts(VOICE2_TEXT, "normal", CFG, voice2)
@@ -113,7 +126,7 @@ def main() -> None:
         f"[o3][wv2]overlay=(W-w)/2:{WAVE_Y}:shortest=1[o4]",
         f"[o4]fade=t=out:st={DUR-1.2}:d=1.2,format=yuv420p[v]",
     ])
-    out = OUT / "intro.mp4"
+    out = OUT / f"{V['name']}.mp4"
     build.run(["ffmpeg", "-y", "-loglevel", "error",
                "-loop", "1", "-t", str(DUR), "-i", str(tmp / "bg.png"),
                "-loop", "1", "-t", str(DUR), "-i", str(tmp / "title.png"),
@@ -124,7 +137,7 @@ def main() -> None:
                "-filter_complex", fc, "-map", "[v]", "-map", "5:a",
                "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", "30",
                "-c:a", "aac", "-b:a", "192k", "-t", str(DUR), "-movflags", "+faststart", str(out)])
-    build.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "9.5", "-i", str(out), "-frames:v", "1", str(OUT / "intro_frame.png")])
+    build.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(V["start_at"] + 1.4), "-i", str(out), "-frames:v", "1", str(OUT / f"{V['name']}_frame.png")])
     print(out)
 
 
