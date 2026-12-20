@@ -26,9 +26,10 @@
     ]
   },
   "cover": {
-    "key": "https://www.joongangenews.com/news/articleView.html?idxno=570882",
-    "page_url": "https://www.joongangenews.com/news/articleView.html?idxno=570882",
-    "image": "img/cover_web.jpg",
-    "src": "https://cdn.joongangenews.com/news/photo/202612/570882_379127_3543.jpg"
+    "key": "wiki:Bubble tea",
+    "page_url": "https://en.wikipedia.org/wiki/Bubble_tea",
+    "credit": "사진 출처 · Howief · CC BY-SA 3.0 · Wikimedia Commons",
+    "image": "img/cover_web.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Bubble_Tea.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   }
 }
