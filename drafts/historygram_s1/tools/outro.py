@@ -25,7 +25,7 @@ CFG = {"voice": "tc_62ce545863c8ddd5a1566299", "model": "ssfm-v30", "tempo": 0.9
 
 MUSIC, MUSIC_AT = BASE / "ep01/music/m6.mp3", 42.0
 VOICE_TEXT = ("역사그램은 지어낸 이야기가 아닌, 기록된 역사를 들려드립니다. "
-              "오늘 이야기가 좋으셨다면, 구독과 좋아요 부탁드립니다. 다음 이야기에서 만나요.")
+              "오늘 이야기가 좋으셨다면, 구독과 좋아요 부탁드립니다.")
 VOICE_AT, TAIL = 1.0, 2.0
 WAVE_Y = 750
 
