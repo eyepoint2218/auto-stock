@@ -13,8 +13,6 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: "https://www.joongangenews.com/news/articleView.html?idxno=570882"
-cover_candidates: true
 theme: dark
 title: "공차\n카카오페이 결제\n전 메뉴 15% 할인"
 items:
