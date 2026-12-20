@@ -1,0 +1,38 @@
+# 혜택알람: 공차 카카오페이 굿딜 결제 시 전 메뉴 15% 즉시 할인 (12/22~12/24)
+# 확인 2026-12-21 (KST) — 출처 (본문 열람 차단, 검색 결과로 확인, 공차코리아 연말 프로모션 기사 12/15 전후):
+#   싱글리스트 https://www.slist.kr/news/articleView.html?idxno=789576
+#   통신일보 http://www.cdnews.co.kr/news/articleView.html?idxno=201576
+#   중앙이코노미뉴스 https://www.joongangenews.com/news/articleView.html?idxno=570882
+#   인사이트 https://www.insight.co.kr/news/585988
+#   뉴스플릭스 https://www.newsflix.co.kr/news/articleView.html?idxno=33666
+#     "22~24일 카카오페이 굿딜로 결제하면 공차 전 메뉴를 15% 즉시 할인", "행사 기간 이용 횟수와 금액에 별도의 제한은 없다"
+# 미확인(카드에 쓰지 않음): 매장·앱(주문) 적용 범위, 제외 매장, 다른 할인과 중복 여부, 굿딜 결제 화면 위치
+#   같은 기사 속 LG유플러스 쿠폰(등급별 30~50% vs 최대 5,000원 보도 엇갈림)은 이번 게시물에 쓰지 않음
+publish_at: "2026-12-22 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: "https://www.slist.kr/news/articleView.html?idxno=789576"
+cover_candidates: true
+theme: dark
+title: "공차\n카카오페이 결제\n전 메뉴 15% 할인"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      12/22~12/24 공차 전 메뉴 대상
+      카카오페이 굿딜로 결제
+      15% 즉시 할인, 횟수·금액 제한 없음
+caption: |
+  공차 카카오페이 굿딜 할인, 전 메뉴 15% 즉시 할인 (12월 22일~24일)
+
+  기간: 2026년 12월 22일~12월 24일 (3일간)
+  대상: 공차 전 메뉴
+  방법: 카카오페이 굿딜로 결제하면 15% 즉시 할인
+  행사 기간 이용 횟수와 금액에 별도 제한이 없습니다.
+
+  세부 조건은 카카오페이 앱이나 공차 공식 채널에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [공차, 카카오페이, 공차할인, 버블티]
