@@ -1,0 +1,31 @@
+{
+  "by_title": {
+    "축옥": {
+      "source": "tmdb",
+      "tmdb": "tv/279388",
+      "tmdb_name": "축옥",
+      "page_url": "https://www.themoviedb.org/tv/279388",
+      "image": "img/3415c7_still.jpg",
+      "layout": "cover",
+      "poster": "img/3415c7_poster.jpg"
+    },
+    "고악풍화록": {
+      "source": "tmdb",
+      "tmdb": "tv/274660",
+      "tmdb_name": "고악풍화록",
+      "page_url": "https://www.themoviedb.org/tv/274660",
+      "image": "img/122c8e_still.jpg",
+      "layout": "cover",
+      "poster": "img/122c8e_poster.jpg"
+    },
+    "진정령": {
+      "source": "tmdb",
+      "tmdb": "tv/90761",
+      "tmdb_name": "진정령",
+      "page_url": "https://www.themoviedb.org/tv/90761",
+      "image": "img/e46fa7_still.jpg",
+      "layout": "cover",
+      "poster": "img/e46fa7_poster.jpg"
+    }
+  }
+}

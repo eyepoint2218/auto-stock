@@ -1,0 +1,32 @@
+# 후킹: 상황 공감 + 숫자 / 최신작 1 + 명작 2
+publish_at: "2027-01-11 18:00"
+format: carousel
+label: MOOD
+theme: light
+title: "월요병엔\n20분짜리 시트콤 3편"
+subtitle: "한 편 끝나면 월요일도 끝"
+bubble: "월요병 퇴치"
+items:
+  - title: 스크럽스
+    ott: 디즈니+
+    genre: 시트콤
+    tmdb: tv/295778
+    desc: 오랜만에 다시 함께 수술실에 들어간 J.D.와 터크. 병원도 인턴들도 변했지만 두 사람의 브로맨스는 그대로예요.
+    bubble: "그 시절 그대로"
+  - title: 굿 플레이스
+    ott: 넷플릭스
+    genre: 시트콤
+    tmdb: "tv:The Good Place"
+    desc: 죽은 뒤 착한 사람만 가는 '굿 플레이스'에 도착한 엘리너. 문제는 자기가 실수로 잘못 왔다는 것.
+  - title: 모던 패밀리
+    ott: 디즈니+
+    genre: 시트콤
+    tmdb: "tv:Modern Family"
+    desc: 한 집안으로 얽힌 세 가족의 일상을 다큐처럼 담은 시트콤. 아무 화나 틀어도 바로 웃을 수 있어요.
+caption: |
+  월요일 퇴근하고 긴 작품은 부담될 때
+  한 편 20분 남짓이면 끝나는 시트콤 3편이에요.
+
+  저장해두고 월요일마다 한 편씩 꺼내 보세요
+hashtags: [스크럽스, 굿플레이스, 모던패밀리, 시트콤추천]
+credits: "이미지 출처: 각 OTT 공식 포스터·스틸 (via TMDB). 모든 이미지의 저작권은 각 제작사에 있습니다."
