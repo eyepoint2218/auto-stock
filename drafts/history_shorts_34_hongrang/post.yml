@@ -11,7 +11,7 @@ draft: true
 title: "*7일 밤낮*을 걸어\n연인에게 간 기생"
 youtube_title: "7일 밤낮을 걸어 연인에게 간 기생 | 홍랑과 최경창"
 video_name: "홍랑_최경창_칠일밤낮_묏버들"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -55,6 +55,7 @@ shots:
         say: "홍랑은 산버들 가지를 꺾어, 시 한 수와 함께 보냈죠."
         bubble: "새잎 나거든\n날인가 여기소서"
         speaker: 젊은여성
+        bubble_pos: "0.80,0.06>0.572,0.297"
   - image: img/s10.jpg
     beats:
       - text: "1575년 최경창이\n*병*으로 몸져누웠다"
@@ -85,6 +86,7 @@ shots:
         say: "고향으로 돌아가는 홍랑에게, 최경창은 시를 지어 주며 말했죠."
         bubble: "함관령 옛 노래는\n부르지 마오"
         speaker: 장군
+        bubble_pos: "0.25,0.08>0.72,0.294"
   - image: img/s17.jpg
     beats:
       - text: "최경창이 죽자\n*무덤* 곁에서 3년을 살았다"
