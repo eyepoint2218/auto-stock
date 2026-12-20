@@ -18,10 +18,10 @@ items:
     bubble: "메일 왔나...?"
     bubble_pos: left-top
   - type: toon
-    title: "식빵이 휴대폰을"
+    title: "그래서 휴대폰은"
     desc: "서랍 속에 쏙 넣었어요"
     image: img/p3.jpg
-    bubble: "앗, 내 폰!"
+    bubble: "잘 있어, 폰!"
     bubble_pos: left-top
   - type: toon
     title: "바다 소리 듣고"
@@ -31,7 +31,7 @@ items:
     bubble_pos: left-top
   - type: toon
     title: "머리를 비우니"
-    desc: "그 자리에 바람이 들어왔어요"
+    desc: "그 자리에 여유가 들어왔어요"
     image: img/p5.jpg
     bubble: "가볍다~"
     bubble_pos: left-top
