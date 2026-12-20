@@ -13,8 +13,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: "https://commons.wikimedia.org/wiki/Category:Bubble_tea"
-cover_candidates: true
+cover_image: img/cover.jpg   # Wikimedia Commons Bubble_Tea.png (Howief, CC BY-SA 3.0), 사람 없음. 기사 사진은 12/16 공차데이 포스터뿐이라 사용 안 함
+cover_focus: "0.5,1.0"   # 다른 가게 컵 뚜껑 로고가 안 보이게 아래쪽(펄)으로
 theme: dark
 title: "공차\n카카오페이 결제\n전 메뉴 15% 할인"
 items:

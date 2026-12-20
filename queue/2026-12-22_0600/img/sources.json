@@ -1,35 +1,10 @@
 {
   "by_title": {},
-  "cover_candidates": {
-    "page_url": "https://commons.wikimedia.org/wiki/Category:Bubble_tea",
-    "files": [
-      {
-        "image": "img/cand_02.png",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Bubble_Tea.png?utm_source=commons.wikimedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
-      },
-      {
-        "image": "img/cand_04.png",
-        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%3F_Tea%2C_Brooklyn.png/250px-%3F_Tea%2C_Brooklyn.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"
-      },
-      {
-        "image": "img/cand_05.jpg",
-        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Bubble_tea_six_languages.jpg/250px-Bubble_tea_six_languages.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"
-      },
-      {
-        "image": "img/cand_12.jpg",
-        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Takeout_from_Green_Tea_Restaurant%2C_New_Orleans_-_3.jpg/250px-Takeout_from_Green_Tea_Restaurant%2C_New_Orleans_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"
-      },
-      {
-        "image": "img/cand_13.jpg",
-        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Takeout_from_Green_Tea_Restaurant%2C_New_Orleans_-_4.jpg/250px-Takeout_from_Green_Tea_Restaurant%2C_New_Orleans_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"
-      }
-    ]
-  },
   "cover": {
     "key": "https://commons.wikimedia.org/wiki/Category:Bubble_tea",
     "page_url": "https://commons.wikimedia.org/wiki/Category:Bubble_tea",
     "credit": "사진 출처 · Howief · CC BY-SA 3.0 · Wikimedia Commons",
-    "image": "img/cover_web.png",
+    "image": "img/cover.jpg",
     "src": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Bubble_Tea.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   }
 }
