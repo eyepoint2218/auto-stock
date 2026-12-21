@@ -11,7 +11,7 @@ draft: true
 title: "조선 편에서 싸운\n*일본 장수*"
 youtube_title: "조선 편에서 일본과 싸운 일본 장수 | 사야가 김충선"
 video_name: "김충선_사야가_조선편에선일본장수"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -43,6 +43,7 @@ shots:
         say: "그런데 그는 싸우는 대신, 경상좌병사 박진에게 편지를 보냈습니다. 그 마음은 이랬을 겁니다."
         bubble: "죄 없는 백성을\n해칠 수 없소"
         speaker: 장군
+        bubble_pos: "0.75,0.06>0.496,0.208"
   - image: img/s07.jpg
     beats:
       - text: "부하들을 이끌고\n*조선*에 귀순했다"
@@ -61,6 +62,7 @@ shots:
         say: "그 공을 높이 산 선조는, 그에게 새 이름을 내리며 말했죠."
         bubble: "이제 그대는\n조선 사람이다"
         speaker: 왕
+        bubble_pos: "0.35,0.08>0.82,0.208"
   - image: img/s11.jpg
     beats:
       - text: "김해 김씨 성에\n이름은 *충선*"
