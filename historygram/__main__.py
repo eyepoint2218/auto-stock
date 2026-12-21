@@ -84,7 +84,8 @@ def check(ep: dict) -> list[str]:
     num = int(ep.get("ep", 0) or 0)
     if num >= 140:
         dub = "".join(ep.get("dub") or [])
-        if len(dub) > 230:
+        from historygram import credits
+        if credits._conf().get("dub_video", True) and len(dub) > 230:
             warn.append(f"더빙 대사 {len(dub)}자 (EP.140부터 190~220자, 30초대)")
         first = "".join(ep["slides"][1]["lines"]).replace("[", "").replace("]", "")
         if re.search(r"있(었)?어요\.?$", first):
@@ -176,6 +177,10 @@ def main(argv: list[str]) -> None:
                 music, start = shorts.pick_music(ep, arg)  # episode.yml 의 mood(또는 '슬픔' 같은 분위기 이름)로 자동 선택
             print(f"배경음악: {music.name} ({start:g}초부터)")
             print(shorts.build(folder, music=music, start=start))
+            from historygram import credits
+            if not credits._conf().get("dub_video", True):   # 2026-12-21부터 더빙 끔(typecast.yml dub_video)
+                print("더빙 영상은 만들지 않음 (typecast.yml dub_video: false)")
+                return
             try:                                         # 남자 음성 더빙 영상도 함께
                 print(shorts.build_dub(folder, ep, music=music, start=start))
             except ImportError:
