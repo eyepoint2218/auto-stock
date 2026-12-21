@@ -4,7 +4,8 @@
   "status": 200,
   "attempts": 1,
   "model": "ssfm-v31",
-  "emotion": "happy",
+  "voice_id": "tc_68d4b115f0486108a7eefb37",
+  "emotion": "smart",
   "tempo": 1.05
  },
  {
@@ -13,7 +14,7 @@
   "attempts": 1,
   "model": "ssfm-v31",
   "voice_id": "tc_69f2e455ea79fd197aa0476f",
-  "emotion": "normal",
+  "emotion": "smart",
   "tempo": 1.1
  },
  {
@@ -21,7 +22,8 @@
   "status": 200,
   "attempts": 1,
   "model": "ssfm-v31",
-  "emotion": "normal",
+  "voice_id": "tc_68d4b115f0486108a7eefb37",
+  "emotion": "smart",
   "tempo": 1.05
  },
  {
@@ -30,7 +32,7 @@
   "attempts": 1,
   "model": "ssfm-v31",
   "voice_id": "tc_69f2e455ea79fd197aa0476f",
-  "emotion": "normal",
+  "emotion": "smart",
   "tempo": 1.1
  },
  {
@@ -38,7 +40,8 @@
   "status": 200,
   "attempts": 1,
   "model": "ssfm-v31",
-  "emotion": "normal",
+  "voice_id": "tc_68d4b115f0486108a7eefb37",
+  "emotion": "smart",
   "tempo": 1.05
  },
  {
@@ -47,7 +50,7 @@
   "attempts": 1,
   "model": "ssfm-v31",
   "voice_id": "tc_69f2e455ea79fd197aa0476f",
-  "emotion": "normal",
+  "emotion": "smart",
   "tempo": 1.1
  },
  {
@@ -55,7 +58,8 @@
   "status": 200,
   "attempts": 1,
   "model": "ssfm-v31",
-  "emotion": "normal",
+  "voice_id": "tc_68d4b115f0486108a7eefb37",
+  "emotion": "smart",
   "tempo": 1.05
  },
  {
@@ -64,7 +68,7 @@
   "attempts": 1,
   "model": "ssfm-v31",
   "voice_id": "tc_69f2e455ea79fd197aa0476f",
-  "emotion": "normal",
+  "emotion": "smart",
   "tempo": 1.1
  },
  {
@@ -72,7 +76,8 @@
   "status": 200,
   "attempts": 1,
   "model": "ssfm-v31",
-  "emotion": "normal",
+  "voice_id": "tc_68d4b115f0486108a7eefb37",
+  "emotion": "smart",
   "tempo": 1.05
  },
  {
@@ -81,7 +86,7 @@
   "attempts": 1,
   "model": "ssfm-v31",
   "voice_id": "tc_69f2e455ea79fd197aa0476f",
-  "emotion": "sad",
+  "emotion": "smart",
   "tempo": 1.1
  },
  {
@@ -89,7 +94,8 @@
   "status": 200,
   "attempts": 1,
   "model": "ssfm-v31",
-  "emotion": "normal",
+  "voice_id": "tc_68d4b115f0486108a7eefb37",
+  "emotion": "smart",
   "tempo": 1.05
  },
  {
@@ -98,7 +104,7 @@
   "attempts": 1,
   "model": "ssfm-v31",
   "voice_id": "tc_69f2e455ea79fd197aa0476f",
-  "emotion": "normal",
+  "emotion": "smart",
   "tempo": 1.1
  },
  {
@@ -106,7 +112,8 @@
   "status": 200,
   "attempts": 1,
   "model": "ssfm-v31",
-  "emotion": "happy",
+  "voice_id": "tc_68d4b115f0486108a7eefb37",
+  "emotion": "smart",
   "tempo": 1.05
  }
 ]
