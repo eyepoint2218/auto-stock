@@ -14,8 +14,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.foodtoday.or.kr/news/article.html?no=210807
-cover_candidates: true
+cover_image: img/cover.jpg   # 도미노피자 T day 공식 행사 포스터 (푸드투데이 게재), 일러스트라 사람 얼굴 없음
+cover_focus: "0.5,1.0"   # 아래쪽 피자가 보이게
 theme: dark
 title: "SKT T day\n도미노피자\n포장 50% 할인"
 items:
