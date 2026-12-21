@@ -1,0 +1,39 @@
+# 혜택알람: SKT T day 도미노피자 방문포장 50% 할인 (2026-12-23 하루, 오전 9시~오후 11시 59분)
+# 확인 2026-12-22 (KST) — 출처 (본문 열람 차단, 검색 결과로 확인):
+#   SKT T 멤버십 공식 T day 페이지 https://sktmembership.tworld.co.kr/mps/pc-bff/program/tday.do
+#     2026-12-23(수) 오전 9시~오후 11시 59분, 기간 중 1회, 방문 포장 주문만, 결제 단계에서 SKT T day 방문포장 50% 선택 후 매직 바코드 번호 입력, 제외 매장 있음
+#   푸드투데이 https://www.foodtoday.or.kr/news/article.html?no=210807
+#   경인매일 https://www.kmaeil.com/news/articleView.html?idxno=662833
+#   뉴스후플러스 https://www.newswhoplus.com/news/articleView.html?idxno=77613
+#   싱글리스트 https://www.slist.kr/news/articleView.html?idxno=791316
+#     도미노피자 자사 앱 당일 온라인 방문포장, 주문 금액 2만5천원 이상 4만5천원 이하 50% 할인, T멤버십 고객 누구나
+# 미확인(카드에 쓰지 않음): 제외 매장 목록, 다른 할인과 중복 여부, 홈페이지 주문 적용(공식 페이지는 홈페이지/앱, 기사는 자사 앱)
+# 12/8 도미노스데이(포장 40%, published/2026-12-08_0600)와는 다른 혜택
+publish_at: "2026-12-23 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://www.foodtoday.or.kr/news/article.html?no=210807
+cover_candidates: true
+theme: dark
+title: "SKT T day\n도미노피자\n포장 50% 할인"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      12/23 하루, 오전 9시부터 T멤버십 매직 바코드 받기
+      도미노피자 앱에서 2만5천~4만5천원 방문포장 주문
+      SKT T day 50% 선택 후 바코드 번호 입력
+caption: |
+  SKT T day 도미노피자 방문포장 50% 할인 (12월 23일 하루)
+
+  기간: 2026년 12월 23일 오전 9시~오후 11시 59분
+  대상: SKT T멤버십 고객 (기간 중 1회)
+  혜택: 2만5천원 이상 4만5천원 이하 방문포장 주문 50% 할인
+  방법: T멤버십 T day에서 매직 바코드를 받고, 도미노피자 앱에서 방문포장 주문 시 SKT T day 할인을 선택해 번호 입력
+
+  일부 제외 매장이 있습니다. 세부 조건은 T멤버십이나 도미노피자 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [도미노피자, SKT, T멤버십, 피자할인]
