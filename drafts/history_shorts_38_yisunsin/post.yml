@@ -12,7 +12,7 @@ draft: true
 title: "싸움 전날 밤\n*꿈*에 나타난 사람"
 youtube_title: "싸움 전날 밤, 꿈에 나타난 사람 | 한 장군의 일기"
 video_name: "이순신_명량전날밤의꿈_난중일기"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
