@@ -12,7 +12,7 @@ draft: true
 title: "싸움 전날 밤\n*꿈*에 나타난 사람"
 youtube_title: "싸움 전날 밤, 꿈에 나타난 사람 | 한 장군의 일기"
 video_name: "이순신_명량전날밤의꿈_난중일기"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -28,6 +28,7 @@ shots:
         say: "꿈에 신령한 사람이 나타나, 이렇게 일러 주었죠."
         bubble: "이리하면 이기고\n이리하면 진다"
         speaker: 왕
+        bubble_pos: "0.25,0.08>0.586,0.26"
   - image: img/s03.jpg
     beats:
       - text: "장군은 그 꿈을\n*일기*에 적어 두었다"
@@ -46,6 +47,7 @@ shots:
         say: "그 길에서 어머니가 돌아가셨다는 소식을 듣고, 일기에 이렇게 적었죠."
         bubble: "세상에 나 같은 일이\n또 있을까"
         speaker: 장군
+        bubble_pos: "0.25,0.06>0.52,0.20"
   - image: img/s07.jpg
     beats:
       - text: "그사이 조선 수군은\n*무너졌다*"
@@ -68,6 +70,7 @@ shots:
         say: "싸움 전날, 그는 장수들을 모아 놓고 말했습니다."
         bubble: "죽고자 하면 살고\n살고자 하면 죽는다"
         speaker: 장군
+        bubble_pos: "0.72,0.06>0.45,0.21"
   - image: img/s12.jpg
     beats:
       - text: "그리고 그날 밤\n그 *꿈*을 꾸었다"
