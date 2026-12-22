@@ -1,6 +1,6 @@
 # 혜택알람: 파파존스 신메뉴 필리치즈 스테이크 피자 최대 1만원 할인 (12/14~2027-01-24)
 # 확인 2026-12-23 (KST) — 출처 (본문 열람 차단, 검색 결과로 확인):
-#   푸드투데이 https://www.foodtoday.or.kr/news/article.html?no=210595
+#   푸드투데이 https://www.foodtoday.or.kr/news/article.html?no=210595  (공식 포스터에 12월 14일~1월 24일, 최대 1만원 할인 표기, 직접 확인)
 #   신아일보 https://www.shinailbo.co.kr/news/articleView.html?idxno=5097146
 #   싱글리스트 https://www.slist.kr/news/articleView.html?idxno=789543
 #   나눔경제뉴스 https://www.nanumy.co.kr/news/articleView.html?idxno=4012387
@@ -12,15 +12,15 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.foodtoday.or.kr/news/article.html?no=210595
-cover_candidates: true
+cover_image: img/cover.jpg   # 파파존스 공식 신메뉴 사진 (데일리안 게재), 사람 없음
+cover_focus: "0.66,0.5"   # 왼쪽 위 로고가 반쯤 잘리지 않게
 theme: dark
 title: "파파존스\n신메뉴 피자\n최대 1만원 할인"
 items:
   - type: steps
     title: 혜택 받는 법
     desc: |
-      12/14~1/24 필리치즈 스테이크 피자 고르기
+      12/14~1/24 필리치즈 스테이크 피자
       홈페이지·앱·콜센터·매장에서 주문
       사이즈별 할인 받기 {표}
       ---
