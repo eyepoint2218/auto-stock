@@ -252,7 +252,7 @@ def slide6(copy: tuple[str, ...] = ("매일 한 장", "[역사]"), button: str =
 
 
 SHORTS_NAME = "@historygram-kr"   # 유튜브 채널 아이디(마지막 장 홍보용)
-SHORTS_HOOK = ("한능검에 나오는 인물,", "[하루 30초]면 한 명씩 끝나요.")   # 구독해야 하는 이유(마지막 장)
+SHORTS_HOOK = ("언제 어디서나", "[역사]를 배우는")   # 구독해야 하는 이유(마지막 장)
 
 
 def slide_shorts_end() -> Image.Image:
