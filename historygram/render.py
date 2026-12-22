@@ -279,7 +279,7 @@ def render_episode(ep: dict, folder: Path, out_name: str = "out") -> list[Path]:
     save(img, n, ok)
     n += 1
     if out_name == "out_shorts":               # 유튜브 쇼츠 마지막 장: 구독 및 좋아요(2026-12-22부터)
-        save(slide6(("[구독] 및", "[좋아요]"), button="구독"), n)
+        save(slide6(("매일 [역사] 한편", "[구독 좋아요]"), button="구독"), n)
     else:
         save(slide6(tuple(ep.get("follow_copy", ["매일 한 장", "[역사]"]))), n)
     return saved
