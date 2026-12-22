@@ -228,7 +228,7 @@ def slide_quiz(ep: dict) -> Image.Image:
     return img
 
 
-def slide6(copy: tuple[str, ...] = ("매일 한 장", "[역사]")) -> Image.Image:
+def slide6(copy: tuple[str, ...] = ("매일 한 장", "[역사]"), button: str = "팔로우") -> Image.Image:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     if PROFILE.exists():
         size = 260
@@ -245,9 +245,9 @@ def slide6(copy: tuple[str, ...] = ("매일 한 장", "[역사]")) -> Image.Imag
     hy = H - 260 - (BOTTOM - 140)
     d.text((W / 2, hy), HANDLE, font=font(BLACK_F, 50), fill=WHITE, anchor="ma")
     ff = font(BLACK_F, 36)
-    fw = ff.getlength("팔로우") + 120
+    fw = ff.getlength(button) + 120
     d.rounded_rectangle((W / 2 - fw / 2, hy + 88, W / 2 + fw / 2, hy + 160), radius=36, fill=YELLOW)
-    d.text((W / 2, hy + 124), "팔로우", font=ff, fill=(0, 0, 0), anchor="mm")
+    d.text((W / 2, hy + 124), button, font=ff, fill=(0, 0, 0), anchor="mm")
     return img
 
 
@@ -278,7 +278,10 @@ def render_episode(ep: dict, folder: Path, out_name: str = "out") -> list[Path]:
     img, ok = slide5(ep, folder)               # 인물 공개 (삽화 art_05)
     save(img, n, ok)
     n += 1
-    save(slide6(tuple(ep.get("follow_copy", ["매일 한 장", "[역사]"]))), n)
+    if out_name == "out_shorts":               # 유튜브 쇼츠 마지막 장: 구독 및 좋아요(2026-12-22부터)
+        save(slide6(("[구독] 및", "[좋아요]"), button="구독"), n)
+    else:
+        save(slide6(tuple(ep.get("follow_copy", ["매일 한 장", "[역사]"]))), n)
     return saved
 
 
