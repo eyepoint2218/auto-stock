@@ -12,7 +12,7 @@ draft: true
 title: "왕이 죽자\n*굶어 죽은* 고양이"
 youtube_title: "왕이 죽자 굶어 죽은 고양이 | 조선 궁궐의 고양이"
 video_name: "숙종_고양이금손_명릉"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -44,6 +44,7 @@ shots:
         say: "가엾게 여긴 왕은 고양이를 살려 금덕이라 이름 짓고, 궁인들에게 말했죠."
         bubble: "이 고양이를\n잘 돌보아라"
         speaker: 왕
+        bubble_pos: "0.78,0.04>0.476,0.265"
   - image: img/s07.jpg
     beats:
       - text: "금덕은 궁궐에서\n*새끼*를 낳았다"
@@ -66,6 +67,7 @@ shots:
         say: "왕은 궁궐의 그 누구보다 금손을 아껴, 다정하게 불렀습니다."
         bubble: "금손아\n이리 오너라"
         speaker: 왕
+        bubble_pos: "0.72,0.06>0.33,0.271"
   - image: img/s12.jpg
     beats:
       - text: "1720년\n그 *왕*이 세상을 떠났다"
