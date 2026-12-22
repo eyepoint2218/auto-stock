@@ -251,6 +251,28 @@ def slide6(copy: tuple[str, ...] = ("매일 한 장", "[역사]"), button: str =
     return img
 
 
+SHORTS_NAME = "역사그램 쇼츠"   # 유튜브 쇼츠 채널 이름(마지막 장 홍보용)
+
+
+def slide_shorts_end() -> Image.Image:
+    """유튜브 쇼츠 마지막 장: 쇼츠 채널 홍보. '매일 역사 한편'(흰색) + 채널 이름 + 구독·좋아요 버튼 각각."""
+    img = slide6(("매일 역사 한편",), button="")
+    d = ImageDraw.Draw(img)
+    hy = H - 260 - (BOTTOM - 140)
+    d.rectangle((0, hy - 10, W, hy + 200), fill=(0, 0, 0))          # 인스타 아이디·팔로우 버튼 자리 비우기
+    d.text((W / 2, hy), SHORTS_NAME, font=font(BLACK_F, 50), fill=WHITE, anchor="ma")
+    ff = font(BLACK_F, 40)
+    labels = ["구독", "좋아요"]
+    ws = [ff.getlength(t) + 120 for t in labels]
+    gap = 40
+    x = W / 2 - (sum(ws) + gap) / 2
+    for t, w in zip(labels, ws):
+        d.rounded_rectangle((x, hy + 88, x + w, hy + 168), radius=40, fill=YELLOW)
+        d.text((x + w / 2, hy + 128), t, font=ff, fill=(0, 0, 0), anchor="mm")
+        x += w + gap
+    return img
+
+
 # ------------------------------------------------------------------ 묶음
 
 def render_episode(ep: dict, folder: Path, out_name: str = "out") -> list[Path]:
@@ -279,7 +301,7 @@ def render_episode(ep: dict, folder: Path, out_name: str = "out") -> list[Path]:
     save(img, n, ok)
     n += 1
     if out_name == "out_shorts":               # 유튜브 쇼츠 마지막 장: 구독 및 좋아요(2026-12-22부터)
-        save(slide6(("매일 역사 한편",), button="구독 좋아요"), n)
+        save(slide_shorts_end(), n)
     else:
         save(slide6(tuple(ep.get("follow_copy", ["매일 한 장", "[역사]"]))), n)
     return saved
