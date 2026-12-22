@@ -1,0 +1,42 @@
+# 혜택알람: 파파존스 신메뉴 필리치즈 스테이크 피자 최대 1만원 할인 (12/14~2027-01-24)
+# 확인 2026-12-23 (KST) — 출처 (본문 열람 차단, 검색 결과로 확인):
+#   푸드투데이 https://www.foodtoday.or.kr/news/article.html?no=210595
+#   신아일보 https://www.shinailbo.co.kr/news/articleView.html?idxno=5097146
+#   싱글리스트 https://www.slist.kr/news/articleView.html?idxno=789543
+#   나눔경제뉴스 https://www.nanumy.co.kr/news/articleView.html?idxno=4012387
+#   이코노미사이언스 https://www.e-science.co.kr/news/articleView.html?idxno=142171
+#     라지 7,000원·패밀리 8,000원·파티 1만원 할인, 12/14~2027-01-24 (42일), PC·모바일·앱·콜센터·매장 방문·전화 주문, 다른 할인과 중복 불가, 일부 특수 매장 제외
+# 미확인(카드에 쓰지 않음): 정상가·할인가, 제외 매장 목록, 배달앱 주문 적용 여부
+publish_at: "2026-12-24 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: "https://www.e-science.co.kr/news/articleView.html?idxno=142171"
+cover_candidates: true
+theme: dark
+title: "파파존스\n신메뉴 피자\n최대 1만원 할인"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      12/14~1/24 필리치즈 스테이크 피자 고르기
+      홈페이지·앱·콜센터·매장에서 주문
+      사이즈별 할인 받기 {표}
+      ---
+      라지|7,000원 할인
+      패밀리|8,000원 할인
+      파티|10,000원 할인
+caption: |
+  파파존스 필리치즈 스테이크 피자 할인, 사이즈별 최대 1만원 (1월 24일까지)
+
+  기간: 2026년 12월 14일~2027년 1월 24일
+  대상: 신메뉴 필리치즈 스테이크 피자
+  혜택: 라지 7,000원, 패밀리 8,000원, 파티 10,000원 할인
+  방법: 파파존스 홈페이지·앱, 콜센터, 매장 방문·전화 주문
+
+  다른 할인과 중복 적용되지 않으며 일부 특수 매장은 제외됩니다.
+  세부 조건은 파파존스 홈페이지나 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [파파존스, 피자할인, 필리치즈스테이크피자, 신메뉴]
