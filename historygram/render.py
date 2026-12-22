@@ -251,7 +251,7 @@ def slide6(copy: tuple[str, ...] = ("매일 한 장", "[역사]"), button: str =
     return img
 
 
-SHORTS_NAME = "역사그램 쇼츠"   # 유튜브 쇼츠 채널 이름(마지막 장 홍보용)
+SHORTS_NAME = "@historygram-kr"   # 유튜브 채널 아이디(마지막 장 홍보용)
 
 
 def slide_shorts_end() -> Image.Image:
