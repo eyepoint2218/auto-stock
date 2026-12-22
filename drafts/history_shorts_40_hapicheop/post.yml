@@ -12,7 +12,7 @@ draft: true
 title: "아내가 보낸\n*낡은 치마*에 쓴 편지"
 youtube_title: "아내가 보낸 낡은 치마에 쓴 편지 | 유배지의 아버지"
 video_name: "정약용_하피첩_아내의치마"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -56,6 +56,7 @@ shots:
         say: "글에는 이렇게 적었죠."
         bubble: "물려줄 땅은 없다\n근과 검을 남긴다"
         speaker: 장군
+        bubble_pos: "0.80,0.05>0.523,0.209"
   - image: img/s10.jpg
     beats:
       - text: "부지런함과 아낌\n그것이 *유산*이었다"
@@ -66,6 +67,7 @@ shots:
         say: "그리고 아들들이 이 책을 펼쳐 볼 날을 생각하며, 이렇게 덧붙였죠."
         bubble: "이 글을 보면\n부모를 떠올리거라"
         speaker: 장군
+        bubble_pos: "0.22,0.05>0.532,0.269"
   - image: img/s12.jpg
     beats:
       - text: "그러고도 치마 *조각*이\n조금 남았다"
