@@ -1,0 +1,34 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5097146",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://cdn.shinailbo.co.kr/news/photo/202612/5097146_2094153_4251.jpg"
+      },
+      {
+        "image": "img/cand_03.jpg",
+        "src": "https://cdn.shinailbo.co.kr/news/photo/202612/5098241_2095235_5732.jpg"
+      },
+      {
+        "image": "img/cand_11.jpg",
+        "src": "https://cdn.shinailbo.co.kr/news/thumbnail/custom/20261223/5097255_2094246_5411_1797746052_120.jpg"
+      },
+      {
+        "image": "img/cand_14.jpg",
+        "src": "https://cdn.shinailbo.co.kr/news/thumbnail/custom/20261223/5094506_2091620_533_1797141183_300.jpg"
+      },
+      {
+        "image": "img/cand_15.jpg",
+        "src": "https://cdn.shinailbo.co.kr/news/thumbnail/custom/20261223/5095425_2092472_028_1797314428_300.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5097146",
+    "page_url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5097146",
+    "image": "img/cover_web.jpg",
+    "src": "https://cdn.shinailbo.co.kr/news/photo/202612/5097146_2094153_4251.jpg"
+  }
+}

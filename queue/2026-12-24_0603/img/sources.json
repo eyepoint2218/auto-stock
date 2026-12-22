@@ -1,0 +1,22 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.e-science.co.kr/news/articleView.html?idxno=142171",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://cdn.e-science.co.kr/news/photo/202612/142171_75384_326.jpg"
+      },
+      {
+        "image": "img/cand_09.jpg",
+        "src": "https://cdn.e-science.co.kr/news/thumbnail/custom/20261222/142684_75950_3858_1797662340_100.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.e-science.co.kr/news/articleView.html?idxno=142171",
+    "page_url": "https://www.e-science.co.kr/news/articleView.html?idxno=142171",
+    "image": "img/cover_web.jpg",
+    "src": "https://cdn.e-science.co.kr/news/photo/202612/142171_75384_326.jpg"
+  }
+}
