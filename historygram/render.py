@@ -252,6 +252,7 @@ def slide6(copy: tuple[str, ...] = ("매일 한 장", "[역사]"), button: str =
 
 
 SHORTS_NAME = "@historygram-kr"   # 유튜브 채널 아이디(마지막 장 홍보용)
+SHORTS_HOOK = ("한능검에 나오는 인물,", "[하루 30초]면 한 명씩 끝나요.")   # 구독해야 하는 이유(마지막 장)
 
 
 def slide_shorts_end() -> Image.Image:
@@ -260,6 +261,8 @@ def slide_shorts_end() -> Image.Image:
     d = ImageDraw.Draw(img)
     hy = H - 260 - (BOTTOM - 140)
     d.rectangle((0, hy - 10, W, hy + 200), fill=(0, 0, 0))          # 인스타 아이디·팔로우 버튼 자리 비우기
+    img = draw_block(img, [(t, 56, BLACK_F) for t in SHORTS_HOOK], 1090 + (H - 1920) // 2, shadow=False, leading=1.35)
+    d = ImageDraw.Draw(img)
     d.text((W / 2, hy), SHORTS_NAME, font=font(BLACK_F, 50), fill=WHITE, anchor="ma")
     ff = font(BLACK_F, 40)
     labels = ["구독", "좋아요"]
