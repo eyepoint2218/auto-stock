@@ -1,0 +1,18 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.foodtoday.or.kr/news/article.html?no=210595",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://www.foodtoday.or.kr/data/photos/20261251/art_17972081163826_5069cf.jpg?iqs=0.20588141876170785"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.foodtoday.or.kr/news/article.html?no=210595",
+    "page_url": "https://www.foodtoday.or.kr/news/article.html?no=210595",
+    "image": "img/cover_web.jpg",
+    "src": "https://www.foodtoday.or.kr/data/photos/20261251/art_17972081163826_5069cf.jpg"
+  }
+}
