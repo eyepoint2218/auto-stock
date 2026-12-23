@@ -136,3 +136,31 @@ Panels, left to right, row by row:
 8. A small grave on a snowy riverside hill with one white plum tree, a steep cliff across the river
 9. Spring, a small potted plum tree under a big tree full of white plum blossoms, petals blowing in the wind
 ```
+
+### 바이트댄스 짧은 판 (글자 수 초과할 때, 약 550자)
+1장
+```
+Vertical 2:3, 3x3 grid of 9 comic panels, no text. Korean webtoon, ink and watercolor. 16th-century Joseon Korea: long Korean jeogori, coiled hair, white dopo, black gat. Not Chinese hanfu. Same scholar throughout.
+1 Old scholar dying in bed, winter dawn
+2 Old scholar speaking to kneeling disciple
+3 White plum blossoms in a pot
+4 Scholar at 48 as magistrate, mountains and river
+5 Scholar alone, sad, by a lamp
+6 Young gisaeng with a zither, head bowed
+7 Gisaeng offers the potted plum to him
+8 Moonlit pavilion, he writes, she plays
+9 Riverside farewell, she holds back tears
+```
+2장
+```
+Same style and characters. Vertical 2:3, 3x3 grid of 9 comic panels, no text. Korean webtoon, ink and watercolor. 16th-century Joseon Korea, not Chinese hanfu.
+1 Gisaeng speaks beside a departing palanquin
+2 Woman alone at a hut under a river cliff
+3 White-haired scholar writes beside the potted plum
+4 He gazes tenderly at the plum blossoms
+5 Sick, he has a disciple carry the pot out
+6 The pot in the next room, petals falling
+7 Snowy roof at sunset, fading lamp
+8 Small grave on a snowy riverside hill, plum tree
+9 Spring, plum petals blowing over the pot
+```
