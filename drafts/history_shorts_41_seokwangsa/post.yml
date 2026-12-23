@@ -13,7 +13,7 @@ draft: true
 title: "서까래 *세 개*를\n등에 진 꿈"
 youtube_title: "서까래 세 개를 등에 진 꿈 | 한 장수와 스님"
 video_name: "이성계_무학대사_서까래세개꿈"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -53,6 +53,7 @@ shots:
         say: "장수는 산길을 올라 스님을 찾아가, 이렇게 물었습니다."
         bubble: "이 꿈이\n흉한 꿈이오?"
         speaker: 장군
+        bubble_pos: "0.70,0.06>0.37,0.27"
   - image: img/s09.jpg
     beats:
       - text: "스님은 한참을\n*말없이* 바라보았다"
@@ -63,10 +64,11 @@ shots:
         say: "서까래 세 개는 가로로 놓이고, 그것을 지고 선 사람은 세로로 서 있으니,"
   - image: img/s11.jpg
     beats:
-      - text: "그 모양은\n임금 *왕(王)* 자였다"
+      - text: "그 모양은\n임금 *왕* 자였다"
         say: "그 모양은 바로 임금 왕 자. 스님은 낮은 목소리로 말했죠."
         bubble: "장차 왕이 될\n꿈이오"
         speaker: 노인
+        bubble_pos: "0.28,0.05>0.50,0.34"
   - image: img/s12.jpg
     beats:
       - text: "꽃이 지면\n*열매*가 맺고"
