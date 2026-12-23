@@ -99,3 +99,40 @@
 8. 눈 내린 강가 언덕의 작은 무덤과 흰 매화 한 그루, 강 건너 깎아지른 바위
 9. 봄날, 흰 매화가 가득 핀 나무 아래 놓인 작은 매화 화분, 꽃잎이 바람에 흩날린다
 ```
+
+## 바이트댄스(드리미나·Seedream)용 (영어, 한 장씩 두 번)
+중국 회사 모델이라 한복을 중국 한푸로 그리기 쉬워 금지 문구를 세게 넣었다. 비율은 화면에서 2:3(세로)로 고른다. 격자가 어긋나면 컷 하나씩 18번 그려도 된다(파일을 s01~s18 순서로 주면 나누지 않고 그대로 씀).
+
+### 1장 (1~9컷)
+```
+One vertical 2:3 image: a 3x3 grid of 9 tall comic panels with thin white gutters, no text, no speech bubbles, no numbers. Korean historical webtoon illustration, ink lines with watercolor, semi-realistic faces. Each panel's lower third holds no people or key objects, but the scene (floor, water, ground, robes) continues softly into it, slightly paler; no white fog or blank strip.
+Era: 16th-century early Joseon Korea. Women wear a long loose Korean jeogori reaching the hips with a wide collar, skirt tied at the waist, hair coiled up on the head (eonjeun meori). The county magistrate wears a dallyeong robe with a black samo hat. The scholar wears a white Korean dopo robe and a black Korean gat hat with a modest brim, a tanggeon cap indoors.
+Strictly NOT Chinese hanfu, NOT Chinese hairstyles or crowns, NOT Japanese kimono, NOT late-Joseon short tight jeogori, NOT big wigs, NOT modern hanbok. Korean tiled-roof and thatched houses only.
+Characters: the scholar, gentle calm face, clear eyes; at 48 with a black beard, at 70 with white beard and hair, thin face; clearly the same man. A young gisaeng about 18, graceful face, pale pink long jeogori and jade-green skirt. A small plum tree with white blossoms in a low white porcelain pot.
+Panels, left to right, row by row:
+1. Winter dawn, old study room, a thin old scholar lying under a white quilt, snow outside the window
+2. The old scholar turns his head with effort and speaks, a kneeling disciple beside him (his face in the upper part of the panel)
+3. The potted plum tree with white blossoms on a low table in the corner
+4. A beautiful county of mountains and river; the 48-year-old scholar as magistrate in dallyeong and samo in front of the government office
+5. The 48-year-old scholar sitting alone in his room, sad eyes on an oil lamp
+6. Government office courtyard, the young gisaeng holding a geomungo zither, head bowed
+7. The young gisaeng offers the potted plum tree with both hands to the 48-year-old scholar
+8. Moonlit pavilion, the scholar writing a poem while the gisaeng plays the geomungo
+9. River ferry landing, the two parting, the gisaeng holding back tears
+```
+
+### 2장 (10~18컷)
+```
+Same art style and same characters as the previous image. One vertical 2:3 image: a 3x3 grid of 9 tall comic panels with thin white gutters, no text, no speech bubbles, no numbers. Korean historical webtoon illustration, ink lines with watercolor, semi-realistic faces. Each panel's lower third holds no people or key objects, but the scene continues softly into it, slightly paler; no white fog or blank strip.
+Era: 16th-century early Joseon Korea, the same clothing rules: long Korean jeogori and coiled hair for women, white dopo and black gat for the scholar. Strictly NOT Chinese hanfu, NOT Japanese kimono, NOT late-Joseon short jeogori, NOT modern hanbok.
+Panels, left to right, row by row:
+1. Beside a departing palanquin, the young gisaeng looks toward the potted plum tree and speaks (her face in the upper part of the panel), a servant carrying luggage behind
+2. A small thatched hut under a steep cliff by the Namhan River, a woman seen from behind gazing at the river alone
+3. The white-haired old scholar writing a poem with a brush next to the potted plum tree
+4. The old scholar sitting before the potted plum tree, looking at the blossoms tenderly
+5. The sick old scholar gestures, and a disciple carries the potted plum tree out of the room
+6. The potted plum tree placed in the next room beyond a door, a few petals falling
+7. Winter evening, sunset glow over the snowy roof of the study, a fading lamp in the window
+8. A small grave on a snowy riverside hill with one white plum tree, a steep cliff across the river
+9. Spring, a small potted plum tree under a big tree full of white plum blossoms, petals blowing in the wind
+```
