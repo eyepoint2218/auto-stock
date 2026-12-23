@@ -13,7 +13,7 @@ draft: true
 title: "죽는 날 남긴 말\n*매화*에 물을 주어라"
 youtube_title: "죽는 날 남긴 말, 매화에 물을 주어라 | 한 선비와 기생"
 video_name: "퇴계이황_두향_매화에물을주어라"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -29,6 +29,7 @@ shots:
         say: "그가 남긴 마지막 말은, 뜻밖에도 이것이었죠."
         bubble: "저 매화에\n물을 주어라"
         speaker: 장군
+        bubble_pos: "0.30,0.06>0.37,0.405"
   - image: img/s03.jpg
     beats:
       - text: "제자도 가족도\n*아닌* 꽃이었다"
@@ -63,6 +64,7 @@ shots:
         say: "떠나는 그의 짐에는, 그 매화 화분이 실려 있었습니다. 그녀의 마음은 이랬을 겁니다."
         bubble: "저를 보듯\n보아 주십시오"
         speaker: 젊은여성
+        bubble_pos: "0.35,0.06>0.43,0.33"
   - image: img/s11.jpg
     beats:
       - text: "그녀는 관기를 그만두고\n*강가*에 홀로 살았다"
