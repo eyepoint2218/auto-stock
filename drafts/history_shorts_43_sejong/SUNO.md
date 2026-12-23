@@ -34,3 +34,28 @@ Lyrics:
 [Outro: deep daegeum and strings, fade out]
 ```
 Title: `A Father's Table`
+
+## 현대적·신비로운 버전 (사용자 요청 2026-12-23, 시험)
+국악기(가야금·대금)를 살리되 앰비언트 신스 패드, 부드러운 전자 비트, 잔향 많은 피아노로 현대적이고 신비로운 분위기. 더빙이 잘 들리게 비트는 가볍게.
+
+Style of Music:
+```
+modern Korean fusion, mysterious cinematic ambient, ethereal synth pads, gayageum plucks with long reverb, breathy daegeum, soft felt piano, subtle electronic pulse, light downtempo beat, deep sub bass, shimmering textures, enigmatic and warm, builds gently to a hopeful glow, sparse arrangement for narration, 80 bpm, instrumental, no vocals
+```
+Exclude Styles:
+```
+vocals, choir, chanting, lyrics, EDM drop, dubstep, trap hi-hats, rock guitar, war drums, epic battle, horror jump scares, Japanese koto, Chinese erhu pop, busy melody
+```
+Lyrics:
+```
+[Intro: ethereal synth pad and a single reverb gayageum note]
+
+[Verse 1: soft electronic pulse, breathy daegeum, a secret at the royal table]
+
+[Chorus: felt piano and shimmering textures, a father's worry]
+
+[Bridge: deeper sub bass, slow beat, years of illness and sleepless study]
+
+[Outro: warm hopeful glow, gayageum and synth fade out]
+```
+Title: `Secret of the King's Table`
