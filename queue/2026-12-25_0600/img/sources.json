@@ -1,22 +1,9 @@
 {
   "by_title": {},
-  "cover_candidates": {
-    "page_url": "https://www.slist.kr/news/articleView.html?idxno=791236",
-    "files": [
-      {
-        "image": "img/cand_01.jpeg",
-        "src": "https://cdn.slist.kr/news/photo/202612/791236_1206858_5718.jpeg"
-      },
-      {
-        "image": "img/cand_02.jpeg",
-        "src": "https://cdn.slist.kr/news/photo/202612/791236_1206860_5753.jpeg"
-      }
-    ]
-  },
   "cover": {
-    "key": "https://www.slist.kr/news/articleView.html?idxno=791236",
+    "image": "img/cover.jpg",
+    "src": "https://cdn.slist.kr/news/photo/202612/791236_1206858_5718.jpeg",
     "page_url": "https://www.slist.kr/news/articleView.html?idxno=791236",
-    "image": "img/cover_web.jpg",
-    "src": "https://cdn.slist.kr/news/thumbnail/202612/791236_1206858_5718_v150.jpg"
+    "note": "버거킹 공식 홍보 포스터(싱글리스트 게재)"
   }
 }
