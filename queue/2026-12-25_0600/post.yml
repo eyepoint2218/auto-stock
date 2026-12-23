@@ -1,0 +1,45 @@
+# 혜택알람: 2026 버거킹 어워즈 공식 앱 인기 메뉴 6종 최대 40% 할인 (~12/27)
+# 확인 2026-12-24 (KST) — 출처 (본문 열람 차단, 검색 결과로 확인):
+#   뉴스1 https://www.news1.kr/industry/distribution/6393051
+#   뉴데일리 https://biz.newdaily.co.kr/site/data/html/2026/12/21/2026122150071.html
+#   싱글리스트 https://www.slist.kr/news/articleView.html?idxno=791236
+#   더퍼블릭 https://www.thepublic.kr/news/articleView.html?idxno=332453
+#   컨슈머와이드 https://www.consumerwide.com/news/articleView.html?idxno=67670
+#     공식 앱 할인 쿠폰 6종, 최대 40%, 27일까지. 와퍼 구성 9,700원 / 롱치킨버거 구성 7,000원 / 콰트로치즈와퍼 구성 11,700원
+# 미확인(카드에 쓰지 않음): 시작일(21일 발표), 쿠폰 사용 횟수, 딜리버리 적용 여부, 제외 매장
+# 이미 시작한 혜택 — 승인 시 즉시 업로드 대상
+publish_at: "2026-12-25 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://www.slist.kr/news/articleView.html?idxno=791236
+cover_candidates: true
+theme: dark
+title: "버거킹 앱\n인기 메뉴 6종\n최대 40% 할인"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      지금~12/27 버거킹 공식 앱 접속
+      버거킹 어워즈 할인 쿠폰 6종 확인
+      원하는 구성 골라 주문 {표}
+      ---
+      와퍼 구성|9,700원
+      롱치킨버거 구성|7,000원
+      콰트로치즈와퍼 구성|11,700원
+caption: |
+  버거킹 앱 할인 쿠폰, 인기 메뉴 6종 최대 40% 할인 (12월 27일까지)
+
+  기간: 2026년 12월 27일까지
+  대상: 버거킹 공식 앱 이용 고객
+  혜택: 2026 버거킹 어워즈 할인 쿠폰 6종
+  - 와퍼+21치즈스틱+프렌치프라이+콜라 9,700원
+  - 롱치킨버거+코울슬로+프렌치프라이+콜라 7,000원
+  - 콰트로치즈와퍼+리얼어니언링+프렌치프라이+콜라 11,700원
+  방법: 버거킹 공식 앱에서 쿠폰 확인 후 주문
+
+  세부 조건은 버거킹 공식 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [버거킹, 버거킹할인, 와퍼, 할인쿠폰]
