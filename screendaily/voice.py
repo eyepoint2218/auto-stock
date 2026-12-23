@@ -66,6 +66,7 @@ ROLES = {
     "왕비": "tc_602bd483b1837361b08c1ab6",      # Lady Cho
     "젊은여성": {"voice": "tc_6453435e7a050a4142d4997e", "model": "ssfm-v31", "emotion": "tonedown"},  # Seungah, 낮은 톤 (2026-12-12 사용자 지정)
     "장군": "tc_63da4298fec1d339dd0f4e65",      # Kijang Kim
+    "노인": "tc_60ad08c829e878c3c7d73965",      # 노인 남자 목소리 (2026-12-23 사용자 지정, 노년 인물 대사)
     "나레이션": "tc_65e02cd537dfdac4257ca957",  # Risan Ji
 }
 TYPECAST_USED = False  # 이번 실행에서 타입캐스트로 새로 만든 조각이 있는가 (있으면 크레딧을 보여 준다)
