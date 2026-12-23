@@ -142,7 +142,7 @@ def main(argv: list[str]) -> None:
         sys.exit(1 if warn else 0)
 
     if cmd == "prompt":
-        text = P.build(ep)
+        text = P.build(ep, each=len(rest) > 1 and rest[1] == "each")   # 기본은 6칸 격자 한 장, 'each'면 예전처럼 6장 따로
         (folder / "gpt_prompt.txt").write_text(text, encoding="utf-8")
         print(text)
         return
@@ -151,6 +151,15 @@ def main(argv: list[str]) -> None:
         from PIL import Image
         keys = [*R.story_keys(ep), 5]
         args = rest[1:]
+        if len(args) == 1 and "=" not in args[0]:      # 6칸 격자 한 장: ingest epNN 격자.png (2026-12-23부터 기본)
+            from historygram import grid
+            for no, im in zip(keys, grid.split(args[0], len(keys))):
+                stem = R.art_stem(no)
+                dst = folder / f"{stem}.jpg"
+                im.save(dst, quality=92)
+                (folder / f"{stem}.png").unlink(missing_ok=True)
+                print(dst, im.size)
+            return
         if args and all("=" in a for a in args):        # 한 장만: ingest ep02 3.5=새그림.png
             pairs = [(yaml.safe_load(a.split("=", 1)[0]), a.split("=", 1)[1]) for a in args]
         elif len(args) == len(keys):                    # 전부: 스토리 장 순서 + 마지막 인물 공개
