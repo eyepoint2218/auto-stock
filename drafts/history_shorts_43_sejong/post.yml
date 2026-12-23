@@ -12,11 +12,12 @@ draft: true
 title: "고기 없으면\n*수저*를 안 든 왕"
 youtube_title: "고기 없으면 수저를 안 든 왕 | 아버지의 마지막 걱정"
 video_name: "세종_태종_고기없으면수저를안든왕"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
   model: ssfm-v30
+  bgm_volume: 0.25   # 사용자 요청: 배경음악 작게 (기본 0.45)
 shots:
   - image: img/s01.jpg
     beats:
@@ -48,6 +49,7 @@ shots:
         say: "세상을 떠나기 전, 아버지는 이렇게 당부했죠."
         bubble: "상중에도 주상에게\n고기를 들게 하라"
         speaker: 노인
+        bubble_pos: "0.30,0.05>0.48,0.31"
   - image: img/s08.jpg
     beats:
       - text: "부모상에는 고기를\n*끊는* 것이 법도였다"
@@ -70,6 +72,7 @@ shots:
         say: "목마름이 심해, 왕 스스로 이렇게 말할 정도였습니다."
         bubble: "물을 하루에\n한 동이 넘게 마신다"
         speaker: 왕
+        bubble_pos: "0.72,0.05>0.45,0.36"
   - image: img/s13.jpg
     beats:
       - text: "눈은 점점\n*흐려*져 갔다"
