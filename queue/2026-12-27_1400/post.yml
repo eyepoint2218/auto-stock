@@ -44,10 +44,13 @@ recommend_title: "강유석,\n이 작품에서 만나요"
 recommend:
   - title: 폭싹 속았수다
     ott: 넷플릭스
+    role: 양은명
   - title: 언젠가는 슬기로울 전공의생활
     ott: 넷플릭스, 티빙
+    role: 엄재일
   - title: 택배기사
     ott: 넷플릭스
+    role: 윤사월
 caption: |
   오디션에서 200번 넘게 떨어진 배우가 있어요
   한때는 오디션을 완전히 멈췄지만, 다시 연극 무대에 서며 버텼죠. 이 배우는 누굴까요?
