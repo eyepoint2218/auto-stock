@@ -1,0 +1,18 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.fnnews.com/news/202612240905433832",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://image.fnnews.com/resource/media/image/2026/12/24/202612240909346384_l.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.fnnews.com/news/202612240905433832",
+    "page_url": "https://www.fnnews.com/news/202612240905433832",
+    "image": "img/cover_web.jpg",
+    "src": "https://image.fnnews.com/resource/media/image/2026/12/24/202612240909346384_e.jpg"
+  }
+}
