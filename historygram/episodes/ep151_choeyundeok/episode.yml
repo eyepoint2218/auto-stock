@@ -1,5 +1,5 @@
 ep: 151
-status: draft
+status: done
 hook_type: 통념 깨기
 mood: 웅장
 
@@ -22,10 +22,10 @@ slides:
   4:
     lines: ["1433년 압록강 너머", "[여진]을", "물리쳤죠."]
     note: 재구성 연출
+    pos: bottom
     size: 84
-    top: 80
     crop: 0
-    shade: 170
+    shade: 190
   4.5:
     lines: ["그 땅에", "[4군]이 세워져", "국경이 넓어졌죠."]
     note: 재구성 연출
