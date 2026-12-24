@@ -14,7 +14,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: "https://commons.wikimedia.org/wiki/File:Hanoo_beef.jpg"   # 한우 생고기, CC BY-SA 4.0. 기사 사진은 사람·딸기 매대라 사용 안 함
+cover_image: img/cover.jpg   # Wikimedia Commons Hanoo_beef.jpg (Daemacho, CC BY-SA 4.0), 사람 없음. 기사 사진은 사람·딸기 매대라 사용 안 함
+cover_focus: "0.5,1.0"   # 위쪽 병이 덜 보이게
 theme: dark
 title: "롯데마트\n한우 스테이크\n40% 할인"
 items:
@@ -22,7 +23,7 @@ items:
     title: 혜택 받는 법
     desc: |
       12/24~12/30 롯데마트 전 점포 방문
-      1등급 한우 등심·안심·채끝 스테이크 고르기
+      1등급 한우 등심·안심·채끝 고르기
       엘포인트 회원이면 40% 할인
 caption: |
   롯데마트 한우 스테이크 할인, 엘포인트 회원 40% (12월 30일까지)
