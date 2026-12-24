@@ -103,3 +103,67 @@
 8. 촛불 아래 부채를 내리고 정면을 똑바로 바라보는 여인의 얼굴
 9. 해 질 녘 궁궐 뜰, 작은 붉은 옷의 어린 왕자가 홀로 서 있는 뒷모습, 그림자가 길게 드리운다
 ```
+
+## 드리미나용 (이번 편만, 영어, 한 장씩 두 번)
+모델 GPT Image, 비율은 화면에서 2:3(세로). 1장 받은 뒤 2장. 글자 수 초과면 아래 '짧은 판'.
+
+### 1장 (1~9컷)
+```
+One vertical 2:3 image: a 3x3 grid of 9 tall comic panels with thin white gutters, no text, no speech bubbles, no numbers. Korean historical webtoon illustration, ink lines with watercolor, semi-realistic faces. Mood: an elegant, alluring Joseon court scandal drama; everyone fully clothed, no exposure; allure shown only through candlelight, folding-screen shadows, a hand fan and glances. No violence. Each panel's lower third holds no people or key objects, but the scene continues softly into it, slightly paler; no white fog or blank strip.
+Era: 15th-century early Joseon Korea. Women: long loose jeogori reaching the hips, wide collar, skirt at the waist, hair coiled up (half loose in night scenes). King: red royal robe and ikseongwan crown. Officials: dallyeong robe, black samo hat. Noblemen: dopo robe, black gat with a modest brim. NOT Chinese hanfu, NOT Japanese kimono, NOT late-Joseon short tight jeogori, NOT big wigs, NOT modern hanbok.
+Characters: a beautiful woman in her 30s, deep eyes, red lips, purple long jeogori, navy skirt, gold hairpin. A royal-kinsman nobleman in his 30s, slim smooth face, jade dopo, black gat. A stern young king in his early 20s.
+Panels, left to right, row by row:
+1. Throne hall, officials whispering to each other, the young king on the throne
+2. Tiled-house hall, the woman standing neatly beside her husband
+3. At the gate, the husband points outside; the woman turns away holding a bundle
+4. Candlelit room, the woman smiles alluringly behind a fan before a flower folding screen (her face in the upper part), a man's shadow on the paper door
+5. Moonlit night, a man with his gat pulled low slips through her side gate, glancing around
+6. Candlelight, the nobleman holds her wrist with a brush in hand, speaking (his face in the upper part); she rolls up her sleeve and offers her forearm
+7. Court of inquiry yard, officials in dallyeong and samo summoned in a row, heads bowed
+8. Several men's shadows overlapping on a candlelit folding screen
+9. Interrogation, an official reads a document; the woman kneels and raises her head
+```
+
+### 2장 (10~18컷)
+```
+Same art style and same characters as the previous image. One vertical 2:3 image: a 3x3 grid of 9 tall comic panels with thin white gutters, no text, no speech bubbles, no numbers. Korean historical webtoon, ink and watercolor, semi-realistic faces. Elegant Joseon scandal mood, everyone fully clothed, no exposure, no violence. Lower third of each panel without people or key objects, scene continuing softly, slightly paler.
+15th-century early Joseon Korea, same clothing rules. NOT Chinese hanfu, NOT Japanese kimono, NOT modern hanbok.
+Panels, left to right, row by row:
+1. Throne hall, the young king in red royal robe speaks with stern eyes (his face in the upper part)
+2. Autumn road with falling leaves, the woman in plain white walking between guards, seen from behind
+3. Noblemen laughing and drinking in a guest hall
+4. A nobleman leaving for exile with a servant carrying luggage, calm face
+5. An empty room, a man's black gat and a woman's gold hairpin side by side on a rumpled silk quilt
+6. Village entrance, a red memorial gate for virtuous women, women in white walking past with heads bowed
+7. Archive room, a thick old record book open (writing unreadable)
+8. Candlelight, the woman lowers her fan and looks straight ahead
+9. Palace yard at sunset, a small boy prince in red standing alone seen from behind, long shadow
+```
+
+### 드리미나 짧은 판 (글자 수 초과할 때)
+1장
+```
+Vertical 2:3, 3x3 grid of 9 comic panels, no text. Korean webtoon, ink and watercolor. 15th-century Joseon Korea: long jeogori, coiled hair, dopo, black gat, red royal robe. Not Chinese hanfu. Elegant scandal mood, fully clothed. Same woman throughout (purple jeogori, gold hairpin).
+1 Officials whisper in throne hall, young king
+2 Woman beside her husband in a hall
+3 Husband points her out of the gate
+4 Candlelit room, she smiles behind a fan, man's shadow on door
+5 Man in gat slips through side gate at night
+6 Nobleman writes on her forearm with a brush
+7 Officials summoned, heads bowed
+8 Men's shadows on a candlelit screen
+9 She kneels at interrogation
+```
+2장
+```
+Same style and characters. Vertical 2:3, 3x3 grid of 9 comic panels, no text. Korean webtoon, ink and watercolor. 15th-century Joseon Korea, not Chinese hanfu. Fully clothed.
+1 Stern young king speaks, red robe
+2 Woman in white walks between guards, autumn
+3 Noblemen laughing over drinks
+4 Nobleman leaves for exile, calm
+5 Gat and gold hairpin on a rumpled silk quilt
+6 Women in white pass a red memorial gate
+7 Old record book open
+8 She looks straight ahead by candlelight
+9 Small boy prince alone in palace yard at sunset
+```
