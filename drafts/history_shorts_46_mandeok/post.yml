@@ -47,6 +47,7 @@ shots:
         say: "길마다, 굶주린 사람들이 쓰러져 갔습니다. 그때 그녀는 이렇게 말했죠."
         bubble: "내 재산으로\n쌀을 사 오너라"
         speaker: 왕비
+        bubble_pos: "0.76,0.07>0.605,0.228"
   - image: img/s08.jpg
     beats:
       - text: "평생 모은 재산으로\n육지에서 *쌀*을 사 왔다"
@@ -61,12 +62,14 @@ shots:
         say: "이 소식은 멀리 한양, 임금의 귀에까지 닿았습니다. 임금은 이렇게 물었죠."
         bubble: "소원이 있다면\n말해 보아라"
         speaker: 왕
+        bubble_pos: "0.27,0.07>0.615,0.322"
   - image: img/s11.jpg
     beats:
       - text: "그녀의 소원은\n*뜻밖*이었다"
         say: "그녀의 소원은 뜻밖이었죠."
         bubble: "궁궐과 금강산을\n보고 싶사옵니다"
         speaker: 왕비
+        bubble_pos: "0.55,0.10>0.66,0.425"
   - image: img/s12.jpg
     beats:
       - text: "그 시절 섬 여인은\n*바다*를 건널 수 없었다"
@@ -91,6 +94,8 @@ shots:
     beats:
       - text: "굶주린 섬을 살린 여인\n*김만덕*"
         say: "굶주린 섬을 살린 여인은, 제주의 김만덕."
+  - image: img/s10.jpg   # 정조 공개는 임금 그림으로 (17컷 그림은 만덕)
+    beats:
       - text: "소원을 들어준 임금은\n바로 *정조*"
         say: "그녀의 소원을 들어준 임금은, 정조였습니다."
   - image: img/s18.jpg
