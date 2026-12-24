@@ -14,8 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.fnnews.com/news/202612240905433832
-cover_candidates: true
+cover_url: "https://commons.wikimedia.org/wiki/File:Hanoo_beef.jpg"   # 한우 생고기, CC BY-SA 4.0. 기사 사진은 사람·딸기 매대라 사용 안 함
 theme: dark
 title: "롯데마트\n한우 스테이크\n40% 할인"
 items:
