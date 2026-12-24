@@ -14,11 +14,12 @@ draft: true
 title: "남자 이름을\n*몸*에 새긴 여인"
 youtube_title: "남자 이름을 몸에 새긴 여인 | 조선을 뒤흔든 스캔들"
 video_name: "어우동_성종_조선을뒤흔든스캔들"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 43편 Glowing Dawn 재사용 (현대적·신비로운 결)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
   model: ssfm-v30
+  bgm_volume: 0.3
 shots:
   - image: img/s01.jpg
     beats:
@@ -38,6 +39,7 @@ shots:
         say: "쫓겨난 뒤, 그녀의 방에는 신분을 가리지 않고 남자들이 드나들었다고 하죠. 그녀의 마음은 이랬을까요?"
         bubble: "오늘 밤은\n누구를 들일까"
         speaker: 젊은여성
+        bubble_pos: "0.70,0.06>0.36,0.26"
   - image: img/s05.jpg
     beats:
       - text: "왕의 *친척*까지\n그녀의 품을 찾았다"
@@ -48,6 +50,7 @@ shots:
         say: "한 종친은 그녀와 밤을 보낸 뒤, 그녀의 팔뚝에 자기 이름을 새겼다고 전합니다. 그의 마음은 이랬을 겁니다."
         bubble: "그대 몸에\n내 이름을 새기리다"
         speaker: 장군
+        bubble_pos: "0.22,0.22>0.45,0.16"
   - image: img/s07.jpg
     beats:
       - text: "이름 높은 *대신*들도\n줄줄이 불려 나왔다"
@@ -66,6 +69,7 @@ shots:
         say: "그러나 왕실을 더럽힌 그 밤들을, 왕은 용서하지 않았습니다."
         bubble: "풍속을 바로잡을\n본보기로 삼으라"
         speaker: 왕
+        bubble_pos: "0.25,0.06>0.53,0.42"
   - image: img/s11.jpg
     beats:
       - text: "1480년 가을\n그 *대가*는 죽음이었다"
@@ -110,6 +114,6 @@ caption: |
 
   말풍선은 실록에 전하는 사건을 바탕으로 짐작해 연출한 것입니다.
 
-  그림: AI 이미지 생성(ChatGPT)으로 그린 재구성 삽화
+  그림: AI 이미지 생성(드리미나 GPT Image)으로 그린 재구성 삽화
   출처: 『성종실록』 11년(1480) 어을우동 관련 기사, 한국민족문화대백과사전 '어우동'
 hashtags: [조선스캔들, 실록, 조선여인, 어우동, 역사야사그램]
