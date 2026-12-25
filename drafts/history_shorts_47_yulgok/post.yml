@@ -16,6 +16,8 @@ voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
   model: ssfm-v30
+  roles:   # 이 편에서만 쓰는 역할: 어머니 부음을 듣고 우는 대사는 같은 목소리(Mooyeol)에 슬픈 감정 (사용자 요청 2026-12-25)
+    젊은남성슬픔: {voice: tc_648aaee9248bcd37dad435e6, emotion: sad, intensity: 1.6}
 shots:
   - image: img/s01.jpg
     beats:
@@ -43,10 +45,10 @@ shots:
   - image: img/s06.jpg
     beats:
       - text: "돌아와 보니 어머니는\n이미 세상을 *떠났다*"
-        say: "그런데 돌아와 보니, 어머니는 이미 세상을 떠난 뒤였죠. 그는 이렇게 울부짖었죠."
-        bubble: "어머니,\n어머니…"
-        speaker: 젊은남성
-        bubble_pos: "0.24,0.07>0.445,0.25"
+        say: "그런데 돌아와 보니, 어머니는 이미 세상을 떠난 뒤였죠. 그는 무너지듯 울부짖었죠."
+        bubble: "어머니…\n저를 두고 가시다니요…"
+        speaker: 젊은남성슬픔
+        bubble_pos: "0.27,0.10>0.445,0.25"
   - image: img/s07.jpg
     beats:
       - text: "무덤 곁에 움막을 짓고\n*3년*을 지냈다"
