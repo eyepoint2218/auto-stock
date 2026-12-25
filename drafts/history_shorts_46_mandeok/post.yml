@@ -62,7 +62,7 @@ shots:
         say: "이 소식은 멀리 한양, 임금의 귀에까지 닿았습니다. 임금은 이렇게 물었죠."
         bubble: "소원이 있다면\n말해 보아라"
         speaker: 왕
-        bubble_pos: "0.25,0.07>0.53,0.307"
+        bubble_pos: "0.25,0.07>0.52,0.298"
   - image: img/s11.jpg
     beats:
       - text: "그녀의 소원은\n*뜻밖*이었다"
