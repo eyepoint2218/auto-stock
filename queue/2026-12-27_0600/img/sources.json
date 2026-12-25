@@ -1,26 +1,42 @@
 {
   "by_title": {},
   "cover_candidates": {
-    "page_url": "https://news.bizwatch.co.kr/article/consumer/2025/04/17/0031",
+    "page_url": "https://www.insight.co.kr/news/242259",
     "files": [
       {
+        "image": "img/cand_01.jpg",
+        "src": "https://img.insight.co.kr/static/2019/08/19/700/r887wumfud150u36r08d.jpg"
+      },
+      {
+        "image": "img/cand_02.jpg",
+        "src": "https://img.insight.co.kr/static/2019/08/19/700/k4c8j2rh14692qencf1c.jpg"
+      },
+      {
+        "image": "img/cand_03.jpg",
+        "src": "https://img.insight.co.kr/static/2019/08/19/700/42358n25190933077iif.jpg"
+      },
+      {
+        "image": "img/cand_04.jpg",
+        "src": "https://img.insight.co.kr/static/2019/08/19/700/5u90330gnsysmns19rbz.jpg"
+      },
+      {
         "image": "img/cand_05.jpg",
-        "src": "https://cdn.bizwatch.co.kr/news/photo/2025/04/17/face9f656db5817860dd4e6ac25a547f.jpg"
+        "src": "https://img.insight.co.kr/static/2019/08/19/700/96dpm532atxxpnfa8wj6.jpg"
       },
       {
         "image": "img/cand_06.jpg",
-        "src": "https://cdn.bizwatch.co.kr/news/photo/2025/04/17/937b7c9a78da74c8f098f4eaca6bad3a.jpg"
+        "src": "https://img.insight.co.kr/static/2019/08/19/700/q3ikj07002dpf3ox9102.jpg"
       },
       {
         "image": "img/cand_07.jpg",
-        "src": "https://cdn.bizwatch.co.kr/news/photo/2021/12/14/30b5d2a970e167e2d86077c3aa6ffb1d.jpg"
+        "src": "https://img.insight.co.kr/static/2019/08/19/700/6mcz9wfo960xnznb7wdx.jpg"
       }
     ]
   },
   "cover": {
-    "key": "https://news.bizwatch.co.kr/article/consumer/2025/04/17/0031",
-    "page_url": "https://news.bizwatch.co.kr/article/consumer/2025/04/17/0031",
+    "key": "https://www.insight.co.kr/news/242259",
+    "page_url": "https://www.insight.co.kr/news/242259",
     "image": "img/cover_web.jpg",
-    "src": "https://cdn.bizwatch.co.kr/news/photo/2025/04/17/face9f656db5817860dd4e6ac25a547f.jpg"
+    "src": "https://img.insight.co.kr/static/2019/08/19/1200/97wrf8f7o41klu635z0x.jpg"
   }
 }
