@@ -13,7 +13,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/20210525_%EB%85%B8%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%B2%84%EA%B1%B0.jpg/1920px-20210525_%EB%85%B8%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%B2%84%EA%B1%B0.jpg   # Wikimedia Commons 20210525 노브랜드버거.jpg (Kth696586, CC BY-SA 3.0)
+cover_image: img/cover.jpg   # Wikimedia Commons 20210525 노브랜드버거.jpg (Kth696586, CC BY-SA 3.0), 노브랜드 버거 세트 실물, 사람 없음
 theme: dark
 title: "배민 배짱할인\n노브랜드 버거\n세트 2,026원"
 items:
