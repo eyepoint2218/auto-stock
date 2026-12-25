@@ -2,7 +2,7 @@
 # 순서 '야사 두 번 야설 한 번': 46 일반 다음 47 일반, 48이 19금. 40~60대 시청층: 어머니와 아들 이야기
 # 인물 야사: 제목·유튜브 제목·앞 자막·해시태그 앞 3개에서 이름을 숨기고 17컷에서 '율곡 이이·신사임당'을 밝힌다
 # 출처: 한국민족문화대백과사전 '이이', 한국학중앙연구원 디지털 인문학 '율곡 이이', 율곡 「선비행장」(어머니 행장), 「자경문」, 율곡 사직 상소, 서울신문(2005) 서모 기사
-# 대사 목소리: 신사임당 speaker 왕비(성숙한 여성), 율곡 speaker 젊은남성(Mooyeol), 반대파 신하 speaker 노인
+# 대사 목소리: 신사임당 speaker 왕비(성숙한 여성), 율곡 Bumsoo 목소리(voice.roles 젊은남성슬픔·젊은남성다짐), 반대파 신하 speaker 노인
 # 그림: PROMPT_SHEET.md / 배경음악: SUNO.md / 검수표: REVIEW.md / 더빙: 각 자막의 say:
 publish_at: "2027-11-12 18:00"
 channel: history
@@ -16,9 +16,9 @@ voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
   model: ssfm-v30
-  roles:   # 이 편에서만 쓰는 역할: 어머니 부음을 듣고 우는 대사는 같은 목소리(Mooyeol)에 슬픈 감정 (사용자 요청 2026-12-25)
-    젊은남성슬픔: {voice: tc_648aaee9248bcd37dad435e6, emotion: sad, intensity: 2.0}
-    젊은남성다짐: {voice: tc_648aaee9248bcd37dad435e6, emotion: toneup, intensity: 1.6}   # 하산 뒤 다짐 (사용자 요청: 책 읽듯 하지 않게)
+  roles:   # 이 편에서만 쓰는 역할: 어머니 부음을 듣고 우는 대사는 율곡 목소리 Bumsoo(사용자 지정)에 슬픈 감정 (사용자 요청 2026-12-25)
+    젊은남성슬픔: {voice: tc_5c3c52cb5827e00008dd7f3b, emotion: sad, intensity: 2.0}
+    젊은남성다짐: {voice: tc_5c3c52cb5827e00008dd7f3b, emotion: toneup, intensity: 1.6}   # 하산 뒤 다짐 (사용자 요청: 책 읽듯 하지 않게)
 shots:
   - image: img/s01.jpg
     beats:
