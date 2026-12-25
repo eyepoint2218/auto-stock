@@ -12,7 +12,7 @@ draft: true
 title: "2년 동안\n단 *아홉* 번"
 youtube_title: "2년 동안 단 아홉 번 만난 남녀 | 조선 사람들이 몰래 읽은 소설"
 video_name: "절화기담_이생과순매_2년동안단아홉번"   # 영상 파일 이름 (작품·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 24편 곡 재사용 (기존 곡 활용)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -36,6 +36,7 @@ shots:
         say: "그는 첫눈에 반해 버렸습니다. 그리고 이렇게 말했죠."
         bubble: "저 여인을\n다시 볼 수 있다면…"
         speaker: 젊은남성
+        bubble_pos: "0.66,0.06>0.485,0.283"
   - image: img/s05.jpg
     beats:
       - text: "그런데 그녀에겐\n이미 *남편*이 있었다"
@@ -74,12 +75,14 @@ shots:
         say: "하지만 날이 밝자, 그녀는 이렇게 말했죠."
         bubble: "정은 잊지 못하나\n의리는 저버릴 수 없지요"
         speaker: 젊은여성
+        bubble_pos: "0.24,0.07>0.725,0.183"
   - image: img/s14.jpg
     beats:
       - text: "남은 정은\n*저승*에서 잇자고"
         say: "남은 정은 저승에서 잇자며, 그녀는 마지막으로 이렇게 말했죠."
         bubble: "저승에서나\n다시 만나요"
         speaker: 젊은여성
+        bubble_pos: "0.30,0.06>0.46,0.355"
   - image: img/s15.jpg
     beats:
       - text: "그녀는 돌아보지 않고\n*일상*으로 돌아갔다"
