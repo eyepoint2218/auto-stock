@@ -18,7 +18,13 @@ voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역
   model: ssfm-v30
   roles:   # 이 편에서만 쓰는 역할: 어머니 부음을 듣고 우는 대사는 율곡 목소리 Jangwoon(사용자 지정)에 슬픈 감정 (사용자 요청 2026-12-25)
     젊은남성슬픔: {voice: tc_678884b481dfbfa3e4075a18, model: ssfm-v31, emotion: sad, intensity: 2.0, rate: "-15%"}   # 흐느낌 샘플 (사용자 선택)
-    젊은남성다짐: {voice: tc_678884b481dfbfa3e4075a18, model: ssfm-v31, emotion: toneup, intensity: 2.0}   # 하산 뒤 다짐 (사용자 요청: 책 읽듯 하지 않게)
+    젊은남성다짐:   # 하산 뒤 포부 (사용자 선택: 12컷 샘플 3 '벅차게', 감정을 앞뒤 상황으로 잡게 함)
+      voice: tc_678884b481dfbfa3e4075a18
+      model: ssfm-v31
+      emotion: smart
+      rate: "-5%"
+      context_before: "어머니를 잃고 방황하던 청년이 산에서 내려와, 촛불 아래 붓을 들었다. 그의 눈에 다시 불이 붙었다. 그는 벅찬 가슴으로 큰 포부를 외쳤다."
+      context_after: "그 뒤 그는 과거에서 아홉 번이나 장원을 차지했다."
 shots:
   - image: img/s01.jpg
     beats:
@@ -76,6 +82,7 @@ shots:
       - text: "스스로를 다잡는 글\n*자경문*을 썼다"
         say: "그리고 스스로를 다잡는 글, 자경문을 썼죠. 그는 이렇게 다짐했죠."
         bubble: "나는 반드시\n크게 뜻을 세우리라"
+        bubble_say: "나는… 반드시! 크게 뜻을 세우리라!"
         speaker: 젊은남성다짐
         bubble_pos: "0.26,0.08>0.55,0.42"
   - image: img/s13.jpg

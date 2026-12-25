@@ -101,8 +101,10 @@ def _typecast(text: str, voice: str, rate: str, cfg: dict, out: Path) -> None:
     m = re.match(r"([+-]?\d+)%", str(rate or "+0%"))
     tempo = round(1 + (int(m.group(1)) if m else 0) / 100, 2)
     body = {"voice_id": voice, "text": text, "model": cfg.get("model") or "ssfm-v30", "language": "kor",
-            "prompt": {"emotion_preset": cfg.get("emotion") or "normal",
-                       **({"emotion_intensity": float(cfg["intensity"])} if cfg.get("intensity") else {})},
+            "prompt": ({"emotion_type": "smart", "previous_text": cfg.get("context_before", ""),
+                        "next_text": cfg.get("context_after", "")} if cfg.get("emotion") == "smart" else
+                       {"emotion_preset": cfg.get("emotion") or "normal",
+                        **({"emotion_intensity": float(cfg["intensity"])} if cfg.get("intensity") else {})}),
             "output": {"audio_format": "mp3", "audio_tempo": tempo}}
     r = requests.post("https://api.typecast.ai/v1/text-to-speech", json=body, timeout=120,
                       headers=_tc_headers(), verify=_CA if Path(_CA).is_file() else True)
@@ -112,7 +114,9 @@ def _typecast(text: str, voice: str, rate: str, cfg: dict, out: Path) -> None:
     TYPECAST_USED = True
 
 
-def clip(post, text: str, voice: str, rate: str, emotion: str = "", model: str = "", intensity: float = 0) -> Path:
+def clip(post, text: str, voice: str, rate: str, emotion: str = "", model: str = "", intensity: float = 0,
+         context: tuple[str, str] = ("", "")) -> Path:
+    """emotion "smart": 감정을 정하지 않고 앞뒤 상황(context)을 주어 타입캐스트가 감정을 잡게 한다."""
     """text 를 읽은 mp3 (없으면 만든다)."""
     cfg = dict(post.voice or {})
     if emotion:
@@ -121,8 +125,10 @@ def clip(post, text: str, voice: str, rate: str, emotion: str = "", model: str =
         cfg["model"] = model
     if intensity:
         cfg["intensity"] = intensity
+    if any(context):
+        cfg["context_before"], cfg["context_after"] = context
     tc = voice.startswith("tc_")
-    extra = f"|{cfg.get('model') or 'ssfm-v30'}|{cfg.get('emotion') or 'normal'}" + (f"|{cfg['intensity']}" if cfg.get("intensity") else "") if tc else ""
+    extra = f"|{cfg.get('model') or 'ssfm-v30'}|{cfg.get('emotion') or 'normal'}" + (f"|{cfg['intensity']}" if cfg.get("intensity") else "") + ("|" + "|".join(context) if any(context) else "") if tc else ""
     key = hashlib.sha1(f"{voice}|{rate}|{text}{extra}".encode()).hexdigest()[:12]
     d = post.dir / "voice"
     d.mkdir(exist_ok=True)
@@ -171,7 +177,8 @@ def beat_clips(post, beat: dict) -> tuple[list[tuple[Path, float]], float]:
         # 감정은 대사마다 바꾸지 않는다: 역할에 정한 목소리·모델·감정 그대로 (다른 사람처럼 들리지 않게)
         # bubble_say: 말풍선과 다르게 읽을 문장 (흐느낌·쉼 등), 역할의 rate 는 그 대사만의 빠르기
         p = clip(post, say_text(beat.get("bubble_say") or beat["bubble"]), r["voice"], str(r.get("rate") or rate),
-                 r.get("emotion", ""), r.get("model", ""), r.get("intensity", 0))
+                 r.get("emotion", ""), r.get("model", ""), r.get("intensity", 0),
+                 (r.get("context_before", ""), r.get("context_after", "")))
         a, b = speech_span(p)
         t += GAP if parts else 0
         parts.append((p, t - a))
