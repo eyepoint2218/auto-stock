@@ -11,7 +11,7 @@ draft: true
 title: "어머니를 잃고\n*스님*이 된 천재"
 youtube_title: "어머니를 잃고 산으로 들어간 천재 | 조선 최고 학자의 숨은 1년"
 video_name: "율곡이이_신사임당_어머니를잃고스님이된천재"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 29편(손순매아) 곡 재사용, 가족 이야기의 잔잔한 결
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -35,6 +35,7 @@ shots:
         say: "그의 어머니는 글과 그림에 뛰어난 여인이었죠. 어머니는 아들에게 이렇게 말했죠."
         bubble: "글은 마음을\n닦는 일이란다"
         speaker: 왕비
+        bubble_pos: "0.70,0.07>0.35,0.259"
   - image: img/s05.jpg
     beats:
       - text: "열여섯 살, 아버지를 따라\n먼 *길*을 다녀오던 날"
@@ -45,6 +46,7 @@ shots:
         say: "그런데 돌아와 보니, 어머니는 이미 세상을 떠난 뒤였죠. 그는 이렇게 울부짖었죠."
         bubble: "어머니,\n어머니…"
         speaker: 젊은남성
+        bubble_pos: "0.24,0.07>0.445,0.25"
   - image: img/s07.jpg
     beats:
       - text: "무덤 곁에 움막을 짓고\n*3년*을 지냈다"
@@ -71,6 +73,7 @@ shots:
         say: "그리고 스스로를 다잡는 글, 자경문을 썼죠. 그 첫 줄에서 그는 이렇게 말했죠."
         bubble: "먼저 뜻을\n크게 세우자"
         speaker: 젊은남성
+        bubble_pos: "0.26,0.08>0.55,0.42"
   - image: img/s13.jpg
     beats:
       - text: "그 뒤 과거에서\n*아홉* 번 장원"
@@ -81,6 +84,7 @@ shots:
         say: "하지만 산에서 보낸 1년은, 평생 꼬리표가 되었죠. 반대파는 이렇게 말했죠."
         bubble: "중이었던 자를\n어찌 믿겠소"
         speaker: 노인
+        bubble_pos: "0.32,0.06>0.285,0.325"
   - image: img/s15.jpg
     beats:
       - text: "그는 숨기지 않고\n*잘못*이었다고 털어놓았다"
