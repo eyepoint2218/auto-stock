@@ -17,7 +17,8 @@ voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역
   rate: "+0%"
   model: ssfm-v30
   roles:   # 이 편에서만 쓰는 역할: 어머니 부음을 듣고 우는 대사는 같은 목소리(Mooyeol)에 슬픈 감정 (사용자 요청 2026-12-25)
-    젊은남성슬픔: {voice: tc_648aaee9248bcd37dad435e6, emotion: sad, intensity: 1.6}
+    젊은남성슬픔: {voice: tc_648aaee9248bcd37dad435e6, emotion: sad, intensity: 2.0}
+    젊은남성다짐: {voice: tc_648aaee9248bcd37dad435e6, emotion: toneup, intensity: 1.6}   # 하산 뒤 다짐 (사용자 요청: 책 읽듯 하지 않게)
 shots:
   - image: img/s01.jpg
     beats:
@@ -73,8 +74,8 @@ shots:
     beats:
       - text: "스스로를 다잡는 글\n*자경문*을 썼다"
         say: "그리고 스스로를 다잡는 글, 자경문을 썼죠. 그 첫 줄에서 그는 이렇게 말했죠."
-        bubble: "먼저 뜻을\n크게 세우자"
-        speaker: 젊은남성
+        bubble: "먼저 뜻을\n크게 세우리라!"
+        speaker: 젊은남성다짐
         bubble_pos: "0.26,0.08>0.55,0.42"
   - image: img/s13.jpg
     beats:
