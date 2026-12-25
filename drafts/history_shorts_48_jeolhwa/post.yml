@@ -3,7 +3,7 @@
 # 야설은 지어낸 이야기: "조선의 소설 소개" 형식으로, 줄거리를 사실처럼 쓰지 않는다 (자막·더빙에 '소설 속' 표시). 수위보다 내용, 노출·성행위 묘사 없이 암시만
 # 작품 이름은 17컷에서 밝힌다 (제목·유튜브 제목·앞 자막·해시태그 앞 3개에 '절화기담' 없음)
 # 출처: 한국민족문화대백과사전 '절화기담'(석천주인, 1809, 일본 동양문고 소장), 김경미·조혜란 역주 『19세기 서울의 사랑: 절화기담, 포의교집』(2003), KCI 「19세기 소설에 등장하는 하층여성의 일탈과 그 의미」
-# 대사 목소리: 이생 speaker 젊은남성, 순매 speaker 젊은여성
+# 대사 목소리: 이생 speaker 이생(율곡 목소리 Bumsoo, voice.roles), 순매 speaker 젊은여성
 # 그림: PROMPT_SHEET.md / 배경음악: SUNO.md / 검수표: REVIEW.md / 더빙: 각 자막의 say:
 publish_at: "2027-11-19 18:00"
 channel: history
@@ -17,6 +17,8 @@ voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
   model: ssfm-v30
+  roles:   # 이생은 47편 율곡 목소리 Bumsoo (사용자 요청 2026-12-25)
+    이생: {voice: tc_5c3c52cb5827e00008dd7f3b}
 shots:
   - image: img/s01.jpg
     beats:
@@ -35,7 +37,7 @@ shots:
       - text: "그는 첫눈에\n*반해* 버렸다"
         say: "그는 첫눈에 반해 버렸습니다. 그리고 이렇게 말했죠."
         bubble: "저 여인을\n다시 볼 수 있다면…"
-        speaker: 젊은남성
+        speaker: 이생
   - image: img/s05.jpg
     beats:
       - text: "그런데 그녀에겐\n이미 *남편*이 있었다"
