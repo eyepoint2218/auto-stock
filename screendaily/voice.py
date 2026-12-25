@@ -66,6 +66,7 @@ ROLES = {
     "왕비": "tc_602bd483b1837361b08c1ab6",      # Lady Cho
     "젊은여성": {"voice": "tc_6453435e7a050a4142d4997e", "model": "ssfm-v31", "emotion": "tonedown"},  # Seungah, 낮은 톤 (2026-12-12 사용자 지정)
     "장군": "tc_63da4298fec1d339dd0f4e65",      # Kijang Kim
+    "젊은남성": "tc_648aaee9248bcd37dad435e6",  # Mooyeol, 젊은 남자 목소리 (2026-12-25 사용자 지정, 젊은 선비·청년 대사)
     "노인": "tc_60ad08c829e878c3c7d73965",      # 노인 남자 목소리 (2026-12-23 사용자 지정, 노년 인물 대사)
     "나레이션": "tc_65e02cd537dfdac4257ca957",  # Risan Ji
 }
