@@ -13,8 +13,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.insight.co.kr/news/242259
-cover_candidates: true
+cover_url: https://commons.wikimedia.org/wiki/File:20210525_노브랜드버거.jpg
 theme: dark
 title: "배민 배짱할인\n노브랜드 버거\n세트 2,026원"
 items:
