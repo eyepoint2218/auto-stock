@@ -169,7 +169,9 @@ def beat_clips(post, beat: dict) -> tuple[list[tuple[Path, float]], float]:
         r = roles[who] if who else (cfg.get("bubble") or name)
         r = r if isinstance(r, dict) else {"voice": r}
         # 감정은 대사마다 바꾸지 않는다: 역할에 정한 목소리·모델·감정 그대로 (다른 사람처럼 들리지 않게)
-        p = clip(post, say_text(beat["bubble"]), r["voice"], rate, r.get("emotion", ""), r.get("model", ""), r.get("intensity", 0))
+        # bubble_say: 말풍선과 다르게 읽을 문장 (흐느낌·쉼 등), 역할의 rate 는 그 대사만의 빠르기
+        p = clip(post, say_text(beat.get("bubble_say") or beat["bubble"]), r["voice"], str(r.get("rate") or rate),
+                 r.get("emotion", ""), r.get("model", ""), r.get("intensity", 0))
         a, b = speech_span(p)
         t += GAP if parts else 0
         parts.append((p, t - a))
