@@ -36,7 +36,7 @@ shots:
         say: "그는 첫눈에 반해 버렸습니다. 그리고 이렇게 말했죠."
         bubble: "저 여인을\n다시 볼 수 있다면…"
         speaker: 젊은남성
-        bubble_pos: "0.66,0.06>0.485,0.283"
+        bubble_pos: "0.74,0.06>0.51,0.328"
   - image: img/s05.jpg
     beats:
       - text: "그런데 그녀에겐\n이미 *남편*이 있었다"
