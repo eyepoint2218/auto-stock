@@ -1,0 +1,26 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://news.bizwatch.co.kr/article/consumer/2025/04/17/0031",
+    "files": [
+      {
+        "image": "img/cand_05.jpg",
+        "src": "https://cdn.bizwatch.co.kr/news/photo/2025/04/17/face9f656db5817860dd4e6ac25a547f.jpg"
+      },
+      {
+        "image": "img/cand_06.jpg",
+        "src": "https://cdn.bizwatch.co.kr/news/photo/2025/04/17/937b7c9a78da74c8f098f4eaca6bad3a.jpg"
+      },
+      {
+        "image": "img/cand_07.jpg",
+        "src": "https://cdn.bizwatch.co.kr/news/photo/2021/12/14/30b5d2a970e167e2d86077c3aa6ffb1d.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://news.bizwatch.co.kr/article/consumer/2025/04/17/0031",
+    "page_url": "https://news.bizwatch.co.kr/article/consumer/2025/04/17/0031",
+    "image": "img/cover_web.jpg",
+    "src": "https://cdn.bizwatch.co.kr/news/photo/2025/04/17/face9f656db5817860dd4e6ac25a547f.jpg"
+  }
+}
