@@ -47,7 +47,7 @@ shots:
         say: "길마다, 굶주린 사람들이 쓰러져 갔습니다. 그때 그녀는 이렇게 말했죠."
         bubble: "내 재산으로\n쌀을 사 오너라"
         speaker: 왕비
-        bubble_pos: "0.24,0.07>0.62,0.275"
+        bubble_pos: "0.72,0.07>0.315,0.212"
   - image: img/s08.jpg
     beats:
       - text: "평생 모은 재산으로\n육지에서 *쌀*을 사 왔다"
@@ -62,14 +62,14 @@ shots:
         say: "이 소식은 멀리 한양, 임금의 귀에까지 닿았습니다. 임금은 이렇게 물었죠."
         bubble: "소원이 있다면\n말해 보아라"
         speaker: 왕
-        bubble_pos: "0.27,0.07>0.615,0.322"
+        bubble_pos: "0.25,0.07>0.53,0.307"
   - image: img/s11.jpg
     beats:
       - text: "그녀의 소원은\n*뜻밖*이었다"
         say: "그녀의 소원은 뜻밖이었죠."
         bubble: "궁궐과 금강산을\n보고 싶사옵니다"
         speaker: 왕비
-        bubble_pos: "0.55,0.10>0.66,0.425"
+        bubble_pos: "0.25,0.07>0.553,0.318"
   - image: img/s12.jpg
     beats:
       - text: "그 시절 섬 여인은\n*바다*를 건널 수 없었다"
