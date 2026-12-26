@@ -1,46 +1,9 @@
 {
   "by_title": {},
-  "cover_candidates": {
-    "page_url": "https://view.asiae.co.kr/article/2026072108334392336",
-    "files": [
-      {
-        "image": "img/cand_03.jpg",
-        "src": "https://cwcontent.asiae.co.kr/amgimagelink/98/2026111014143746205A.jpg"
-      },
-      {
-        "image": "img/cand_04.jpg",
-        "src": "https://cwcontent.asiae.co.kr/amgimagelink/98/2025120210184443956A.jpg"
-      },
-      {
-        "image": "img/cand_06.jpg",
-        "src": "https://cwcontent.asiae.co.kr/amgimagelink/98/2026031811021787671A.jpg"
-      },
-      {
-        "image": "img/cand_08.jpg",
-        "src": "https://cphoto.asiae.co.kr/listimglink/1/2026072108314251836_1784590301.jpg"
-      },
-      {
-        "image": "img/cand_09.jpg",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/93/2026122614491258913_1798264152.jpg"
-      },
-      {
-        "image": "img/cand_11.png",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2026122410260857871_1798075568.png"
-      },
-      {
-        "image": "img/cand_13.jpg",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2026122313544356582_1798001683.jpg"
-      },
-      {
-        "image": "img/cand_15.jpg",
-        "src": "https://cwcontent.asiae.co.kr/asiaresize/308/2026122614491258913_1798264152.jpg"
-      }
-    ]
-  },
   "cover": {
-    "key": "https://view.asiae.co.kr/article/2026072108334392336",
+    "image": "img/cover.jpg",
     "page_url": "https://view.asiae.co.kr/article/2026072108334392336",
-    "image": "img/cover_web.jpg",
-    "src": "https://cphoto.asiae.co.kr/listimglink/1/2026022709104955337_1772151049.jpg"
+    "src": "https://cphoto.asiae.co.kr/listimglink/1/2026072108314251836_1784590301.jpg",
+    "credit": "맘스터치 공식 홍보 포스터 (아시아경제 게재)"
   }
 }
