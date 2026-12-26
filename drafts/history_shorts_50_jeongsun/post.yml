@@ -40,7 +40,7 @@ shots:
         say: "두 사람은 한 다리 위에서 헤어졌습니다. 남편은 마지막으로 이렇게 말했죠."
         bubble: "부디\n몸을 아끼시오"
         speaker: 젊은남성
-        bubble_pos: "0.64,0.06>0.40,0.234"
+        bubble_pos: "0.64,0.06>0.396,0.198"
   - image: img/s06.jpg
     beats:
       - text: "그해 가을\n남편은 *목숨*을 잃었다"
@@ -63,7 +63,7 @@ shots:
         say: "남편이 잠든 먼 산골 쪽이었죠. 그녀는 이렇게 혼잣말했죠."
         bubble: "그곳은\n춥지 않으신지요…"
         speaker: 젊은여성
-        bubble_pos: "0.76,0.50>0.735,0.365"
+        bubble_pos: "0.80,0.52>0.735,0.362"
   - image: img/s11.jpg
     beats:
       - text: "옷감을 물들여 팔며\n*끼니*를 이었다"
