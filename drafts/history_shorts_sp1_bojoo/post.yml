@@ -12,7 +12,7 @@ title: "주지는 달아나고\n*노비*가 지킨 보물"
 youtube_title: "주지는 달아나고 노비가 지킨 보물 | 드라마 신의 구슬 속 실제 기록"
 related_video: "18편 하룻밤 꿈에 40년을 산 스님"   # 쇼츠 등록 때 '관련 동영상' (같은 삼국유사 낙산사 조목). 18편이 아직 안 올라갔으면 이미 올라간 다른 삼국유사 편
 video_name: "신의구슬_낙산사보주_노비걸승_주지는달아나고노비가지킨보물"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 7편(정조 자객) 곡 재사용, 긴장감
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -44,6 +44,7 @@ shots:
         say: "그리고 땅속 깊이 묻으며, 이렇게 말했죠."
         bubble: "내가 살아남으면\n나라에 바치리라"
         speaker: 젊은남성
+        bubble_pos: "0.40,0.12>0.592,0.472"
   - image: img/s07.jpg
     beats:
       - text: "곧 성은\n몽골군에 *함락*됐다"
@@ -74,6 +75,7 @@ shots:
         say: "4년 뒤, 한 절의 주지가 왕에게 이렇게 말했죠."
         bubble: "이 구슬은 나라의\n신령한 보물이옵니다"
         speaker: 노인
+        bubble_pos: "0.40,0.08>0.354,0.421"
   - image: img/s14.jpg
     beats:
       - text: "왕은 정예 군사\n*10명*을 보냈다"
