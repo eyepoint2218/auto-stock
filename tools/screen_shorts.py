@@ -52,22 +52,39 @@ def render_cards(cfg: dict, out_dir: Path) -> Path:
 
 
 def silent(sp: Path, cfg: dict):
+    """내레이션 없는 쇼츠. 카드 부분만 천천히 확대(zoom)해 화면이 멈춰 보이지 않게 하고,
+    loop_cover: true 면 끝에 표지를 다시 붙여 반복 재생이 자연스럽게 이어지게 한다."""
+    from PIL import Image
     base = sp.parent
     cards = render_cards(cfg, base / "cards") if cfg.get("post") else ROOT / cfg["cards"]
+    slides = list(cfg["slides"])
+    if cfg.get("loop_cover"):
+        slides.append({"card": slides[0]["card"], "sec": float(cfg.get("loop_sec", 0.8)), "zoom": 0})
+    fps, W, H, Y = 30, deal_shorts.W, deal_shorts.H, deal_shorts.CARD_Y
+    zoom_all = float(cfg.get("zoom", 0.05))
     tmp = base / "_build"; tmp.mkdir(exist_ok=True)
-    lst = []
-    for i, s in enumerate(cfg["slides"]):
-        fr = tmp / f"f{i:02d}.jpg"
-        deal_shorts.frame(cards / s["card"], cfg["hook"], "", fr)
-        lst.append(f"file '{fr.name}'\nduration {float(s.get('sec', 3)):.2f}\n")
-    lst.append(f"file '{fr.name}'\n")           # concat 마지막 장 길이 유지용
-    (tmp / "list.txt").write_text("".join(lst))
+    first = tmp / "first.jpg"
+    deal_shorts.frame(cards / slides[0]["card"], cfg["hook"], "", first)
     out = base / (cfg.get("output") or base.name + ".mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
-                    "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
-                    "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "20",
-                    "-c:a", "aac", "-movflags", "+faststart", str(out)], check=True)
-    (tmp / "f00.jpg").replace(base / "thumb.jpg")
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                           "-r", str(fps), "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
+                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac",
+                           "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+    for s in slides:
+        fr = tmp / "f.jpg"
+        deal_shorts.frame(cards / s["card"], cfg["hook"], "", fr)
+        im = Image.open(fr).convert("RGB")
+        card = im.crop((0, Y, W, Y + 1350))
+        z = float(s.get("zoom", zoom_all)); n = max(1, round(float(s.get("sec", 3)) * fps))
+        for k in range(n):
+            f = 1 + z * k / n
+            if f > 1:
+                cw, ch = W / f, 1350 / f
+                x0, y0 = (W - cw) / 2, (1350 - ch) / 2
+                im.paste(card.resize((W, 1350), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch)), (0, Y))
+            ff.stdin.write(im.tobytes())
+    ff.stdin.close(); ff.wait()
+    first.replace(base / "thumb.jpg")
     for p in tmp.iterdir(): p.unlink()
     tmp.rmdir()
     print(out, f"{deal_shorts.dur(out):.1f}s")
