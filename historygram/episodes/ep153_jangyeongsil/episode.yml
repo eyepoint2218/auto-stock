@@ -1,5 +1,5 @@
 ep: 153
-status: draft
+status: done
 hook_type: 반전
 mood: 반전
 
@@ -25,7 +25,7 @@ slides:
     size: 84
     top: 80
     crop: 0
-    shade: 170
+    shade: 210
   4.5:
     lines: ["1442년", "[가마] 사고 뒤", "기록에서 사라졌죠."]
     note: 재구성 연출
