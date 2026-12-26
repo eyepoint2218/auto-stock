@@ -1,0 +1,18 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=87632",
+    "files": [
+      {
+        "image": "img/cand_02.jpg",
+        "src": "https://cdn.thefairnews.co.kr/news/photo/202609/87632_133804_2622.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.thefairnews.co.kr/news/articleView.html?idxno=87632",
+    "page_url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=87632",
+    "image": "img/cover_web.jpg",
+    "src": "https://cdn.thefairnews.co.kr/news/thumbnail/202609/87632_133804_2622_v150.jpg"
+  }
+}
