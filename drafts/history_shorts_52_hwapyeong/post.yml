@@ -13,7 +13,7 @@ title: "딸을 잃고\n신하까지 *쫓아낸* 왕"
 youtube_title: "딸을 잃고 신하까지 쫓아낸 왕 | 그 딸이 지켜 주던 남동생의 비극"
 related_video: "12편 아버지가 아들을 뒤주에 가둔 8일"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (같은 영조, 그 남동생 사도세자)
 video_name: "영조_화평옹주_딸을잃고신하까지쫓아낸왕"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 12편(사도세자 뒤주) 곡 재사용, 같은 집안 이야기
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -41,6 +41,7 @@ shots:
         say: "그럴 때마다 누나가 나서서, 아버지께 이렇게 말했죠."
         bubble: "참으시어\n그리 마소서"
         speaker: 젊은여성
+        bubble_pos: "0.22,0.12>0.295,0.386"
   - image: img/s06.jpg
     beats:
       - text: "왕의 화는\n그 앞에서 *풀렸다*"
@@ -55,6 +56,7 @@ shots:
         say: "그녀는 사람을 보내, 아버지께 이렇게 말했죠."
         bubble: "다시는 아바마마를\n뵙지 못할 듯합니다"
         speaker: 젊은여성
+        bubble_pos: "0.62,0.06>0.487,0.381"
   - image: img/s09.jpg
     beats:
       - text: "왕은 곧장\n딸의 *집*으로 달려갔다"
