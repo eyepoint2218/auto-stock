@@ -151,7 +151,12 @@ def paste_center(canvas: Image.Image, layer: Image.Image, cx: int, cy: int):
     canvas.alpha_composite(layer, (int(cx - layer.width / 2), int(cy - layer.height / 2)))
 
 
+SHORTS = False  # 유튜브 쇼츠용으로 그릴 때 True (tools/screen_shorts.py): 장 번호·'넘기기/저장' 문구를 뺀다
+
+
 def footer(canvas, theme, brand: str, page: str = ""):
+    if SHORTS:
+        page = ""
     d = ImageDraw.Draw(canvas)
     fg = theme["fg"]
     d.line((M, H - 96, W - M, H - 96), fill=fg + (110,), width=2)
@@ -558,7 +563,8 @@ def render_panel_story(post: Post, item: Item, idx: int, total: int, config: dic
         paste_center(canvas, b, W - M - b.width // 2 + 10, panel[1] - 10)
     d.line((M, H - 96, W - M, H - 96), fill=fg + (110,), width=2)
     d.text((W / 2, H - 70), brand, font=font(B, 26), fill=fg, anchor="ma")
-    d.text((W - M, H - 70), f"{idx + 1} / {total}", font=font(R, 26), fill=fg, anchor="ra")
+    if not SHORTS:
+        d.text((W - M, H - 70), f"{idx + 1} / {total}", font=font(R, 26), fill=fg, anchor="ra")
     return canvas.convert("RGB")
 
 
@@ -731,7 +737,8 @@ def render_recommend(post: Post, idx: int, total: int, config: dict) -> Image.Im
             mf = fit(meta, B, pw, 2, 26, 20)
             draw_lines(d, mf[1], mf[0], x, ty, accent)
 
-    d.text((W / 2, H - 150), "저장해두고 하나씩 정주행", font=font(B, 32), fill=theme["sub"], anchor="ma")
+    if not SHORTS:
+        d.text((W / 2, H - 150), "저장해두고 하나씩 정주행", font=font(B, 32), fill=theme["sub"], anchor="ma")
     d.text((W - M, 64), "이미지 © TMDB", font=font(R, 22), fill=(255, 255, 255, 190), anchor="ra")
     footer(canvas, theme, brand, f"{idx + 1} / {total}")
     return canvas.convert("RGB")

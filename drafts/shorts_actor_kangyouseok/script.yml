@@ -1,6 +1,6 @@
 # 스크린데일리 유튜브 쇼츠 샘플: 배우 맞히기 강유석 편 (내레이션 없음, 사용자 요청 2026-12-26)
 # 내용은 queue/2026-12-27_1400/post.yml 카드 그대로 (출처는 그 파일과 PR #35)
-cards: queue/2026-12-27_1400/out
+post: queue/2026-12-27_1400
 label: ACTOR
 hook: "200번 떨어지고\n주연 된 배우"
 output: shorts_actor_kangyouseok.mp4
