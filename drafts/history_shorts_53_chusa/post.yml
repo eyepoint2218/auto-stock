@@ -11,7 +11,7 @@ title: "아내의 부고는\n*27일* 뒤에 왔다"
 youtube_title: "아내의 부고는 27일 뒤에 왔다 | 유배지 섬에서 쓴 다음 생의 약속"
 related_video: "40편 아내가 보낸 낡은 치마에 쓴 편지"   # 쇼츠 등록 때 '관련 동영상' (유배지에서 아내와 편지로 이어진 선비)
 video_name: "김정희_예안이씨_아내의부고는27일뒤에왔다"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 15편(소현세자) 곡 재사용, 잔잔한 슬픔
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -43,6 +43,7 @@ shots:
         say: "그는 늘 멀리 있는 아내를 걱정하며, 이렇게 말했죠."
         bubble: "부디 몸조리 잘하고\n마음 편히 지내오"
         speaker: 장군
+        bubble_pos: "0.70,0.10>0.515,0.268"
   - image: img/s07.jpg
     beats:
       - text: "1842년 겨울\n또 한 통을 *보냈다*"
@@ -69,6 +70,7 @@ shots:
         say: "그리고 죽은 아내를 위해 시 한 편을 쓰며, 이렇게 말했죠."
         bubble: "다음 생엔 우리\n부부가 바꿔 태어나세"
         speaker: 장군
+        bubble_pos: "0.84,0.20>0.605,0.372"
   - image: img/s13.jpg
     beats:
       - text: "내가 죽고 그대는\n천 리 밖에 *살아남아*"
