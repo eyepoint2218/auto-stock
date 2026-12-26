@@ -92,7 +92,7 @@ shots:
         say: "64년을 기다린 왕비, 정순왕후."
   - image: img/s05.jpg
     beats:
-      - text: "다리에서 헤어진 남편\n*단종*"
+      - text: "다리에서 헤어진\n남편 *단종*"
         say: "그리고 다리에서 헤어진 남편은, 비운의 왕 단종입니다."
   - image: img/s18.jpg
     beats:
