@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "죽은 왕이 낳은 아들,\n*귀신*을 부렸다"
 youtube_title: "죽은 왕의 아들이 귀신을 부렸다 | 도화녀와 비형랑"
+related_video: "20편 탑돌이에서 만난 여인은 호랑이였다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (사람 아닌 존재)
 video_name: "비형랑_도화녀_귀신다리"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

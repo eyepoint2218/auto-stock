@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "왕이 죽자\n*굶어 죽은* 고양이"
 youtube_title: "왕이 죽자 굶어 죽은 고양이 | 조선 궁궐의 고양이"
+related_video: "13편 사람을 죽이고 섬으로 유배 간 코끼리"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (궁궐의 동물)
 video_name: "숙종_고양이금손_명릉"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

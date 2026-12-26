@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "조선 편에서 싸운\n*일본 장수*"
 youtube_title: "조선 편에서 일본과 싸운 일본 장수 | 사야가 김충선"
+related_video: "23편 기생을 구한 통역관이 나라를 구했다?"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (임진왜란)
 video_name: "김충선_사야가_조선편에선일본장수"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "어머니를 잃고\n*스님*이 된 천재"
 youtube_title: "어머니를 잃고 산으로 들어간 천재 | 조선 최고 학자의 숨은 1년"
+related_video: "42편 죽는 날 남긴 말, 매화에 물을 주어라"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (율곡이 찾아간 퇴계)
 video_name: "율곡이이_신사임당_어머니를잃고스님이된천재"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 29편(손순매아) 곡 재사용, 가족 이야기의 잔잔한 결
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

@@ -13,6 +13,7 @@ format: shorts
 draft: true
 title: "남자 이름을\n*몸*에 새긴 여인"
 youtube_title: "남자 이름을 몸에 새긴 여인 | 조선을 뒤흔든 스캔들"
+related_video: "42편 죽는 날 남긴 말, 매화에 물을 주어라"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (조선 남녀 이야기)
 video_name: "어우동_성종_조선을뒤흔든스캔들"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 43편 Glowing Dawn 재사용 (현대적·신비로운 결)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "판서가 수레에서 내려\n*거지*에게 절했다"
 youtube_title: "판서가 수레에서 내려 거지에게 절했다 | 종에서 판서가 된 반석평"
+related_video: "17편 대장금은 요리사가 아니었다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (신분을 넘은 사람)
 video_name: "반석평_거지에게절한판서_중종"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

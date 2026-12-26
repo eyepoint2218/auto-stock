@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "피리 하나로\n*적*이 물러난다"
 youtube_title: "불면 적이 물러가는 신라의 피리 | 삼국유사 만파식적"
+related_video: "2편 선덕여왕이 미리 맞힌 3가지"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (신라 왕실의 신비)
 video_name: "만파식적_신문왕_감은사"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

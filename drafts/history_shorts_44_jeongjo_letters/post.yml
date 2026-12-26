@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "왕이 비밀 편지에\n쓴 *욕*"
 youtube_title: "점잖은 왕이 비밀 편지에 쓴 욕 | 불태우라던 편지 300통"
+related_video: "7편 왕의 지붕 위에 자객이 있었다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (정조)
 video_name: "정조_심환지_비밀편지_어찰첩"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 17·39편 곡 재사용 (궁궐, 잔잔한 애틋함)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

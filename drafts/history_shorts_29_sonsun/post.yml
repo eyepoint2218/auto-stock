@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "아이를 묻으려 판 땅에서\n*나온 것*"
 youtube_title: "아이를 묻으려 땅을 팠더니 돌종이 나왔다 | 신라 효자 손순 이야기"
+related_video: "28편 누나에게 재산 전부, 아들에겐 종이 한 권"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (가족)
 video_name: "손순매아_땅속의돌종"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

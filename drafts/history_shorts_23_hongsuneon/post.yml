@@ -12,6 +12,7 @@ format: shorts
 draft: true
 title: "기생 하나 구했더니\n*나라*가 살았다?"
 youtube_title: "기생을 구한 통역관이 나라를 구했다? | 홍순언과 석성 부인"
+related_video: "17편 대장금은 요리사가 아니었다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (실록 속 사람)
 video_name: "홍순언_석성부인_보은단"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

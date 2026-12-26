@@ -12,6 +12,7 @@ format: shorts
 draft: true
 title: "죽는 날 남긴 말\n*매화*에 물을 주어라"
 youtube_title: "죽는 날 남긴 말, 매화에 물을 주어라 | 한 선비와 기생"
+related_video: "34편 7일 밤낮을 걸어 연인에게 간 기생"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (선비와 기생)
 video_name: "퇴계이황_두향_매화에물을주어라"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

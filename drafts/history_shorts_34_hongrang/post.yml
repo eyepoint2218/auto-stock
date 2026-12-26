@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "*7일 밤낮*을 걸어\n연인에게 간 기생"
 youtube_title: "7일 밤낮을 걸어 연인에게 간 기생 | 홍랑과 최경창"
+related_video: "27편 3년 약속을 6년 기다린 여인"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (기다림과 사랑)
 video_name: "홍랑_최경창_칠일밤낮_묏버들"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

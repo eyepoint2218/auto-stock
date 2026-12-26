@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "다리에서 헤어진 부부\n*64년*의 기다림"
 youtube_title: "다리에서 헤어진 부부, 64년의 기다림 | 끝내 다시 만나지 못한 조선의 왕비"
+related_video: "49편 동생을 기다리다 섬을 탈출한 형"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (끝내 다시 만나지 못한 가족)
 video_name: "정순왕후_단종_다리에서헤어진부부64년의기다림"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 43편 곡 재사용 (잔잔한 곡)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

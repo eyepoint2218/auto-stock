@@ -12,6 +12,7 @@ format: shorts
 draft: true
 title: "뒤주 속 *8일*,\n아버지가 내린 벌"
 youtube_title: "아버지가 아들을 뒤주에 가둔 8일 | 영조실록 사도세자"
+related_video: "7편 왕의 지붕 위에 자객이 있었다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (사도세자의 아들 정조)
 video_name: "사도세자_임오화변_뒤주속8일"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (사도세자.m4a)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

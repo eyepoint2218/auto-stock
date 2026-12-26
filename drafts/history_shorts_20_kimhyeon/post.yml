@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "탑돌이에서 만난 그녀는\n*사람*이 아니었다"
 youtube_title: "탑돌이에서 만난 여인은 호랑이였다 | 삼국유사 김현감호"
+related_video: "18편 하룻밤 꿈에 40년을 산 스님"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (삼국유사 사랑, 탑과 절)
 video_name: "김현감호_흥륜사_호랑이처녀"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

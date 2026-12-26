@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "쌀 *10섬*에\n스스로 종이 된 딸"
 youtube_title: "쌀 10섬에 스스로 종이 된 딸 | 신라 효녀 지은"
+related_video: "29편 아이를 묻으려 땅을 팠더니 돌종이 나왔다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (효)
 video_name: "효녀지은_쌀열섬에종이된딸_진성왕"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "세종의 천재,\n*가마 하나*로 사라지다"
 youtube_title: "세종의 천재, 가마 하나로 사라지다 | 세종실록 장영실"
+related_video: "7편 왕의 지붕 위에 자객이 있었다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (실록 속 조선 궁궐)
 video_name: "장영실_안여사건_실록에서사라지다"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (장영실.m4a)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

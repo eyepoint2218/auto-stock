@@ -12,6 +12,7 @@ format: shorts
 draft: true
 title: "종에 *아이*를\n넣었다?"
 youtube_title: "에밀레종에 정말 아이를 넣었을까? | 성덕대왕신종의 진실"
+related_video: "14편 불면 적이 물러가는 신라의 피리"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (신라의 보물)
 video_name: "에밀레종_성덕대왕신종_전설"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

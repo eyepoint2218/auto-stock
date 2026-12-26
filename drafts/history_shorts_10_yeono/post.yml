@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "일본 왕이 된\n*신라 부부*"
 youtube_title: "바위 타고 일본 왕이 된 신라 부부 | 삼국유사 연오랑세오녀"
+related_video: "4편 아내 방에 귀신이, 남편은 춤을 췄다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (신라 부부)
 video_name: "연오랑세오녀_일본왕이된신라부부"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (연오랑.m4a)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "아내가 보낸\n*낡은 치마*에 쓴 편지"
 youtube_title: "아내가 보낸 낡은 치마에 쓴 편지 | 유배지의 아버지"
+related_video: "7편 왕의 지붕 위에 자객이 있었다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (정약용을 아낀 왕 정조)
 video_name: "정약용_하피첩_아내의치마"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

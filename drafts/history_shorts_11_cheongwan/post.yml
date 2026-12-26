@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "*말의 목*을 벤\n신라의 명장"
 youtube_title: "사랑했던 여인의 집 앞에서 말의 목을 벤 장군 | 김유신과 천관"
+related_video: "6편 사랑 때문에 북을 찢은 공주"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (사랑과 비극)
 video_name: "김유신_천관녀_말의목을베다"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (깁유신.m4a)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

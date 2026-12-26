@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "사랑 때문에\n*북*을 찢은 공주"
 youtube_title: "사랑 때문에 북을 찢은 공주 | 삼국사기 호동왕자와 낙랑공주"
+related_video: "1편 가짜 소문 하나로 공주와 결혼한 남자"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (공주와 사랑)
 video_name: "호동왕자_낙랑공주_스스로우는북"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (호동왕자낭랑공주.m4a, 182초)
 shots:

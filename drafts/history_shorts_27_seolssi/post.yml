@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "누더기 남자가 던진\n*거울 반쪽*"
 youtube_title: "3년 약속을 6년 기다린 여인 | 설씨녀와 가실, 깨진 거울의 약속"
+related_video: "16편 왕을 속이고 눈먼 남편을 찾아간 백제 여인"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (남편을 기다린 아내)
 video_name: "설씨녀와가실_깨진거울_6년약속"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

@@ -12,6 +12,7 @@ format: shorts
 draft: true
 title: "사람을 죽이고\n*유배* 간 코끼리"
 youtube_title: "사람을 죽이고 섬으로 유배 간 코끼리 | 태종실록"
+related_video: "9편 세종의 천재, 가마 하나로 사라지다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (세종 시대)
 video_name: "조선코끼리_장도유배_태종실록"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (코끼리.m4a)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

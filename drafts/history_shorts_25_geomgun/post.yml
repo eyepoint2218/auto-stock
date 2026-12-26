@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "훔친 곡식 안 받고\n*독*을 먹은 남자"
 youtube_title: "훔친 곡식을 거절하고 독을 먹은 남자 | 신라 사인 검군"
+related_video: "24편 죽은 왕의 아들이 귀신을 부렸다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (신라 사람)
 video_name: "검군_창예창_독이든음식"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

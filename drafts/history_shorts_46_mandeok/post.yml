@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "굶주린 섬을 살린\n*여인*의 소원"
 youtube_title: "전 재산으로 섬을 살린 여인의 소원 | 임금도 놀란 부탁"
+related_video: "33편 쌀 10섬에 스스로 종이 된 딸"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (남을 위해 나선 여인)
 video_name: "김만덕_정조_굶주린섬을살린여인의소원"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 40편(정약용) 곡 재사용, 잔잔하고 따뜻한 결
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

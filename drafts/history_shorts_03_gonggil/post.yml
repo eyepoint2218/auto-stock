@@ -9,6 +9,7 @@ draft: true
 title: "왕 앞에서 *농담 한마디*,\n곤장 맞은 광대"
 youtube_title: "왕 앞에서 농담 한마디, 곤장 맞은 광대 공길 | 연산군일기"
 bgm: bgm.mp3   # 사용자가 Suno 로 만든 곡 (Royal Banquet Silence)
+related_video: "2편 선덕여왕이 미리 맞힌 3가지"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (앞 편)
 video_name: "광대공길_연산군_왕의남자"   # 영상 파일 이름 (인물·내용)
 shots:
   - image: img/s01.jpg

@@ -12,6 +12,7 @@ format: shorts
 draft: true
 title: "하룻밤 꿈에\n*40년*을 살았다"
 youtube_title: "하룻밤 꿈에 40년을 산 스님 | 삼국유사 조신의 꿈"
+related_video: "11편 사랑했던 여인의 집 앞에서 말의 목을 벤 장군"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (이루지 못한 사랑)
 video_name: "조신의꿈_낙산사_삼국유사"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

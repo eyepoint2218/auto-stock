@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "왕자 *둘*을 빼내고\n혼자 남은 남자"
 youtube_title: "왕자 둘을 빼내고 혼자 남은 남자 | 신라 충신 박제상"
+related_video: "30편 항복하러 간 남자, 그릇 속엔 칼이 있었다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (왕을 위해 목숨을 건 신하)
 video_name: "박제상_왕자둘을구한충신_눌지왕"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

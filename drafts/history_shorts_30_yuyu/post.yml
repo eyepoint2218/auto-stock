@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "항복하러 간 남자,\n그릇 속엔 *칼*"
 youtube_title: "항복하러 간 남자, 그릇 속엔 칼이 있었다 | 고구려 왕을 살린 두 신하"
+related_video: "25편 훔친 곡식을 거절하고 독을 먹은 남자"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (목숨을 건 신하)
 video_name: "유유와밀우_그릇속의칼_동천왕"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

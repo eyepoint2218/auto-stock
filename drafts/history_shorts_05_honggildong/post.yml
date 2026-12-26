@@ -9,6 +9,7 @@ draft: true
 title: "*홍길동전*이\n숨긴 2가지"
 youtube_title: "홍길동전이 숨긴 2가지 | 실록 속 강도 홍길동, 허균은 정말 작가일까"
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡
+related_video: "3편 왕 앞에서 농담 한마디, 곤장 맞은 광대 공길"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (같은 연산군일기 시대)
 video_name: "홍길동_실록속강도_허균작자논쟁"   # 영상 파일 이름 (인물·내용)
 shots:
   - image: img/s01.jpg

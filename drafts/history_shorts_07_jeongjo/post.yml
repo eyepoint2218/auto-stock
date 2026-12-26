@@ -10,6 +10,7 @@ format: shorts
 draft: true
 title: "왕의 지붕 위에\n*자객*이 있었다"
 youtube_title: "왕의 지붕 위에 자객이 있었다 | 정조실록 정유역변"
+related_video: "5편 홍길동전이 숨긴 2가지"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (실록 속 사건)
 video_name: "정조_존현각자객_정유역변"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡 (정유역변.m4a, 148초)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

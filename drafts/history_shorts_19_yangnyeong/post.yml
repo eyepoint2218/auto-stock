@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "미친 척으로\n*왕위*를 양보했다?"
 youtube_title: "동생 세종에게 왕위를 양보한 형? | 양녕대군의 진실"
+related_video: "15편 청에서 돌아온 지 두 달 만에 죽은 세자"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (세자 이야기)
 video_name: "양녕대군_폐세자_세종"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)

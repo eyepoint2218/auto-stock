@@ -11,6 +11,7 @@ draft: true
 title: "*선덕여왕*이\n미리 맞힌 3가지"
 youtube_title: "선덕여왕이 미리 맞힌 3가지 | 삼국유사 지기삼사"
 bgm: bgm.m4a   # 사용자가 Suno 로 만든 곡
+related_video: "1편 가짜 소문 하나로 공주와 결혼한 남자"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (같은 삼국유사 왕실 이야기)
 video_name: "선덕여왕_지기삼사_세가지예언"   # 영상 파일 이름 (인물·내용)
 shots:
   - image: img/s01.jpg

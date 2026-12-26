@@ -11,6 +11,7 @@ format: shorts
 draft: true
 title: "대장금은\n*요리사*가 아니었다"
 youtube_title: "대장금은 요리사가 아니었다 | 중종실록 속 의녀 장금"
+related_video: "9편 세종의 천재, 가마 하나로 사라지다"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (실록 속 숨은 전문가)
 video_name: "대장금_중종실록_의녀"   # 영상 파일 이름 (인물·내용)
 bgm: bgm.m4a
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
