@@ -8,7 +8,7 @@
 publish_at: "2026-12-28 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false
 cover_style: photo
 cover_image: img/cover.jpg   # 맘스터치 공식 홍보 포스터(갓빠삭 치킨, 아시아경제 7/21 게재)에서 치킨 부분만 확대해 자름, 색감 보정 없음, 사람 없음
 cover_fit: contain   # 상자의 MOMS TOUCH 로고가 글자에 가리지 않게
