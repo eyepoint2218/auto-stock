@@ -12,7 +12,7 @@ draft: true
 title: "다리에서 헤어진 부부\n*64년*의 기다림"
 youtube_title: "다리에서 헤어진 부부, 64년의 기다림 | 끝내 다시 만나지 못한 조선의 왕비"
 video_name: "정순왕후_단종_다리에서헤어진부부64년의기다림"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 43편 곡 재사용 (잔잔한 곡)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -40,6 +40,7 @@ shots:
         say: "두 사람은 한 다리 위에서 헤어졌습니다. 남편은 마지막으로 이렇게 말했죠."
         bubble: "부디\n몸을 아끼시오"
         speaker: 젊은남성
+        bubble_pos: "0.64,0.06>0.40,0.234"
   - image: img/s06.jpg
     beats:
       - text: "그해 가을\n남편은 *목숨*을 잃었다"
@@ -62,6 +63,7 @@ shots:
         say: "남편이 잠든 먼 산골 쪽이었죠. 그녀는 이렇게 혼잣말했죠."
         bubble: "그곳은\n춥지 않으신지요…"
         speaker: 젊은여성
+        bubble_pos: "0.76,0.50>0.735,0.365"
   - image: img/s11.jpg
     beats:
       - text: "옷감을 물들여 팔며\n*끼니*를 이었다"
