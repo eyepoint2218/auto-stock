@@ -13,7 +13,7 @@ title: "조선판 *사랑과 영혼*\n남편 무덤 속 편지"   # 사용자 �
 youtube_title: "조선판 사랑과 영혼 | 400년 만에 열린 남편 무덤 속 아내의 편지"
 related_video: "50편 다리에서 헤어진 부부, 64년의 기다림"   # 쇼츠 등록 때 '관련 동영상'에 거는 지난 편 (먼저 떠난 남편을 그리워한 아내)
 video_name: "원이엄마_이응태_남편무덤에넣은머리카락신발"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 42편(퇴계와 두향) 곡 재사용, 사랑 이야기
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -45,6 +45,7 @@ shots:
         say: "남편은 늘, 아내에게 이렇게 말했죠."
         bubble: "둘이 머리 희어지도록\n살다가 함께 죽자"
         speaker: 젊은남성
+        bubble_pos: "0.58,0.06>0.38,0.352"
   - image: img/s07.jpg
     beats:
       - text: "그런데 어찌\n나를 두고 *먼저* 가십니까"
@@ -55,6 +56,7 @@ shots:
         say: "함께 누우면, 아내는 늘 남편에게 이렇게 말했죠."
         bubble: "남들도 정말\n우리 같을까요?"
         speaker: 젊은여성
+        bubble_pos: "0.40,0.06>0.383,0.37"
   - image: img/s09.jpg
     beats:
       - text: "배 속에는\n*아이*가 있었다"
