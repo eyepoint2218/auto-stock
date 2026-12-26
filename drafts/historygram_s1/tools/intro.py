@@ -2,6 +2,7 @@
 
 python tools/intro.py  → intro/intro.mp4
 python tools/intro.py --series 고려  → intro/intro_goryeo.mp4 (고려 특집 공통, "라디오 극장 · 고려 특집")
+python tools/intro.py --series 고려2 → intro/intro_goryeo2.mp4 (고려 특집 17~26편 몰아보기용, "고려 특집 · 두 번째 이야기")
  (1920×1080, 약 9초), intro/intro_frame.png (미리보기 한 장)
 
 구성: 먹색 한지 바탕이 밝아짐 → "역사그램" → 금색 "라디오 극장" → 금색 파형(음악·목소리에 맞춰 움직임)
@@ -33,6 +34,9 @@ VARIANTS = {
              dur=12.0, voice1_at=2.4, tag_at=4.5, voice2_at=4.9, start_at=8.1, voice3_at=8.3),
     "고려": dict(name="intro_goryeo", sub="라디오 극장 · 고려 특집", voice1="역사그램 라디오 극장, 고려 특집.",
                dur=13.0, voice1_at=2.4, tag_at=5.5, voice2_at=5.9, start_at=9.3, voice3_at=9.5),
+    "고려2": dict(name="intro_goryeo2", sub="고려 특집 · 두 번째 이야기",
+                voice1="역사그램 라디오 극장, 고려 특집 두 번째 이야기.",
+                dur=14.0, voice1_at=2.4, tag_at=6.5, voice2_at=6.9, start_at=10.3, voice3_at=10.5),
 }
 V = VARIANTS[""]
 VOICE2_TEXT = "틀어 두면 역사, 눈 감으면 극장."
