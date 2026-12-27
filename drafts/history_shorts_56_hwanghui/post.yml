@@ -12,7 +12,7 @@ title: "싸움 말리러 갔다가\n*셋 다* 옳다고 한 정승"
 youtube_title: "싸움 말리러 갔다가 셋 다 옳다고 한 정승 | 18년 영의정의 말버릇"
 related_video: "43편 고기 없으면 수저를 안 든 왕"   # 쇼츠 등록 때 '관련 동영상' (같은 세종 시대, 세종의 정승)
 video_name: "황희_셋다옳다고한정승_누렁소검정소"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 13편(코끼리) 곡 재사용, 밝고 익살스러움
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -32,6 +32,7 @@ shots:
         say: "정승은 고개를 끄덕이며, 이렇게 말했죠."
         bubble: "그래,\n네 말이 옳다"
         speaker: 노인
+        bubble_pos: "0.30,0.10>0.676,0.262"
   - image: img/s04.jpg
     beats:
       - text: "이번엔 다른 하인이\n*씩씩대며* 왔다"
@@ -42,6 +43,7 @@ shots:
         say: "정승은 이번에도, 똑같이 이렇게 말했죠."
         bubble: "네 말도\n옳다"
         speaker: 노인
+        bubble_pos: "0.28,0.14>0.72,0.227"
   - image: img/s06.jpg
     beats:
       - text: "지켜보던 부인은\n*기가 막혔다*"
@@ -52,12 +54,14 @@ shots:
         say: "그래서 부인이 따지듯, 이렇게 말했죠."
         bubble: "둘 다 옳으면\n어쩌란 말이오?"
         speaker: 왕비
+        bubble_pos: "0.70,0.08>0.394,0.223"
   - image: img/s08.jpg
     beats:
       - text: "정승은 허허\n*웃기만* 했다"
         say: "그러자 정승은 허허 웃으며, 이렇게 말했죠."
         bubble: "부인 말도\n옳소"
         speaker: 노인
+        bubble_pos: "0.60,0.50>0.79,0.295"
   - image: img/s09.jpg
     beats:
       - text: "싸움 말리러 갔다가\n*셋 다* 옳다고 한 셈"
@@ -80,6 +84,7 @@ shots:
         say: "농부는 일부러 가까이 다가와, 귀에 대고 이렇게 말했죠."
         bubble: "누렁소가\n낫소"
         speaker: 장군
+        bubble_pos: "0.25,0.50>0.384,0.27"
   - image: img/s14.jpg
     beats:
       - text: "짐승도 흉을 들으면\n*서운한* 법이라며"
