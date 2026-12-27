@@ -18,8 +18,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_image: img/cover.jpg   # Wikimedia Commons "투썸플레이스 레드벨벳, 블랙 아메리카노 1.jpg" (지니, CC BY-SA 2.0 kr), 사람 없음
-cover_focus: "1.0,0.5"   # 할인 대상인 음료(머그)가 잘 보이게 오른쪽으로
+cover_image: img/cover.jpg   # Wikimedia Commons "투썸플레이스 레드벨벳, 블랙 아메리카노 1.jpg" (지니, CC BY-SA 2.0 kr), 사람 없음. 머그 로고가 보이게 아래쪽만 자름, 색감 보정 없음
+cover_fit: contain   # 머그의 A TWOSOME PLACE 로고가 글자에 가리지 않게 (사용자 요청 12/28)
 theme: dark
 title: "SKT VIP 고객\n투썸 인기 음료\n40% 할인"
 items:
