@@ -61,7 +61,7 @@ shots:
         say: "그러자 정승은 허허 웃으며, 이렇게 말했죠."
         bubble: "부인 말도\n옳소"
         speaker: 노인
-        bubble_pos: "0.60,0.50>0.79,0.295"
+        bubble_pos: "0.50,0.09>0.77,0.30"
   - image: img/s09.jpg
     beats:
       - text: "싸움 말리러 갔다가\n*셋 다* 옳다고 한 셈"
@@ -84,7 +84,7 @@ shots:
         say: "농부는 일부러 가까이 다가와, 귀에 대고 이렇게 말했죠."
         bubble: "누렁소가\n낫소"
         speaker: 장군
-        bubble_pos: "0.25,0.50>0.384,0.27"
+        bubble_pos: "0.16,0.42>0.37,0.275"
   - image: img/s14.jpg
     beats:
       - text: "짐승도 흉을 들으면\n*서운한* 법이라며"
