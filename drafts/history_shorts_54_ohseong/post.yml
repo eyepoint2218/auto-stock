@@ -41,23 +41,23 @@ shots:
     beats:
       - text: "대감 방문에\n*주먹*을 푹 찔러 넣고"
         say: "소년은 대감이 있는 방문에 주먹을 푹 찔러 넣고, 이렇게 말했죠."
-        bubble: "대감님, 이 주먹은\n누구 주먹입니까?"
+        bubble: "이 주먹,\n누구 겁니까?"
         speaker: 젊은남성
-        bubble_pos: "0.72,0.06>0.433,0.242"
+        bubble_pos: "0.60,0.10>0.433,0.242"
   - image: img/s07.jpg
     beats:
       - text: "깜짝 놀란 대감이\n*대답*했다"
         say: "깜짝 놀란 대감은, 이렇게 말했죠."
-        bubble: "그야 네 주먹이지"
+        bubble: "네 주먹이지"
         speaker: 노인
-        bubble_pos: "0.36,0.20>0.80,0.346"
+        bubble_pos: "0.42,0.36>0.80,0.346"
   - image: img/s08.jpg
     beats:
       - text: "소년이 다시\n*따져* 물었다"
         say: "그러자 소년이 다시, 이렇게 말했죠."
-        bubble: "그럼 저희 감나무 감은\n누구 감입니까?"
+        bubble: "그럼 저 감은\n누구 겁니까?"
         speaker: 젊은남성
-        bubble_pos: "0.55,0.08>0.789,0.313"
+        bubble_pos: "0.62,0.13>0.789,0.313"
   - image: img/s09.jpg
     beats:
       - text: "대감은 그만\n*껄껄* 웃고 말았다"
