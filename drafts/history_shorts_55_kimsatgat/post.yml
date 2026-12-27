@@ -12,7 +12,7 @@ title: "장원을 하고도 평생\n*하늘*을 못 본 남자"
 youtube_title: "장원을 하고도 평생 하늘을 못 본 남자 | 시험지에 꾸짖은 사람의 정체"
 related_video: "53편 아내의 부고는 27일 뒤에 왔다"   # 쇼츠 등록 때 '관련 동영상' (같은 19세기 조선, 집을 떠나 떠돈 선비)
 video_name: "김삿갓_김병연_장원을하고도평생하늘을못본남자"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 50편(정순왕후) 곡 재사용, 쓸쓸한 슬픔
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -56,6 +56,7 @@ shots:
         say: "그는 붓을 들어 원님을 매섭게 꾸짖으며, 이렇게 말했죠."
         bubble: "만 번 죽어도\n모자란 죄!"
         speaker: 젊은남성
+        bubble_pos: "0.20,0.34>0.61,0.385"
   - image: img/s10.jpg
     beats:
       - text: "그 글로 그는\n*장원*을 차지했다"
@@ -70,6 +71,7 @@ shots:
         say: "어머니는 눈물을 흘리며, 이렇게 말했죠."
         bubble: "그분이\n네 할아버지다"
         speaker: 젊은여성
+        bubble_pos: "0.68,0.10>0.435,0.36"
   - image: img/s13.jpg
     beats:
       - text: "그가 꾸짖은 사람은\n바로 *할아버지*였다"
