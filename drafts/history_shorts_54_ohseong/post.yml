@@ -11,7 +11,7 @@ title: "옆집 대감에게 대든 소년\n그 집 *사위*가 됐다"
 youtube_title: "옆집 대감에게 대든 소년, 그 집 사위가 됐다 | 감나무 하나로 시작된 반전"
 related_video: "23편 기생을 구한 통역관이 나라를 구했다?"   # 쇼츠 등록 때 '관련 동영상' (같은 선조·임진왜란 시대, 명 원병)
 video_name: "이항복_오성과한음_옆집대감에게대든소년그집사위가됐다"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 13편(코끼리) 곡 재사용, 익살스러운 분위기
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -43,18 +43,21 @@ shots:
         say: "소년은 대감이 있는 방문에 주먹을 푹 찔러 넣고, 이렇게 말했죠."
         bubble: "대감님, 이 주먹은\n누구 주먹입니까?"
         speaker: 젊은남성
+        bubble_pos: "0.72,0.06>0.433,0.242"
   - image: img/s07.jpg
     beats:
       - text: "깜짝 놀란 대감이\n*대답*했다"
         say: "깜짝 놀란 대감은, 이렇게 말했죠."
         bubble: "그야 네 주먹이지"
         speaker: 노인
+        bubble_pos: "0.36,0.20>0.80,0.346"
   - image: img/s08.jpg
     beats:
       - text: "소년이 다시\n*따져* 물었다"
         say: "그러자 소년이 다시, 이렇게 말했죠."
         bubble: "그럼 저희 감나무 감은\n누구 감입니까?"
         speaker: 젊은남성
+        bubble_pos: "0.55,0.08>0.789,0.313"
   - image: img/s09.jpg
     beats:
       - text: "대감은 그만\n*껄껄* 웃고 말았다"
