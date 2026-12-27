@@ -18,7 +18,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: "https://commons.wikimedia.org/wiki/File:투썸플레이스_청원오창호수공원점_1.jpg"
+cover_url: "https://www.foodbank.co.kr/news/articleView.html?idxno=66791"
+cover_candidates: true
 theme: dark
 title: "SKT VIP 고객\n투썸 인기 음료\n40% 할인"
 items:
