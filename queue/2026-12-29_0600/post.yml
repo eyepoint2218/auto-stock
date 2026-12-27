@@ -11,15 +11,14 @@
 #     투썸: 해피아워 매직바코드 제시, 아메리카노·카페라떼·자몽톡 허니 블랙티·윈터 뱅쇼·솔티드 카라멜 라떼
 # 미확인(카드에 쓰지 않음): 시작일(카드엔 "지금~12/31"), 이용 횟수(1일 1회·월 5회는 할인 정보 사이트뿐), 제외 매장,
 #   쉐이크쉑·백미당 대상 메뉴 이름, 다른 할인과 중복 여부, 투썸 외 브랜드의 바코드 방식
-#   (표지 사진의 케이크는 투썸 할인 대상 아님, 음료만 할인)
 # 이미 시작한 혜택 — 승인 시 즉시 업로드 대상
 publish_at: "2026-12-29 06:00"
 format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: "https://www.foodbank.co.kr/news/articleView.html?idxno=66791"
-cover_candidates: true
+cover_image: img/cover.jpg   # 투썸 2.0 강남 매장 외관 (식품외식경제 2025-09 게재, foodbank.co.kr idxno=66791), 원본 그대로. 사용자 요청(매장 사진·로고) 12/28
+cover_fit: contain   # TWOSOME 간판이 글자에 가리지 않게 사진 전체 표시
 theme: dark
 title: "SKT VIP 고객\n투썸 인기 음료\n40% 할인"
 items:

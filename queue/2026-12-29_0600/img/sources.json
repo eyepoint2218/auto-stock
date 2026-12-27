@@ -1,22 +1,9 @@
 {
   "by_title": {},
-  "cover_candidates": {
-    "page_url": "https://www.foodbank.co.kr/news/articleView.html?idxno=66791",
-    "files": [
-      {
-        "image": "img/cand_01.jpg",
-        "src": "https://www.foodbank.co.kr/news/photo/202509/66791_27139_3656.jpg"
-      },
-      {
-        "image": "img/cand_02.jpg",
-        "src": "https://www.foodbank.co.kr/news/photo/202509/66791_27140_3749.jpg"
-      }
-    ]
-  },
   "cover": {
     "key": "https://www.foodbank.co.kr/news/articleView.html?idxno=66791",
     "page_url": "https://www.foodbank.co.kr/news/articleView.html?idxno=66791",
-    "image": "img/cover_web.jpg",
-    "src": "http://www.foodbank.co.kr/news/thumbnail/202509/66791_27139_3656_v150.jpg"
+    "image": "img/cover.jpg",
+    "src": "https://www.foodbank.co.kr/news/photo/202509/66791_27139_3656.jpg"
   }
 }
