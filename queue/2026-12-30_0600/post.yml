@@ -1,0 +1,39 @@
+# 혜택알람: 문화가 있는 날 영화 관람료 할인, 성인 1만원·청소년 8천원 (2026-12-30 수요일 오후 5~9시, CGV·롯데시네마·메가박스)
+# 확인 2026-12-29 (KST) — 출처 (이 세션에서 본문 열람 차단, 검색 결과로 확인):
+#   문체부 누리집 영상 보도 https://www.mcst.go.kr/site/s_notice/tv/tvView.jsp?pSeq=2633
+#   경기일보 https://www.kyeonggi.com/article/20260401580370
+#   경향신문 https://www.khan.co.kr/article/202604011543001
+#   MBC https://imnews.imbc.com/news/2026/econo/article/6811922_36932.html
+#     "5월부터 매월 둘째·마지막 수요일 오후 5~9시, 롯데시네마·CGV·메가박스, 성인 1만원·청소년 8천원"
+#   12월 할인일 9일·30일 안내(블로그) https://www.ambitstock.com/culture-day-december-theater-discount-events-2026/
+#     2026-12-30 은 12월 마지막 수요일 (달력으로 확인)
+# 미확인(카드에 쓰지 않음): 12월 30일자 극장 공지 원문, 상영 시작 시각 기준 여부, 특별관 제외 범위,
+#   통신사·정부 할인권 중복 여부, 제외 지점·영화
+publish_at: "2026-12-30 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://www.khan.co.kr/article/202604011543001
+cover_candidates: true
+theme: dark
+title: "문화가 있는 날\n영화 1만원\n12/30 하루"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      12/30 하루, 오후 5~9시 영화 고르기
+      CGV·롯데시네마·메가박스에서 예매
+      성인 1만원, 청소년 8천원에 관람
+caption: |
+  문화가 있는 날 영화 할인, 성인 1만원·청소년 8천원 (12월 30일)
+
+  기간: 2026년 12월 30일 수요일 하루, 오후 5시~9시
+  대상: CGV, 롯데시네마, 메가박스 관람객
+  혜택: 영화 관람료 성인 1만원, 청소년 8천원
+  방법: 할인 시간대 영화를 골라 예매 (결제 전 할인 가격 확인)
+
+  상영관과 영화에 따라 할인이 다를 수 있으니 세부 조건은 각 영화관 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [문화가있는날, 영화할인, CGV, 메가박스]
