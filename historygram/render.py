@@ -143,7 +143,7 @@ def slide1(ep: dict) -> Image.Image:
     img = draw_block(img, [(l, size, BLACK_F) for l in lines], y, shadow=False, leading=1.4)
     if cfg.get("note"):
         corner_note(img, cfg["note"])
-    text = ep["badge"] if "badge" in ep else exam_badge()
+    text = ep["badge"] if "badge" in ep else exam_badge(ep.get("post_date"))   # post_date: 올릴 날(없으면 오늘)
     if text:
         badge(img, text, 150 + TOP_PAD)
     stamp(img)
