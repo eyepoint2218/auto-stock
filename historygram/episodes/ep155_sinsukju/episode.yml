@@ -1,5 +1,5 @@
 ep: 155
-status: draft
+status: done
 hook_type: 반전
 mood: 평온
 
@@ -30,6 +30,7 @@ slides:
     lines: ["1471년 일본에서 본 것을", "[해동제국기]에", "담아 남겼죠."]
     note: 재구성 연출
     crop: 0
+    shade: 205
   5:
     name: 신숙주
     years: "1417~1475"
