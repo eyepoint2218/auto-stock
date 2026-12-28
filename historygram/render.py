@@ -63,10 +63,11 @@ def cover(img: Image.Image, anchor: float) -> Image.Image:
     return img.crop((l, t, l + W, t + H)).convert("RGB")
 
 
-def shade(img: Image.Image, pos: str, strength: int) -> Image.Image:
+def shade(img: Image.Image, pos: str, strength: int, start: float = .5) -> Image.Image:
+    """start: 아래 그림자가 시작되는 높이(비율). 밝은 그림은 .3 쯤으로 올려 첫 줄도 어둡게."""
     g = Image.new("L", (1, H))
     for y in range(H):
-        r = (y - H * .5) / (H * .5) if pos == "bottom" else (H * .42 - y) / (H * .42)
+        r = (y - H * start) / (H * (1 - start)) if pos == "bottom" else (H * .42 - y) / (H * .42)
         g.putpixel((0, y), int(strength * max(0., min(1., r)) ** 1.2))
     return Image.composite(Image.new("RGB", (W, H)), img, g.resize((W, H)))
 
@@ -194,7 +195,7 @@ def slide_art(ep: dict, folder: Path, no) -> tuple[Image.Image, bool]:
     cfg = {**DEFAULTS.get(no, DEFAULTS[2]), **ep["slides"][no]}
     has_art = art is not None
     img = cover(Image.open(art), cfg["crop"]) if has_art else placeholder(stem)
-    img = shade(img, cfg["pos"], cfg["shade"])
+    img = shade(img, cfg["pos"], cfg["shade"], cfg.get("shade_from", .5))
     return img, has_art
 
 
