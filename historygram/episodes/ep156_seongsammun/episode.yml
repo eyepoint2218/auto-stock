@@ -1,5 +1,5 @@
 ep: 156
-status: draft
+status: done
 hook_type: 대사
 mood: 비장
 post_date: 2026-12-29
@@ -12,6 +12,7 @@ slides:
     lines: ["이 시조를 남긴", "[신하]는", "누구였을까요?"]
     note: 재구성 연출
     crop: 0
+    shade: 205
   3:
     lines: ["1438년 [과거]에 급제해", "집현전에서", "일했어요."]
     note: 재구성 연출
@@ -31,6 +32,7 @@ slides:
     lines: ["처형된 지 235년 뒤", "[명예]를", "되찾았죠."]
     note: 재구성 연출
     crop: 0
+    shade: 205
   5:
     name: 성삼문
     years: "1418~1456"
