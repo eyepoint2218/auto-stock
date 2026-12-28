@@ -44,6 +44,11 @@ def caption_of(ep: dict) -> str:
     kw = f"\n\n{kw}" if kw else ""
     exam = ep.get("exam_keywords")
     exam = f"\n\n[시험에 나오는 키워드] {' · '.join(exam)}" if exam else ""
+    q = ep.get("exam_quiz")
+    if q:                                           # 7장 한능검 문제의 정답과 풀이
+        exam += f"\n\n[7장 정답] {R.NUMS[q['answer'] - 1]} {q['choices'][q['answer'] - 1]}"
+        if q.get("explain"):
+            exam += f" {q['explain'].strip()}"
     return f"{ep['caption'].strip()}{exam}\n\n{intro}{kw}\n\n{tags}\n"
 
 
@@ -73,6 +78,14 @@ def check(ep: dict) -> list[str]:
         warn.append(f"게시글 첫 줄이 {len(first)}자 (더 보기 전에 보이는 125자 안에 후킹을 끝내기)")
     if not ep.get("sources"):
         warn.append("sources(사료·출처) 비어 있음")
+    q = ep.get("exam_quiz")
+    if q:
+        if not 4 <= len(q.get("choices", [])) <= 5:
+            warn.append("exam_quiz 보기는 4~5개")
+        elif not 1 <= int(q.get("answer", 0)) <= len(q["choices"]):
+            warn.append("exam_quiz answer 가 보기 번호 밖")
+        if any(name in c for c in q.get("choices", []) + q.get("question", [])):
+            warn.append("7장 문제에 인물 이름이 들어감")
     if not ep.get("staging"):
         warn.append("staging(사실과 연출 구분) 비어 있음")
     for no in text_keys:
@@ -185,7 +198,8 @@ def main(argv: list[str]) -> None:
             else:
                 music, start = shorts.pick_music(ep, arg)  # episode.yml 의 mood(또는 '슬픔' 같은 분위기 이름)로 자동 선택
             print(f"배경음악: {music.name} ({start:g}초부터)")
-            print(shorts.build(folder, music=music, start=start))
+            hold = {len(R.story_keys(ep)) + 2: 6.0} if ep.get("exam_quiz") else {}   # 문제 장은 6초
+            print(shorts.build(folder, music=music, start=start, hold=hold))
             from historygram import credits
             if not credits._conf().get("dub_video", True):   # 2026-12-21부터 더빙 끔(typecast.yml dub_video)
                 print("더빙 영상은 만들지 않음 (typecast.yml dub_video: false)")

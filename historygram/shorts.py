@@ -79,7 +79,9 @@ def images(ep: dict, folder: Path, caption: str) -> list[Path]:
     return saved
 
 
-def build(folder: Path, sec: float = 3.0, music: Path = BGM, start: float = 0) -> Path:
+def build(folder: Path, sec: float = 3.0, music: Path = BGM, start: float = 0, hold: dict | None = None) -> Path:
+    """hold: {장 번호(1부터): 초} 특정 장만 더 오래 보여 줌 (예: 한능검 문제 장 6초)."""
+    hold = hold or {}
     out = folder / "out_shorts"
     slides = sorted(p for p in out.glob("[0-9][0-9].png"))
     tmp = out / "shorts_tmp"
@@ -89,13 +91,15 @@ def build(folder: Path, sec: float = 3.0, music: Path = BGM, start: float = 0) -
     n = len(slides)
     fade = 0.3
     inputs, filters = [], []
+    secs = [hold.get(i + 1, sec) for i in range(n)]
     for i in range(n):
-        inputs += ["-loop", "1", "-t", f"{sec}", "-framerate", str(FPS), "-i", str(tmp / f"f{i + 1:02d}.png")]
-        z = f"zoompan=z='min(1+0.03*on/{int(sec * FPS)},1.03)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
+        d = secs[i]
+        inputs += ["-loop", "1", "-t", f"{d}", "-framerate", str(FPS), "-i", str(tmp / f"f{i + 1:02d}.png")]
+        z = f"zoompan=z='min(1+0.03*on/{int(d * FPS)},1.03)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
         filters.append(f"[{i}:v]{z},setsar=1[v{i}]")
     chain, last = [], "v0"
     for i in range(1, n):
-        off = round(i * (sec - fade), 3)
+        off = round(sum(secs[:i]) - i * fade, 3)
         chain.append(f"[{last}][v{i}]xfade=transition=fade:duration={fade}:offset={off}[x{i}]")
         last = f"x{i}"
     fc = ";".join(filters + chain) + f";[{last}]format=yuv420p[out]"

@@ -227,14 +227,48 @@ def slide5(ep: dict, folder: Path) -> tuple[Image.Image, bool]:
     img = draw_block(img, rows, top)
     if ep.get("reveal_badge"):  # 인물 공개 장 이름 위 배지 (예: 삼국지)
         badge(img, ep["reveal_badge"], top - 104)
+    elif ep.get("exam_quiz"):     # 7장 한능검 문제의 정답
+        badge(img, f"정답 {NUMS[ep['exam_quiz']['answer'] - 1]}", top - 104)
     if cfg.get("note", "상상화"):
         corner_note(img, cfg.get("note", "상상화"))
     stamp(img)
     return img, has_art
 
 
+NUMS = "①②③④⑤"
+
+
+def slide_exam_quiz(ep: dict) -> Image.Image:
+    """한능검 문제 모양 퀴즈 카드(2026-12-28부터): 위 배지 + 발문 + 보기 ①~⑤ (정답은 8장 배지·게시글)."""
+    q = ep["exam_quiz"]
+    img = Image.new("RGB", (W, H), (0, 0, 0))
+    badge(img, q.get("label", "한능검 기출 유형"), 130 + TOP_PAD)
+    qs = fit_size(q["question"], BLACK_F, 64)
+    rows = [(l, qs, BLACK_F) for l in q["question"]]
+    d = ImageDraw.Draw(img)
+    cf = font(BOLD_F, fit_size([f"① {c}" for c in q["choices"]], BOLD_F, 50, 36))
+    ca, cd = cf.getmetrics()
+    ch = int((ca + cd) * 1.75)
+    total = block_height(rows) + 50 + ch * len(q["choices"])
+    y = max(260 + TOP_PAD, (H - total) / 2 + 20)
+    img = draw_block(img, rows, y, shadow=False)
+    d = ImageDraw.Draw(img)
+    y += block_height(rows) + 50
+    x = SIDE + 10
+    box = (SIDE - 20, y - 30, W - SIDE + 20, y + ch * len(q["choices"]) + 10)
+    d.rounded_rectangle(box, radius=28, outline=(90, 90, 90), width=3)
+    for i, c in enumerate(q["choices"]):
+        d.text((x, y), f"{NUMS[i]} {c}", font=cf, fill=WHITE)
+        y += ch
+    d.text((W / 2, box[3] + 60), "정답은 다음 장에서", font=font(BOLD_F, 34), fill=GRAY, anchor="mm")
+    stamp(img)
+    return img
+
+
 def slide_quiz(ep: dict) -> Image.Image:
     """인물 공개 직전 퀴즈 카드: 검은 배경에 아주 큰 글자 'O는 / [누구]일까?'."""
+    if ep.get("exam_quiz"):
+        return slide_exam_quiz(ep)
     intro = ep["slides"][5].get("intro", "그의 이름은")
     lines = ep.get("quiz") or [f"{'그녀' if '그녀' in intro else '그'}는", "[누구]일까요?"]
     size = fit_size(lines, BLACK_F, 240)
