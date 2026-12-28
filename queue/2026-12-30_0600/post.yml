@@ -14,8 +14,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.khan.co.kr/article/202604011543001
-cover_candidates: true
+cover_url: "https://commons.wikimedia.org/wiki/File:CGV_영화관_티케팅_2025.jpg"
 theme: dark
 title: "문화가 있는 날\n영화 1만원\n12/30 하루"
 items:
