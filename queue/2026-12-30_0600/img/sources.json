@@ -1,0 +1,34 @@
+{
+  "by_title": {},
+  "cover_candidates": {
+    "page_url": "https://www.khan.co.kr/article/202604011543001",
+    "files": [
+      {
+        "image": "img/cand_01.jpeg",
+        "src": "https://img.khan.co.kr/news/2026/04/01/news-p.v1.20260306.566865d003be4f83868f729246cc977d_P1.jpeg"
+      },
+      {
+        "image": "img/cand_03.png",
+        "src": "https://img.khan.co.kr/newsletter/c/300x200/228606/2026/3775790/20261228083126_3167.png"
+      },
+      {
+        "image": "img/cand_04.jpg",
+        "src": "https://img.khan.co.kr/news/2026/12/28/news-p.v1.20261228.0184a3428d02475883c87abc01e67d2a_P1.jpg"
+      },
+      {
+        "image": "img/cand_05.jpg",
+        "src": "https://img.khan.co.kr/news/2026/12/28/news-p.v1.20261228.caba45ca9cf7466eb579b80b0ae9b12b_P1.jpg"
+      },
+      {
+        "image": "img/cand_06.jpg",
+        "src": "https://img.khan.co.kr/ranking/khan/mobile/MAInteractive/1268_1797987868_e8BORCiXIu4FW7Uu.jpg"
+      }
+    ]
+  },
+  "cover": {
+    "key": "https://www.khan.co.kr/article/202604011543001",
+    "page_url": "https://www.khan.co.kr/article/202604011543001",
+    "image": "img/cover_web.jpeg",
+    "src": "https://img.khan.co.kr/news/2026/04/01/news-p.v1.20260306.566865d003be4f83868f729246cc977d_P1.jpeg"
+  }
+}
