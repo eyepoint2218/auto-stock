@@ -1,35 +1,9 @@
 {
   "by_title": {},
-  "cover_candidates": {
-    "page_url": "https://www.khan.co.kr/article/202604011543001",
-    "files": [
-      {
-        "image": "img/cand_01.jpeg",
-        "src": "https://img.khan.co.kr/news/2026/04/01/news-p.v1.20260306.566865d003be4f83868f729246cc977d_P1.jpeg"
-      },
-      {
-        "image": "img/cand_03.png",
-        "src": "https://img.khan.co.kr/newsletter/c/300x200/228606/2026/3775790/20261228083126_3167.png"
-      },
-      {
-        "image": "img/cand_04.jpg",
-        "src": "https://img.khan.co.kr/news/2026/12/28/news-p.v1.20261228.0184a3428d02475883c87abc01e67d2a_P1.jpg"
-      },
-      {
-        "image": "img/cand_05.jpg",
-        "src": "https://img.khan.co.kr/news/2026/12/28/news-p.v1.20261228.caba45ca9cf7466eb579b80b0ae9b12b_P1.jpg"
-      },
-      {
-        "image": "img/cand_06.jpg",
-        "src": "https://img.khan.co.kr/ranking/khan/mobile/MAInteractive/1268_1797987868_e8BORCiXIu4FW7Uu.jpg"
-      }
-    ]
-  },
   "cover": {
-    "key": "https://commons.wikimedia.org/wiki/File:CGV_매점(팝콘,_셀프코너)_2025.jpg",
-    "page_url": "https://commons.wikimedia.org/wiki/File:CGV_매점(팝콘,_셀프코너)_2025.jpg",
-    "credit": "사진 출처 · Narubaru7 · CC BY 4.0 · Wikimedia Commons",
-    "image": "img/cover_web.jpg",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/CGV_%EB%A7%A4%EC%A0%90%28%ED%8C%9D%EC%BD%98%2C_%EC%85%80%ED%94%84%EC%BD%94%EB%84%88%29_2025.jpg/1280px-CGV_%EB%A7%A4%EC%A0%90%28%ED%8C%9D%EC%BD%98%2C_%EC%85%80%ED%94%84%EC%BD%94%EB%84%88%29_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "key": "manual",
+    "image": "img/cover.jpg",
+    "page_url": "https://cjnews.cj.net/cgv%ec%97%ac%ec%9d%98%eb%8f%84-%ea%b0%9c%ea%b4%80-%ed%9b%84-%ec%b2%ab-%eb%a6%ac%eb%89%b4%ec%96%bc31%ec%9d%bc-%ec%83%88%eb%a1%ad%ea%b2%8c-%eb%ac%b8-%ec%97%b0%eb%8b%a4/",
+    "src": "https://img.cjnews.cj.net/wp-content/uploads/2026/07/01.-CGV%EC%97%AC%EC%9D%98%EB%8F%84-%EC%A0%84%EA%B2%BD-%EC%82%AC%EC%A7%84-e1785464040573.jpg"
   }
 }

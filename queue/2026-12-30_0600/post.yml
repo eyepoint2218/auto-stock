@@ -14,7 +14,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: "https://commons.wikimedia.org/wiki/File:CGV_Cheongdam_Cine_City_2012.JPG"
+cover_image: img/cover.jpg   # CGV여의도 전경, CJ 뉴스룸 공식 사진 (사람 없음, 원본 그대로, drafts/deal_tday_cgv_1118 와 같은 사진)
+cover_focus: "0.3,0.5"
 theme: dark
 title: "문화가 있는 날\n영화 1만원\n12/30 하루"
 items:
