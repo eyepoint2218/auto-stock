@@ -12,7 +12,7 @@ title: "싸움 말리러 갔다가\n*셋 다* 옳다고 한 정승"
 youtube_title: "싸움 말리러 갔다가 셋 다 옳다고 한 정승 | 18년 영의정의 말버릇"
 related_video: "43편 고기 없으면 수저를 안 든 왕"   # 쇼츠 등록 때 '관련 동영상' (같은 세종 시대, 세종의 정승)
 video_name: "황희_셋다옳다고한정승_누렁소검정소"   # 영상 파일 이름 (인물·내용)
-bgm: bgm.m4a   # 13편(코끼리) 곡 재사용, 밝고 익살스러움
+bgm: bgm.m4a   # 19편(양녕대군) 곡 재사용, 조선 전기·익살스럽고 따뜻함 (13편 곡은 사용자 요청으로 교체)
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
