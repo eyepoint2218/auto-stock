@@ -143,10 +143,30 @@ def slide1(ep: dict) -> Image.Image:
     img = draw_block(img, [(l, size, BLACK_F) for l in lines], y, shadow=False, leading=1.4)
     if cfg.get("note"):
         corner_note(img, cfg["note"])
-    if ep.get("badge"):
-        badge(img, ep["badge"], 150 + TOP_PAD)
+    text = ep["badge"] if "badge" in ep else exam_badge()
+    if text:
+        badge(img, text, 150 + TOP_PAD)
     stamp(img)
     return img
+
+
+def exam_badge(today=None) -> str:
+    """한능검 카운트다운 배지 글자 (historygram/exam.yml). 예: '한능검 D-47', '한능검 D-32 · 접수 중'."""
+    import datetime as dt
+    import yaml
+    conf = PKG / "exam.yml"
+    if not conf.exists():
+        return ""
+    c = yaml.safe_load(conf.read_text(encoding="utf-8"))
+    today = today or dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()   # 한국 시간
+    n = (c["exam"] - today).days
+    if n < 0:
+        return ""
+    text = f"{c['name']} " + ("D-DAY" if n == 0 else f"D-{n}")
+    a, b = c.get("apply") or (None, None)
+    if a and a <= today <= b:
+        text += " · 접수 중"
+    return text
 
 
 def badge(img: Image.Image, text: str, y0: float = 150) -> None:
