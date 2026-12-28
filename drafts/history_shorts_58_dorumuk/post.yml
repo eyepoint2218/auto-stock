@@ -13,7 +13,7 @@ title: "왕이 이름을 바꿨다가\n*도로* 물린 생선"
 youtube_title: "왕이 이름을 바꿨다가 도로 물린 생선 | 말짱 도루묵의 뒷이야기"
 related_video: "5편 홍길동전이 숨긴 2가지"   # 쇼츠 등록 때 '관련 동영상' (같은 인물 허균)
 video_name: "도루묵_허균_왕이이름을바꿨다가도로물린생선"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 24편(비형랑) 곡 재사용, 장난스럽고 신비로운 민담
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -37,18 +37,21 @@ shots:
         say: "허기진 왕은 한 입 먹고 감탄하며, 이렇게 물었죠."
         bubble: "이 생선\n이름이 뭐냐?"
         speaker: 왕
+        bubble_pos: "0.72,0.48>0.537,0.271"
   - image: img/s05.jpg
     beats:
       - text: "생선 이름은\n*묵*이었다"
         say: "백성은 머리를 조아리며, 이렇게 말했죠."
         bubble: "묵이라\n하옵니다"
         speaker: 노인
+        bubble_pos: "0.28,0.44>0.555,0.277"
   - image: img/s06.jpg
     beats:
       - text: "왕은 이름을\n*은어*로 바꿔 줬다"
         say: "왕은 은빛이 도는 그 생선에 새 이름을 내리며, 이렇게 말했죠."
         bubble: "이제부터\n은어라 하라"
         speaker: 왕
+        bubble_pos: "0.72,0.48>0.411,0.23"
   - image: img/s07.jpg
     beats:
       - text: "전쟁이 끝나고\n왕은 *궁*으로 돌아왔다"
@@ -67,6 +70,7 @@ shots:
         say: "실망한 왕은 젓가락을 내려놓으며, 이렇게 말했죠."
         bubble: "도로\n묵이라 하라!"
         speaker: 왕
+        bubble_pos: "0.20,0.62>0.435,0.328"
   - image: img/s11.jpg
     beats:
       - text: "그래서 이름이\n*도루묵*이 됐다"
