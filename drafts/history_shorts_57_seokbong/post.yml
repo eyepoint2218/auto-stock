@@ -13,7 +13,7 @@ title: "공부하다 돌아온 아들을\n*내쫓은* 어머니"
 youtube_title: "공부하다 돌아온 아들을 내쫓은 어머니 | 다들 아는 떡 이야기, 그 뒷이야기"
 related_video: "54편 옆집 대감에게 대든 소년, 그 집 사위가 됐다"   # 쇼츠 등록 때 '관련 동영상' (같은 선조 때 사람, 어린 시절 이야기)
 video_name: "한석봉_떡써는어머니_공부하다돌아온아들을내쫓은어머니"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 23편(홍순언) 곡 재사용, 조선·명나라 사신길, 따뜻하고 벅참
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -37,6 +37,7 @@ shots:
         say: "떡을 썰던 어머니는 등잔불을 끄며, 이렇게 말했죠."
         bubble: "불 끄고\n겨뤄 보자"
         speaker: 젊은여성
+        bubble_pos: "0.60,0.44>0.444,0.256"
   - image: img/s05.jpg
     beats:
       - text: "불을 켜니 떡은 *가지런*했고\n글씨는 엉망이었다"
@@ -47,6 +48,7 @@ shots:
         say: "어머니는 그 밤에 아들을 내쫓으며, 이렇게 말했다고 전하죠."
         bubble: "당장\n돌아가거라"
         speaker: 젊은여성
+        bubble_pos: "0.50,0.36>0.277,0.206"
   - image: img/s07.jpg
     beats:
       - text: "여기까지는\n*다들* 아는 이야기"
@@ -69,6 +71,7 @@ shots:
         say: "그 글씨를 본 명나라의 이름난 문인들은, 깜짝 놀라 이렇게 말했죠."
         bubble: "조선에\n이런 글씨가!"
         speaker: 노인
+        bubble_pos: "0.28,0.58>0.528,0.345"
   - image: img/s12.jpg
     beats:
       - text: "성난 사자가\n*바위*를 할퀴는 듯하다"
@@ -83,6 +86,7 @@ shots:
         say: "그리고 왕은 그에게 고을 하나를 맡기며, 이렇게 말했다고 전하죠."
         bubble: "글씨에만\n힘쓰거라"
         speaker: 왕
+        bubble_pos: "0.22,0.50>0.315,0.257"
   - image: img/s15.jpg
     beats:
       - text: "불 꺼진 방에서 엉망이던\n바로 그 *글씨*였다"
