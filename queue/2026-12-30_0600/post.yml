@@ -12,7 +12,7 @@
 publish_at: "2026-12-30 06:00"
 format: carousel
 channel: deals
-draft: true
+draft: false   # 12/29 사용자 승인(유튜브·인스타 업로드), 시작일이 게시일이라 06:00 자동 업로드
 cover_style: photo
 cover_image: img/cover.jpg   # CGV여의도 전경, CJ 뉴스룸 공식 사진 (사람 없음, 원본 그대로, drafts/deal_tday_cgv_1118 와 같은 사진)
 cover_focus: "0.3,0.5"

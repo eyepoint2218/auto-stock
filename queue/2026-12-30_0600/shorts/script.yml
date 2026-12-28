@@ -1,0 +1,10 @@
+# 혜택알람 유튜브 쇼츠: 문화가 있는 날 영화 1만원 (12/30 하루)
+# 더빙 없음 (사용자 요청 2026-12-24). 타입캐스트를 쓰지 않은 무음 영상, 카드별 표시 시간(초)만 지정
+# 내용은 ../post.yml 에서 확인된 것만 씀 (출처는 그 파일 주석)
+cards: queue/2026-12-30_0600/out
+hook: "영화 1만원\n12/30 하루만"
+narration: false
+slides:
+  - {card: 01.png, seconds: 4}
+  - {card: 02.png, seconds: 9}
+  - {card: 03.png, seconds: 3}
