@@ -7,10 +7,10 @@
 #   신년축제 1/1~2/28 이데일리·아주경제·내외경제TV (12/29)
 # 미확인(카드에 쓰지 않음): 할인 시작일, 할인 대상 카드 종류·전월 실적, 온라인 예매·현장 구매 여부,
 #   이용 횟수, 다른 할인과 중복 여부. 이미 시작한 혜택이라 승인 즉시 업로드 대상
-publish_at: "2026-12-31 06:00"
+publish_at: "2026-12-30 07:53"   # 원래 2026-12-31 06:00, 사용자 요청으로 즉시 업로드
 format: carousel
 channel: deals
-draft: true
+draft: false   # 12/30 사용자 승인(바로 업로드)
 cover_style: photo
 cover_image: img/cover.jpg   # 서울랜드 공식 홍보 사진 (마스코트·지구별, 사람 없음, 지피코리아 게재)
 cover_fit: contain
