@@ -13,7 +13,7 @@ title: "시 한 수 때문에\n집에서 *쫓겨난* 여인"
 youtube_title: "시 한 수 때문에 집에서 쫓겨난 여인 | 몸에 시를 감고 떠올랐다는 조선의 시인"
 related_video: "53편 아내의 부고는 27일 뒤에 왔다"   # 쇼츠 등록 때 '관련 동영상' (같은 슬픔, 떨어진 부부의 그리움)
 video_name: "이옥봉_몽혼_시한수때문에집에서쫓겨난여인"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 15·53편 곡(c4032b39) 재사용, 애틋한 슬픔
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -33,6 +33,7 @@ shots:
         say: "그런데 선비는 단 하나의 조건을 내걸고, 이렇게 말했죠."
         bubble: "다시는 시를\n짓지 마시오"
         speaker: 젊은남성
+        bubble_pos: "0.30,0.14>0.795,0.309"
   - image: img/s04.jpg
     beats:
       - text: "그녀는 약속대로\n붓을 *내려놓았다*"
@@ -63,6 +64,7 @@ shots:
         say: "그 소식을 들은 선비는, 차갑게 말했죠."
         bubble: "약속을\n어겼구려"
         speaker: 젊은남성
+        bubble_pos: "0.66,0.14>0.42,0.169"
   - image: img/s11.jpg
     beats:
       - text: "그녀는 그 집에서\n*쫓겨났다*"
