@@ -12,8 +12,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.gpkorea.com/news/articleView.html?idxno=150060
-cover_candidates: true
+cover_image: img/cover.jpg   # 서울랜드 공식 홍보 사진 (마스코트·지구별, 사람 없음, 지피코리아 게재)
+cover_fit: contain
 theme: dark
 title: "서울랜드\n신한·삼성카드\n종일권 21,900원"
 items:

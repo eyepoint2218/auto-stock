@@ -1,22 +1,8 @@
 {
   "by_title": {},
-  "cover_candidates": {
-    "page_url": "https://www.gpkorea.com/news/articleView.html?idxno=150060",
-    "files": [
-      {
-        "image": "img/cand_01.jpg",
-        "src": "https://cdn.gpkorea.com/news/photo/202612/150060_319409_5237.jpg"
-      },
-      {
-        "image": "img/cand_02.jpg",
-        "src": "https://cdn.gpkorea.com/news/photo/202612/150060_319410_535.jpg"
-      }
-    ]
-  },
   "cover": {
-    "key": "https://www.gpkorea.com/news/articleView.html?idxno=150060",
+    "image": "img/cover.jpg",
     "page_url": "https://www.gpkorea.com/news/articleView.html?idxno=150060",
-    "image": "img/cover_web.jpg",
     "src": "https://cdn.gpkorea.com/news/photo/202612/150060_319409_5237.jpg"
   }
 }
