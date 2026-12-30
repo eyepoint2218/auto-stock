@@ -45,7 +45,7 @@ CLAUDE.md 의 혜택알람 규칙을 모두 지킨다. 아래는 그 순서다.
 - **주제**: `docs/shorts_plan.md` 기준. 시청자가 받거나 아끼는 혜택만 다루고 부담·인상 소식은 쓰지 않는다. 이미 `youtube/`·`drafts/` 에 있는 주제는 피한다.
 - **사실 확인**: 정부·공공기관 발표 또는 기사 2곳 이상이 일치하는 확정 내용만. 국회 통과·시행 전이면 쓰지 않는다. 출처는 script.yml 맨 위 주석.
 - **구성**: 25초 안팎. 첫 화면 0초부터 받을 돈이 보이는 큰 글씨(인사·채널 소개 금지) → 숫자가 움직이는 장면 3~4개 → 저장할 이유로 마무리. 더빙·이모지·사람 얼굴 없음, 배경음은 도구가 직접 합성.
-- **제작**: `drafts/shorts_<주제>/script.yml` + `youtube.txt` → `python tools/info_shorts.py drafts/shorts_<주제>/script.yml` → 장면을 직접 보고 확인. 예시 `drafts/shorts_hidden_insurance/`. 파일 이름은 `<게시일 8자리>_<차수>.mp4`.
+- **제작**: `drafts/shorts_<주제>/script.yml` + `youtube.txt` → `python tools/info_shorts.py drafts/shorts_<주제>/script.yml` → 장면을 직접 보고 확인. 예시 `youtube/2026-12-30_hidden_insurance/`. 파일 이름은 `<게시일 8자리>_<차수>.mp4`.
 - **업로드**: 시안을 사용자에게 보여 주고 **승인을 받은 뒤에만** 폴더를 `youtube/<날짜>_<주제>/` 로 옮긴다. main 에 푸시하면 publish.yml 이 다음 실행 때 공개로 올리고 `youtube.json` 에 주소를 남긴다.
 
 ## 3-1. 유튜브 쇼츠 (사용자 요청 2026-12-16, 같은 혜택으로 매번 함께 만든다)
