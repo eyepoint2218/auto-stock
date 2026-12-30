@@ -12,7 +12,7 @@ title: "귀양 간 할아버지가\n*16년* 쓴 육아일기"
 youtube_title: "귀양 간 할아버지가 16년 동안 쓴 육아일기 | 조선에서 가장 오래된 손자 일기"
 related_video: "40편 아내가 보낸 낡은 치마에 쓴 편지"   # 쇼츠 등록 때 '관련 동영상' (같은 유배지의 가족 사랑, 40~60대 인기편)
 video_name: "이문건_양아록_귀양간할아버지가16년쓴육아일기"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 18·41편 곡(04876828) 재사용
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -48,6 +48,7 @@ shots:
         say: "뜨거운 이마를 짚으며, 할아버지는 이렇게 말했죠."
         bubble: "제발\n낫거라"
         speaker: 노인
+        bubble_pos: "0.84,0.38>0.56,0.313"
   - image: img/s08.jpg
     beats:
       - text: "그렇게 손자는\n소년이 *되었다*"
@@ -62,6 +63,7 @@ shots:
         say: "화가 난 할아버지는 회초리를 들고, 이렇게 말했죠."
         bubble: "어찌 이리\n속을 썩이느냐"
         speaker: 노인
+        bubble_pos: "0.84,0.10>0.552,0.174"
   - image: img/s11.jpg
     beats:
       - text: "그러고는 홀로 앉아\n*후회*했다"
