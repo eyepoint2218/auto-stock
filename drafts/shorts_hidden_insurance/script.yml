@@ -1,0 +1,15 @@
+# 받아 가세요 1편: 숨은 보험금 (정보형 쇼츠, 더빙 없음). 시안, 승인 후 youtube/ 로 옮겨 업로드
+# 확인 2026-12-30 — 본문 열람 차단, 검색 결과로 확인:
+#   금융위원회 2026-07-07 보도자료: 2025년 말 기준 약 10조 3천억원, 지난해 약 80만 건·3조 2,470억원 환급
+#   https://www.fsc.go.kr/no010107/87296 , https://thecheck.co.kr/hidden-insurance-claim-check-2026/
+#   조회: 내보험찾아줌 cont.insure.or.kr (생명·손해보험협회 운영), 본인인증 후 조회·청구
+# 미확인(쓰지 않음): 지급까지 걸리는 기간, 앱·상속인 조회 기능
+output: 20261230_11.mp4
+scenes:
+  - {type: hook, seconds: 3, lines: ["안 찾아간 보험금", "*10조 3천억원", "내 것도 있을까?"], notes: ["2025년 말 기준, 금융위원회"]}
+  - {type: number, seconds: 4.5, tone: up, label: 지난해 찾아간 돈, old: "약 80만 건", from: 0, to: 2470, fmt: "3조 {:,.0f}억원", big_note: "주인에게 돌아갔어요", notes: ["나도 모르게 남아 있을 수 있어요"]}
+  - {type: text, seconds: 4, lines: ["*이런 돈이에요", "만기 됐는데 안 받은 돈", "중간에 나오는 보험금", "청구 기한 지난 휴면 보험금"]}
+  - {type: text, seconds: 3.5, lines: ["*찾는 법 1", "내보험찾아줌", "검색해서 접속"], notes: ["cont.insure.or.kr"]}
+  - {type: text, seconds: 3, lines: ["*찾는 법 2", "본인인증하고", "숨은 보험금 조회"]}
+  - {type: text, seconds: 3, lines: ["*찾는 법 3", "있으면", "바로 청구"], notes: ["생명·손해보험협회 운영"]}
+  - {type: text, seconds: 3.5, lines: ["부모님 보험도", "*같이 찾아보세요"], notes: ["이 영상 보내 드리기"]}
