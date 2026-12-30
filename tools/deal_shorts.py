@@ -88,6 +88,7 @@ def auto_name(base: Path, extra: bool) -> str:
     date = "".join(m.groups()) if m else ""
     nums = [int(NAME_RE.match(f.name).group(2)) for d in ("queue", "published")
             for f in (ROOT / d).glob("*/shorts/*.mp4") if NAME_RE.match(f.name)]
+    nums += [int(NAME_RE.match(f.name).group(2)) for f in (ROOT / "youtube").glob("*/*.mp4") if NAME_RE.match(f.name)]
     for f in base.glob("*.mp4"):           # 다시 만들 때는 기존 번호 그대로
         if NAME_RE.match(f.name):
             return f.name

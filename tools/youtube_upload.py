@@ -5,6 +5,7 @@
 - AI 합성 음성 표시(containsSyntheticMedia) 켬, 아동용 아님
 - 올린 뒤 shorts/youtube.json 에 영상 주소 기록 (다시 올리지 않음)
 - 최근 2일 안에 인스타에 올라간 게시물만 (예전 것을 한꺼번에 올리지 않게)
+- 인스타 없이 쇼츠만 올리는 것은 youtube/<폴더>/ (tools/info_shorts.py, 더빙이 없어 AI 합성 표시 끔)
 
 필요한 GitHub Secrets (없으면 아무것도 안 하고 끝남):
   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
@@ -51,11 +52,11 @@ def token():
     return r.json()["access_token"]
 
 
-def upload(tok, mp4: Path, title, desc, tags, privacy):
+def upload(tok, mp4: Path, title, desc, tags, privacy, synthetic=True):
     meta = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "22",
                         "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
-                       "containsSyntheticMedia": True}}
+                       "containsSyntheticMedia": synthetic}}
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos",
                       params={"uploadType": "resumable", "part": "snippet,status"},
                       headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
@@ -88,6 +89,10 @@ def targets():
         mp4s = sorted(sh.glob("*.mp4"))
         if mp4s:
             yield sh, mp4s[0]
+    for d in sorted((ROOT / "youtube").glob("*/")):   # 쇼츠 단독
+        mp4s = sorted(d.glob("*.mp4"))
+        if mp4s and (d / "youtube.txt").exists() and not (d / "youtube.json").exists():
+            yield d, mp4s[0]
 
 
 def main():
@@ -116,7 +121,7 @@ def main():
         print(f"유튜브 업로드: {mp4.relative_to(ROOT)} / {title}")
         if dry:
             continue
-        v = upload(tok, mp4, title, desc, tags, privacy)
+        v = upload(tok, mp4, title, desc, tags, privacy, synthetic=sh.name == "shorts")
         info = {"video_id": v["id"], "url": f"https://youtube.com/shorts/{v['id']}",
                 "privacy": v.get("status", {}).get("privacyStatus"),
                 "uploaded_at": datetime.now(KST).isoformat(timespec="seconds"), "file": mp4.name}
