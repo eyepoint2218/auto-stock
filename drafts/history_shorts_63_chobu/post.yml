@@ -13,7 +13,7 @@ title: "노비 나무꾼이 쓴 시에\n양반들이 *놀랐다*"
 youtube_title: "노비 나무꾼이 쓴 시에 양반들이 놀랐다 | 지게 지고 시를 쓴 조선의 시인"
 related_video: "60편 시 한 수 때문에 집에서 쫓겨난 여인"   # 쇼츠 등록 때 '관련 동영상' (같은 조선 시인, 신분의 벽)
 video_name: "정초부_초부유고_노비나무꾼이쓴시에양반들이놀랐다"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 20·29·32·47편 곡(9974697f) 재사용
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -57,6 +57,7 @@ shots:
         say: "시를 지은 사람이 나무꾼이라는 말에, 한 선비가 이렇게 물었죠."
         bubble: "나무꾼이\n지었다고?"
         speaker: 젊은남성
+        bubble_pos: "0.28,0.22>0.682,0.259"
   - image: img/s10.jpg
     beats:
       - text: "그 재주를 아낀 주인은\n그를 *풀어* 주었다"
@@ -83,6 +84,7 @@ shots:
         say: "그를 아끼던 옛 주인은 눈물의 시를 지어, 이렇게 말했죠."
         bubble: "저승에서도\n나무하는가"
         speaker: 노인
+        bubble_pos: "0.66,0.22>0.285,0.325"
   - image: img/s16.jpg
     beats:
       - text: "신분은 노비였어도\n마음은 *시인*이었다"
