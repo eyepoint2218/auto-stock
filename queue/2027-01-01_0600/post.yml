@@ -13,9 +13,7 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_image: img/cover.jpg   # Wikimedia Commons Fried-Chicken-Set (Evan-Amos, CC0), 사람 없음
-cover_url: https://www.wikitree.co.kr/articles/1187418
-cover_candidates: true
+cover_image: img/cover.jpg   # Wikimedia Commons Korean fried chicken 240206 (Startandstar, CC0), KFC 제품 사진 아님, 사람 없음
 theme: dark
 title: "KFC 회원\n치킨 1+1\n3,600원부터"
 items:
