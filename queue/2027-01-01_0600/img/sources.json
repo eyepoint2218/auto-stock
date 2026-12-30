@@ -6,5 +6,38 @@
     "credit": "사진 출처 · Evan-Amos · CC0 · Wikimedia Commons",
     "image": "img/cover.jpg",
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried-Chicken-Set.jpg/1280px-Fried-Chicken-Set.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "cover_candidates": {
+    "page_url": "https://www.wikitree.co.kr/articles/1187418",
+    "files": [
+      {
+        "image": "img/cand_01.jpg",
+        "src": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/29/img_20261229165211_f3235ea6.jpg"
+      },
+      {
+        "image": "img/cand_02.jpg",
+        "src": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/29/img_20261229165219_a1fd4418.jpg"
+      },
+      {
+        "image": "img/cand_03.jpg",
+        "src": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/28/202612281024539025.jpg"
+      },
+      {
+        "image": "img/cand_04.jpeg",
+        "src": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/30/img_20261230220205_9f6b7ec5.jpeg"
+      },
+      {
+        "image": "img/cand_05.jpeg",
+        "src": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/30/img_20261230192724_0eee2792.jpeg"
+      },
+      {
+        "image": "img/cand_06.jpeg",
+        "src": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/30/img_20261230190951_141ccb97.jpeg"
+      },
+      {
+        "image": "img/cand_07.jpg",
+        "src": "https://www.wikitree.co.kr/img/thumbnail_default.jpg"
+      }
+    ]
   }
 }
