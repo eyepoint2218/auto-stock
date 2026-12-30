@@ -12,7 +12,7 @@ title: "판서의 바둑판을\n*엎어* 버린 아전"
 youtube_title: "판서의 바둑판을 엎어 버린 아전 | 동생 집 물감 독까지 깨뜨린 까닭"
 related_video: "56편 싸움 말리러 갔다가 셋 다 옳다고 한 정승"   # 쇼츠 등록 때 '관련 동영상' (같은 주제: 조선 관리의 됨됨이)
 video_name: "김수팽_청렴_판서의바둑판을엎어버린아전"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 25·31·33·40·46·49편 곡(3a398f5d) 재사용
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -40,6 +40,7 @@ shots:
         say: "참다못한 아전은 바둑판을 엎어 버리고, 이렇게 말했죠."
         bubble: "나랏일이\n먼저입니다"
         speaker: 장군
+        bubble_pos: "0.72,0.16>0.367,0.253"
   - image: img/s06.jpg
     beats:
       - text: "판서는 그제야\n*사과*했다고 한다"
@@ -66,6 +67,7 @@ shots:
         say: "그리고 놀란 동생에게, 이렇게 꾸짖었죠."
         bubble: "백성 밥그릇을\n뺏을 셈이냐"
         speaker: 장군
+        bubble_pos: "0.70,0.12>0.285,0.203"
   - image: img/s12.jpg
     beats:
       - text: "나라 녹을 받는 집이\n*장사*까지 하면"
