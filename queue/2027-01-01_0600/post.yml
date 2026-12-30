@@ -13,7 +13,8 @@ format: carousel
 channel: deals
 draft: true
 cover_style: photo
-cover_url: https://www.ggilbo.com/news/articleView.html?idxno=1202081
+cover_image: img/cover.jpg   # Wikimedia Commons Fried-Chicken-Set (Evan-Amos, CC0), 사람 없음
+cover_url: https://www.wikitree.co.kr/articles/1187418
 cover_candidates: true
 theme: dark
 title: "KFC 회원\n치킨 1+1\n3,600원부터"
