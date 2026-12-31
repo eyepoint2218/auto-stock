@@ -1,0 +1,22 @@
+# 스크린데일리 유튜브 쇼츠 샘플: 배우 맞히기 강유석 편 (내레이션 없음, 사용자 요청 2026-12-26)
+# 내용은 queue/2026-12-27_1400/post.yml 카드를 쇼츠용으로 다시 그림 (출처는 그 파일과 PR #35)
+# 후킹 검토 반영: 위 칸은 표지 제목과 겹치지 않게, 표지 짧게, 힘든 시절 카드 길게, 카드 천천히 확대, 끝에 표지로 반복 연결
+post: queue/2026-12-27_1400
+label: ACTOR
+hook: "오디션 200번 탈락한 배우\n끝까지 보면 정답 공개"
+output: shorts_actor_kangyouseok.mp4
+narration: false
+shorts_text: {subtitle: ""}   # 위 칸에 "정답 공개"가 있어 표지 부제는 뺌
+zoom: 0.05
+loop_cover: true
+slides:
+  - {card: 01.jpg, sec: 1.5}
+  - {card: 02.jpg, sec: 2.5}
+  - {card: 03.jpg, sec: 4.5}
+  - {card: 04.jpg, sec: 5}
+  - {card: 05.jpg, sec: 5}
+  - {card: 06.jpg, sec: 4}
+  - {card: 07.jpg, sec: 4.5}
+  - {card: 08.jpg, sec: 3}
+  - {card: 09.jpg, sec: 3}
+  - {card: 10.jpg, sec: 2.5}
