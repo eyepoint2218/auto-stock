@@ -8,10 +8,10 @@ publish_at: "2027-01-01 09:00"   # 새해 첫날
 channel: history
 format: shorts
 draft: true
-title: "2027 정미년\n운영자의 *과거형* 인사"
-youtube_title: "2027 정미년, 운영자가 드리는 과거형 새해 인사 | 역사야사그램"
+title: "2027 정미년\n새해 복 많이 *받으셨습니다*"
+youtube_title: "2027 정미년, 새해 복 많이 받으셨습니다 | 역사야사그램 조선식 새해 인사"
 related_video: "40편 아내가 보낸 낡은 치마에 쓴 편지"   # 쇼츠 등록 때 '관련 동영상' (가장 반응 좋은 편)
-video_name: "역사야사그램_2027정미년_새해인사_운영자의과거형인사"   # 영상 파일 이름
+video_name: "역사야사그램_2027정미년_새해복많이받으셨습니다"   # 영상 파일 이름
 bgm: bgm.m4a   # 43·45·50·55편 곡(250b0dcf) 재사용, 따뜻한 분위기
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji
   name: tc_65e02cd537dfdac4257ca957
