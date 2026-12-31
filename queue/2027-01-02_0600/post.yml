@@ -1,0 +1,46 @@
+# 혜택알람: 백화점 3사 신년 정기세일 (2027-01-02~01-17)
+# 확인 2027-01-01 (KST) — 출처 (본문 열람 차단, 검색 결과로 확인):
+#   이투데이 https://www.etoday.co.kr/news/view/2666770
+#   ZDNet Korea https://zdnet.co.kr/view/?no=20261230085720
+#   서울경제 https://m.sedaily.com/article/20132496
+#   신아일보 https://www.shinailbo.co.kr/news/articleView.html?idxno=5100886
+#   주간한국 https://weekly.hankooki.com/news/articleView.html?idxno=7201285
+#   웹이코노미 https://www.webeconomy.co.kr/news/articleView.html?idxno=2434685
+#     롯데 전점 400여 개 브랜드 최대 50%, 신세계 13개 점포 300여 개 브랜드 최대 70%, 현대 300여 개 브랜드 최대 70%,
+#     롯데 앱 식음료 5,000원 쿠폰 12/30~1/3 매일 20:27 선착순 2,027명 (1만원 이상)
+# 미확인(카드에 쓰지 않음): 점포별 휴점일·참여 브랜드 목록·브랜드별 할인율, 백화점 공식 공지 원문
+publish_at: "2027-01-02 06:00"
+format: carousel
+channel: deals
+draft: true
+cover_style: photo
+cover_url: https://www.webeconomy.co.kr/news/articleView.html?idxno=2434685
+cover_candidates: true
+theme: dark
+title: "백화점 3사\n신년 정기세일\n최대 70% 할인"
+items:
+  - type: steps
+    title: 혜택 받는 법
+    desc: |
+      1/2~1/17 백화점 3사 매장 방문
+      세일 참여 브랜드 고르기 {표}
+      롯데는 앱 5천원 식음료 쿠폰도 (~1/3)
+      ---
+      롯데백화점|최대 50%
+      신세계백화점|최대 70%
+      현대백화점|최대 70%
+caption: |
+  롯데·신세계·현대백화점 신년 정기세일, 최대 70% 할인
+
+  기간: 2027년 1월 2일~1월 17일
+  대상: 세일 참여 브랜드 구매 고객
+  혜택: 롯데백화점 최대 50%, 신세계백화점·현대백화점 최대 70% 할인
+  방법: 기간 안에 매장에서 세일 참여 브랜드 상품 구매
+
+  롯데백화점 앱에서는 1월 3일까지 매일 오후 8시 27분, 선착순 2,027명에게 식음료 5,000원 할인 쿠폰(1만원 이상 구매 시)을 줍니다.
+
+  할인율은 브랜드와 상품마다 다릅니다.
+  참여 브랜드, 점포별 휴점일 등 세부 조건은 각 백화점 앱에서 확인하세요.
+
+  팔로우하고 혜택알람 받아보세요
+hashtags: [백화점세일, 롯데백화점, 신세계백화점, 현대백화점]
