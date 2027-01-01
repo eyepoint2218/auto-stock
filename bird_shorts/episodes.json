@@ -1,0 +1,257 @@
+{
+ "voice": null,
+ "episodes": {
+  "1": {
+   "title": "세상에서 가장 큰 목소리",
+   "open": "고요한 숲. 그러나 이 평화는, 오래가지 않습니다.",
+   "close": "사랑은 때로, 귀가 아플 만큼 시끄럽습니다.",
+   "birds": [
+    {
+     "ko": "비명피하",
+     "en": "Screaming Piha",
+     "sci": "Lipaugus vociferans",
+     "text": "아마존의 작은 잿빛 새. 수수한 모습에 속지 마십시오. 온 숲이 이 새의 무대입니다.",
+     "sound": "치솟는 휘파람 같은 외침"
+    },
+    {
+     "ko": "웃음물총새",
+     "en": "Laughing Kookaburra",
+     "sci": "Dacelo novaeguineae",
+     "text": "호주의 새벽, 누군가 웃고 있습니다. 하지만 이것은 농담이 아닙니다. 여긴 우리 땅이라는, 경고입니다.",
+     "sound": "함께 터뜨리는 웃음소리"
+    },
+    {
+     "ko": "뿔스크리머",
+     "en": "Horned Screamer",
+     "sci": "Anhima cornuta",
+     "text": "이마에 긴 뿔을 단 남미 늪지의 파수꾼. 그 이름은, 비명을 지르는 자입니다.",
+     "sound": "굵은 고함"
+    },
+    {
+     "ko": "카카포",
+     "en": "Kakapo",
+     "sci": "Strigops habroptila",
+     "text": "날지 못하는 앵무새, 카카포. 수컷은 온몸을 부풀려 밤새 사랑을 부릅니다. 멀리서 울리는 북소리처럼.",
+     "sound": "낮게 울리는 '붐'"
+    },
+    {
+     "ko": "흰방울새",
+     "en": "White Bellbird",
+     "sci": "Procnias albus",
+     "text": "그리고 마침내, 기록의 주인공. 무려 125데시벨. 놀랍게도 그는, 암컷의 바로 앞에서 외칩니다.",
+     "sound": "쇳소리 같은 두 음"
+    }
+   ]
+  },
+  "2": {
+   "title": "기계인가, 새인가",
+   "open": "숲속에서 들려오는 기계 소리. 그러나 이곳에, 사람은 없습니다.",
+   "close": "자연은 이미, 모든 소리를 가지고 있었습니다.",
+   "birds": [
+    {
+     "ko": "넓적부리황새",
+     "en": "Shoebill",
+     "sci": "Balaeniceps rex",
+     "text": "아프리카의 늪. 거대한 부리가 맞부딪칩니다. 마치 기관총처럼. 놀라지 마십시오. 이것은 인사입니다.",
+     "sound": "부리 부딪치는 소리"
+    },
+    {
+     "ko": "카푸친새",
+     "en": "Capuchinbird",
+     "sci": "Perissocephalus tricolor",
+     "text": "수도승의 두건을 쓴 새. 그러나 목소리는 경건함과 거리가 멉니다. 소의 울음일까요, 전기톱일까요.",
+     "sound": "길게 끄는 저음"
+    },
+    {
+     "ko": "세줄방울새",
+     "en": "Three-wattled Bellbird",
+     "sci": "Procnias tricarunculatus",
+     "text": "부리에 늘어진 세 가닥의 수염. 그가 입을 벌리면, 숲속에 대장간이 열립니다.",
+     "sound": "금속성 '봉'"
+    },
+    {
+     "ko": "아메리카알락해오라기",
+     "en": "American Bittern",
+     "sci": "Botaurus lentiginosus",
+     "text": "갈대밭에 낡은 펌프가 있는 걸까요? 아닙니다. 공기를 삼킨 새 한 마리가, 짝을 부르고 있습니다.",
+     "sound": "꿀렁이는 펌프 소리"
+    },
+    {
+     "ko": "큰거문고새",
+     "en": "Superb Lyrebird",
+     "sci": "Menura novaehollandiae",
+     "text": "자연이 낳은 최고의 성대모사꾼. 이웃 새들의 노래를 훔쳐, 자신의 사랑 노래로 바꿉니다.",
+     "sound": "다른 새 소리 흉내"
+    }
+   ]
+  },
+  "3": {
+   "title": "밤의 목소리",
+   "open": "해가 지면, 숲의 주인이 바뀝니다.",
+   "close": "밤은 결코, 침묵하지 않습니다.",
+   "birds": [
+    {
+     "ko": "큰포투",
+     "en": "Great Potoo",
+     "sci": "Nyctibius grandis",
+     "text": "낮에는 부러진 나뭇가지. 밤이 되면, 괴물의 목소리로 깨어납니다.",
+     "sound": "으르렁대는 소리"
+    },
+    {
+     "ko": "회색포투",
+     "en": "Common Potoo",
+     "sci": "Nyctibius griseus",
+     "text": "같은 집안이지만, 이쪽은 슬픔을 노래합니다. 한 음, 한 음, 어둠 속으로 내려갑니다.",
+     "sound": "점점 낮아지는 휘파람"
+    },
+    {
+     "ko": "기름쏙독새",
+     "en": "Oilbird",
+     "sci": "Steatornis caripensis",
+     "text": "빛 한 줄기 없는 동굴. 이 새는 눈이 아닌 소리로 길을 찾습니다. 마치 박쥐처럼.",
+     "sound": "딸깍 소리와 비명"
+    },
+    {
+     "ko": "덤불돌물떼새",
+     "en": "Bush Stone-curlew",
+     "sci": "Burhinus grallarius",
+     "text": "호주의 한밤중, 누군가 울부짖습니다. 겁먹지 마십시오. 긴 다리의 수줍은 새일 뿐입니다.",
+     "sound": "통곡 같은 울음"
+    },
+    {
+     "ko": "커먼룬",
+     "en": "Common Loon",
+     "sci": "Gavia immer",
+     "text": "안개 낀 북쪽 호수. 늑대의 울음일까요? 아닙니다. 짝을 찾는 물새의 안부입니다.",
+     "sound": "길게 뽑는 울음(wail)"
+    }
+   ]
+  },
+  "4": {
+   "title": "온몸이 악기인 새",
+   "open": "노래에 꼭 목소리가 필요할까요? 이들은 고개를 젓습니다.",
+   "close": "사랑 앞에서는, 온몸이 악기가 됩니다.",
+   "birds": [
+    {
+     "ko": "곤봉날개마나킨",
+     "en": "Club-winged Manakin",
+     "sci": "Machaeropterus deliciosus",
+     "text": "안데스의 작은 연주자. 날개를 등 위로 세워 비비면, 깃털이 바이올린이 됩니다.",
+     "sound": "날개로 내는 '팅'"
+    },
+    {
+     "ko": "안나벌새",
+     "en": "Anna's Hummingbird",
+     "sci": "Calypte anna",
+     "text": "하늘 높이 솟구쳤다가, 그대로 떨어집니다. 바닥에 닿기 직전, 꼬리 깃털이 노래합니다.",
+     "sound": "급강하 끝의 '찍'"
+    },
+    {
+     "ko": "산쑥들꿩",
+     "en": "Greater Sage-Grouse",
+     "sci": "Centrocercus urophasianus",
+     "text": "북미의 초원, 새벽 무도회. 가슴의 공기주머니가 출렁이면, 승부가 시작됩니다.",
+     "sound": "물방울 터지는 소리"
+    },
+    {
+     "ko": "큰군함조",
+     "en": "Magnificent Frigatebird",
+     "sci": "Fregata magnificens",
+     "text": "풍선처럼 부푼 붉은 목. 그는 지금, 심장이 아니라 부리로 북을 치고 있습니다.",
+     "sound": "부리로 울리는 북소리"
+    },
+    {
+     "ko": "기드림극락조",
+     "en": "King of Saxony Bird-of-paradise",
+     "sci": "Pteridophora alberti",
+     "text": "뉴기니의 산속. 몸보다 긴 장식깃을 흔들며, 고장 난 라디오처럼 노래합니다.",
+     "sound": "지직거리는 전파음"
+    }
+   ]
+  },
+  "5": {
+   "title": "원시의 목소리",
+   "open": "공룡은 사라졌습니다. 하지만 그 후예들은, 아직 노래합니다.",
+   "close": "오늘 아침 창밖의 새소리도, 아주 오래된 이야기입니다.",
+   "birds": [
+    {
+     "ko": "호아친",
+     "en": "Hoatzin",
+     "sci": "Opisthocomus hoazin",
+     "text": "새끼 때는 날개에 발톱이 있습니다. 잎을 먹고 소처럼 발효시키는, 아마존의 괴짜입니다.",
+     "sound": "숨 가쁜 쉰 소리"
+    },
+    {
+     "ko": "남부화식조",
+     "en": "Southern Cassowary",
+     "sci": "Casuarius casuarius",
+     "text": "머리에는 투구, 발에는 단검. 그 목소리는 너무 낮아, 귀보다 가슴이 먼저 듣습니다.",
+     "sound": "아주 낮은 울림 (이어폰 권장 자막)"
+    },
+    {
+     "ko": "에뮤",
+     "en": "Emu",
+     "sci": "Dromaius novaehollandiae",
+     "text": "호주 들판에 북소리가 울립니다. 연주자는 암컷. 목 속 공기주머니가 그녀의 북입니다.",
+     "sound": "둥둥거리는 암컷 소리"
+    },
+    {
+     "ko": "북섬갈색키위",
+     "en": "North Island Brown Kiwi",
+     "sci": "Apteryx mantelli",
+     "text": "날개를 잊은 밤의 산책자. 수컷이 높이 부르면, 암컷은 쉰 목소리로 답합니다.",
+     "sound": "반복되는 휘파람"
+    },
+    {
+     "ko": "남부땅코뿔새",
+     "en": "Southern Ground Hornbill",
+     "sci": "Bucorvus leadbeateri",
+     "text": "아프리카의 새벽. 사자일까요? 아닙니다. 걸어 다니는 거대한 코뿔새 가족입니다.",
+     "sound": "깊게 울리는 합창"
+    }
+   ]
+  },
+  "6": {
+   "title": "숲의 음악가들",
+   "open": "악보도, 지휘자도 없습니다. 그러나 공연은 매일 아침 열립니다.",
+   "close": "이 노래가 내일도 들리려면, 숲이 그 자리에 있어야 합니다.",
+   "birds": [
+    {
+     "ko": "몬테수마오로펜돌라",
+     "en": "Montezuma Oropendola",
+     "sci": "Psarocolius montezuma",
+     "text": "가지에 매달려 깊이 절을 합니다. 넘어지는 게 아닙니다. 노래의 절정입니다.",
+     "sound": "물 끓듯 솟구치는 소리"
+    },
+    {
+     "ko": "투이",
+     "en": "Tui",
+     "sci": "Prosthemadera novaeseelandiae",
+     "text": "목에 흰 장식을 단 뉴질랜드의 신사. 맑은 종소리 사이로, 기침과 딸깍 소리를 섞습니다.",
+     "sound": "종소리와 딸깍 소리"
+    },
+    {
+     "ko": "동부채찍새",
+     "en": "Eastern Whipbird",
+     "sci": "Psophodes olivaceus",
+     "text": "수컷이 채찍을 휘두르면, 암컷이 곧바로 답합니다. 한 마리처럼 들리는, 둘의 노래입니다.",
+     "sound": "채찍 소리와 응답"
+    },
+    {
+     "ko": "음악가굴뚝새",
+     "en": "Musician Wren",
+     "sci": "Cyphorhinus arada",
+     "text": "아마존의 어두운 바닥. 손바닥보다 작은 새가, 피리를 붑니다.",
+     "sound": "피리 같은 선율"
+    },
+    {
+     "ko": "북섬코카코",
+     "en": "North Island Kokako",
+     "sci": "Callaeas wilsoni",
+     "text": "푸른 볏살을 가진 희귀한 새. 안개 낀 새벽, 부부의 이중창이 오르간처럼 숲을 채웁니다.",
+     "sound": "느리고 긴 이중창"
+    }
+   ]
+  }
+ }
+}
