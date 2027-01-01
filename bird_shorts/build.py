@@ -1,4 +1,5 @@
 """한 편을 만든다. 대본·장면 설정은 episodes.json, 실행: python bird_shorts/build.py 2
+   python bird_shorts/build.py 2 episodes_cute.json : 귀여운 버전
    --draft : 더빙 없이 글자 수로 길이를 어림잡아 화면만 확인 (출력 work/epN_draft.mp4)
 더빙 우선순위: voice/epN_01.wav(여는 말) … epN_07.wav(닫는 말) → 타입캐스트(목소리는 episodes.json 의 voice)."""
 import hashlib, json, os, re, subprocess, sys, urllib.request
@@ -15,7 +16,8 @@ CALL, LEAD, TAIL, GAP = 3.0, 0.25, 0.35, 0.35               # 초: 울음, 내�
 DUCK = 10 ** (-20 / 20)                                     # 내레이션 중 현장음
 
 def run(*a, **k): return subprocess.run([str(x) for x in a], check=True, capture_output=True, **k).stdout
-def font(n, s): return ImageFont.truetype(str(R / "fonts" / f"NotoSansKR_{n}.ttf"), s)
+CUTE = False    # 대본 파일에 "style": "cute" 가 있으면 둥근 글씨와 파스텔 이름표를 쓴다
+def font(n, s): return ImageFont.truetype(str(R / "fonts" / ("Jua_400Regular.ttf" if CUTE else f"NotoSansKR_{n}.ttf")), s)
 def sentences(t): return [s.strip() for s in re.findall(r"[^.?!]+[.?!]*", t) if s.strip()]
 
 def load(p, ss=0.0, t=None):
@@ -78,8 +80,16 @@ def wrap2(d, s, f, w):
 def text_png(p, items):
     im = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(im); cx = (SAFE_L + SAFE_R) / 2
     for txt, f, y, stroke, anchor, x in items:
-        d.text((cx if x is None else x, y), txt, font=f, fill="white", stroke_width=stroke, stroke_fill="black", anchor=anchor)
+        d.text((cx if x is None else x, y), txt, font=f, fill="white", stroke_width=stroke, stroke_fill="#5B3A29" if CUTE else "black", anchor=anchor)
     im.save(p)
+
+def tag_png(p, ko, en):
+    """귀여운 버전 이름표"""
+    im = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(im); cx = (SAFE_L + SAFE_R) / 2; fs = 104
+    while d.textlength(ko, font=font("", fs)) > SAFE_R - SAFE_L - 110: fs -= 4
+    f, g = font("", fs), font("", 42); hw = max(d.textlength(ko, font=f), d.textlength(en, font=g)) / 2 + 50
+    for o, c in ((10, "#5B3A29"), (0, "#FFE38A")): d.rounded_rectangle((cx - hw, 270 + o, cx + hw, 480 + o), 70, fill=c, outline="#5B3A29", width=7)
+    d.text((cx, 385), ko, font=f, fill="#5B3A29", anchor="ms"); d.text((cx, 445), en, font=g, fill="#B5562F", anchor="ms"); im.save(p)
 
 def visual(v, dur, p):
     """한 장면을 1080x1920 로. v: file, start, cx(크롭 중심 0~1), cy, zoom, mode(crop|blur), still"""
@@ -114,8 +124,9 @@ def visual(v, dur, p):
 
 def srt_t(t): return f"{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{int(t % 60):02d},{int(round(t % 1 * 1000)) % 1000:03d}"
 
-def main(ep, draft):
-    cfg = json.loads((R / "episodes.json").read_text()); E = cfg["episodes"][ep]; w = WORK / f"ep{ep}"; w.mkdir(parents=True, exist_ok=True); OUT.mkdir(exist_ok=True)
+def main(ep, draft, src="episodes.json"):
+    global CUTE
+    cfg = json.loads((R / src).read_text()); CUTE = cfg.get("style") == "cute"; tagn = "_cute" if CUTE else ""; E = cfg["episodes"][ep]; w = WORK / f"ep{ep}{tagn}"; w.mkdir(parents=True, exist_ok=True); OUT.mkdir(exist_ok=True)
     if not draft and not cfg["voice"] and not (VOICE / f"ep{ep}_01.wav").exists(): raise SystemExit("목소리를 정하지 않았습니다 (episodes.json 의 voice 또는 voice/ 녹음)")
     segs = [dict(text=E["open"], scene=E["open_scene"])] + [dict(text=b["text"], bird=b, scene=b["scene"]) for b in E["birds"]] + [dict(text=E["close"], scene=E["close_scene"])]
     f_sub, f_name, f_en, f_tag, f_call = font("800ExtraBold", 62), font("900Black", 108), font("700Bold", 44), font("700Bold", 32), font("700Bold", 44)
@@ -145,8 +156,10 @@ def main(ep, draft):
                 ov.append((p, c, e)); srt.append((t0 + c, t0 + e, "\n".join(g))); c = e
         if b:
             p = w / f"{i}_name.png"; fs = 108
+            if CUTE: tag_png(p, b["ko"], b["en"]); ov.append((p, 0.1, min(dn, 3.2)))
             while dd.textlength(b["ko"], font=font("900Black", fs)) > SAFE_R - SAFE_L - 20: fs -= 4
-            text_png(p, [(b["ko"], font("900Black", fs), 380, 10, "ms", None), (b["en"], f_en, 450, 5, "ms", None)]); ov.append((p, 0.1, min(dn, 3.2)))
+            if not CUTE: text_png(p, [(b["ko"], font("900Black", fs), 380, 10, "ms", None), (b["en"], f_en, 450, 5, "ms", None)]); ov.append((p, 0.1, min(dn, 3.2)))
+        if b and call:
             p = w / f"{i}_call.png"; lab = f"({sc.get('label', b['sound'])})"; text_png(p, [(lab, f_call, SAFE_B - 40, 5, "ms", None)]); ov.append((p, dn, D))
             srt.append((t0 + dn, t0 + D, lab))
         for lo, hi, on in ((0, dn, sc.get("tag_narr")), (dn, D, sc.get("tag_call"))):
@@ -154,14 +167,14 @@ def main(ep, draft):
         lst = w / f"{i}.txt"; lst.write_text("".join(f"file '{p}'\n" for p, _ in parts)); seg = w / f"{i}.mp4"
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", 0, "-i", lst]; fc, last = "", "0:v"
         for q, (p, x0, x1) in enumerate(ov, 1):
-            cmd += ["-i", p]; fc += f"[{last}][{q}:v]overlay=enable='gte(t,{x0:.3f})*lt(t,{x1:.3f})'[o{q}];"; last = f"o{q}"
+            cmd += ["-i", p]; fc += f"[{last}][{q}:v]overlay=y={'8*sin(6.28*t)' if CUTE and p.name.endswith('_name.png') else 0}:enable='gte(t,{x0:.3f})*lt(t,{x1:.3f})'[o{q}];"; last = f"o{q}"
         cmd += ["-filter_complex", fc + f"[{last}]format=yuv420p[v]", "-map", "[v]", "-r", FPS, "-c:v", "libx264", "-preset", "fast", "-crf", 18, seg]; segj.append((cmd, parts))
         vids.append(seg); shots.append((t0 + dn * .35, t0 + dn + dc * .5)) if b else None
         print(f"{i} {b['ko'] if b else ''} 내레이션 {dn:.1f} 울음 {dc:.1f} 시작 {t0:.1f}", flush=True); t0 += D
     for j in jobs: j.result()
     for j in [pool.submit(run, *c) for c, _ in segj]: j.result()
     x = np.concatenate(mix); wav = w / "mix.wav"; run("ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", SR, "-ac", 2, "-i", "-", "-c:a", "pcm_f32le", wav, input=x.tobytes())
-    (w / "all.txt").write_text("".join(f"file '{p}'\n" for p in vids)); out = (WORK / f"ep{ep}_draft.mp4") if draft else OUT / f"ep{ep}.mp4"
+    (w / "all.txt").write_text("".join(f"file '{p}'\n" for p in vids)); out = (WORK / f"ep{ep}{tagn}_draft.mp4") if draft else OUT / f"ep{ep}{tagn}.mp4"
     lim = "alimiter=limit=0.63:level=false:attack=3:release=80,"     # 울음 봉우리를 눌러 -14 LUFS 를 맞출 여유를 만든다
     def measure(f, af): return json.loads(re.search(r"\{[^{}]+\}\s*$", subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", af + "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr)[0])
     g = 0.0
@@ -169,7 +182,7 @@ def main(ep, draft):
     run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", 0, "-i", w / "all.txt", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
         "-af", f"volume={g}dB,{lim}aresample={SR}", "-c:a", "aac", "-b:a", "192k", "-ar", SR, "-movflags", "+faststart", out)
     m = measure(out, "")
-    (w / "draft.srt" if draft else OUT / f"ep{ep}.srt").write_text("".join(f"{i}\n{srt_t(a)} --> {srt_t(b)}\n{t}\n\n" for i, (a, b, t) in enumerate(srt, 1)))
+    (w / "draft.srt" if draft else OUT / f"ep{ep}{tagn}.srt").write_text("".join(f"{i}\n{srt_t(a)} --> {srt_t(b)}\n{t}\n\n" for i, (a, b, t) in enumerate(srt, 1)))
     shot = [q for pr in shots for q in pr]
     for i, t in enumerate(shot): run("ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", out, "-frames:v", 1, "-vf", "scale=432:-2", w / f"shot{i:02d}.jpg")
     ims = [Image.open(w / f"shot{i:02d}.jpg") for i in range(len(shot))]; sheet = Image.new("RGB", (432 * 5, 768 * 2))
@@ -177,4 +190,4 @@ def main(ep, draft):
     sheet.save(w / "sheet.jpg", quality=88)
     print(out, f"{t0:.2f}초", "60초 미만" if t0 < 60 else "!! 60초 초과", "음량", m["input_i"], "LUFS 최대", m["input_tp"], "dBTP")
 
-if __name__ == "__main__": main(sys.argv[1], "--draft" in sys.argv)
+if __name__ == "__main__": main(sys.argv[1], "--draft" in sys.argv, next((a for a in sys.argv if a.endswith(".json")), "episodes.json"))

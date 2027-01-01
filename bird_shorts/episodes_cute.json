@@ -1,0 +1,48 @@
+{
+ "style": "cute",
+ "voice": null,
+ "episodes": {
+  "2": {
+   "title": "기계인가, 새인가",
+   "open": "숲에서 웬 기계 소리? 그런데 사람은 없어요!",
+   "close": "기계보다 신기한 목소리, 숲에는 참 많답니다.",
+   "birds": [
+    {
+     "ko": "넓적부리황새",
+     "en": "Shoebill",
+     "sci": "Balaeniceps rex",
+     "text": "저는 넓적부리황새예요. 부리로 따다다닥! 화난 거 아니에요. 반갑다는 인사예요.",
+     "sound": "부리 부딪치는 소리"
+    },
+    {
+     "ko": "카푸친새",
+     "en": "Capuchinbird",
+     "sci": "Perissocephalus tricolor",
+     "text": "두건을 쓴 것 같죠? 카푸친새예요. 제 목소리, 소 같아요? 전기톱 같아요?",
+     "sound": "길게 끄는 저음"
+    },
+    {
+     "ko": "세줄방울새",
+     "en": "Three-wattled Bellbird",
+     "sci": "Procnias tricarunculatus",
+     "text": "수염이 세 가닥! 세줄방울새예요. 입을 벌리면, 온 숲에 울려 퍼져요.",
+     "sound": "금속성 '봉'"
+    },
+    {
+     "ko": "아메리카알락해오라기",
+     "en": "American Bittern",
+     "sci": "Botaurus lentiginosus",
+     "text": "갈대밭에 웬 펌프 소리? 저예요, 알락해오라기! 공기를 꿀꺽 삼키고, 짝을 부르는 중이에요.",
+     "sound": "꿀렁이는 펌프 소리"
+    },
+    {
+     "ko": "큰거문고새",
+     "en": "Superb Lyrebird",
+     "sci": "Menura novaehollandiae",
+     "text": "저는 성대모사 천재, 큰거문고새! 이웃 새들 노래를 따라 해서, 사랑 노래를 불러요.",
+     "sound": "다른 새 소리 흉내"
+    }
+   ]
+  }
+ }
+}
