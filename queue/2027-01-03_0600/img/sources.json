@@ -3,6 +3,7 @@
   "cover": {
     "page_url": "https://www.slist.kr/news/articleView.html?idxno=793892",
     "image": "img/cover.jpg",
-    "src": "https://cdn.slist.kr/news/photo/202612/793892_1210653_157.jpg"
+    "src": "https://cdn.slist.kr/news/photo/202612/793892_1210653_157.jpg",
+    "note": "가로 배너 전체 + 위아래 가장자리 색 연장 (1080x1350)"
   }
 }
