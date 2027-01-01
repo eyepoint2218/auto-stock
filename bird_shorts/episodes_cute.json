@@ -1,6 +1,6 @@
 {
  "style": "cute",
- "voice": null,
+ "voice": "none",
  "episodes": {
   "2": {
    "title": "기계인가, 새인가",

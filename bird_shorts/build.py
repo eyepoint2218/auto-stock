@@ -1,7 +1,7 @@
 """한 편을 만든다. 대본·장면 설정은 episodes.json, 실행: python bird_shorts/build.py 2
    python bird_shorts/build.py 2 episodes_cute.json : 귀여운 버전
    --draft : 더빙 없이 글자 수로 길이를 어림잡아 화면만 확인 (출력 work/epN_draft.mp4)
-더빙 우선순위: voice/epN_01.wav(여는 말) … epN_07.wav(닫는 말) → 타입캐스트(목소리는 episodes.json 의 voice)."""
+더빙: episodes 파일의 voice 가 "none" 이면 더빙 없이 자막만. 아니면 voice/epN_01.wav(여는 말) … epN_07.wav(닫는 말) → 타입캐스트(목소리는 episodes.json 의 voice)."""
 import hashlib, json, os, re, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -51,7 +51,12 @@ def tts(text, v, prev, nxt):
 
 def narrate(ep, i, text, voice, draft):
     """(소리, [(문장, 시작, 끝)])"""
-    ss = sentences(text); rec = VOICE / f"ep{ep}_{i:02d}.wav"
+    ss = sentences(text)
+    if voice == "none":     # 더빙 없음: 읽는 시간만큼 자막만 보여 준다
+        cues, t = [], 0.0
+        for s in ss: d = max(1.3, .6 + len(s) * .1); cues.append((s, t, t + d)); t += d
+        return np.zeros((round(t * SR), 2), np.float32), cues
+    rec = VOICE / f"ep{ep}_{i:02d}.wav"
     if rec.exists() and not draft:
         x = trim(load(rec)); tot = sum(map(len, ss)); t = 0; cues = []
         for s in ss:
@@ -137,7 +142,7 @@ def main(ep, draft, src="episodes.json"):
         n = round(D * SR); a = np.zeros((n, 2), np.float32); bed = sc.get("bed") or call     # 소리
         if bed:
             x = level(load(RAW / bed["file"], bed["start"], dn), bed.get("db", -18)); x = np.resize(x, (round(dn * SR), 2)) if len(x) else x
-            a[:len(x)] += fade(x.copy()) * DUCK
+            a[:len(x)] += fade(x.copy()) * (.5 if cfg["voice"] == "none" else DUCK)
         st = int(LEAD * SR); a[st:st + len(nar)] += nar
         if call:
             x = level(load(RAW / call["file"], call["start"], dc), call.get("db", -17)); k = round(dn * SR); x = fade(x[:n - k]); a[k:k + len(x)] += x
