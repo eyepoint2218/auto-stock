@@ -17,7 +17,7 @@ channel: deals
 draft: true
 cover_style: photo
 cover_image: img/cover.jpg   # 레고랜드 공식 홍보 배너(싱글리스트 게재), 사람 없음
-cover_fit: contain
+cover_focus: "0.5,0.5"   # 사용자 요청(01/02): 사진을 화면 전체로 깔고 글자를 겹침
 theme: dark
 title: "레고랜드 양띠\n동반 1인\n무료입장"
 items:
