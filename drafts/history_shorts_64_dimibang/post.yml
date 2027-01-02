@@ -13,7 +13,7 @@ title: "눈 어두운 할머니가\n남긴 *146*가지 비법"
 youtube_title: "눈 어두운 할머니가 남긴 146가지 비법 | 딸들에게 남긴 조선의 요리책"
 related_video: "62편 귀양 간 할아버지가 16년 쓴 육아일기"   # 쇼츠 등록 때 '관련 동영상' (조부모가 가족을 위해 남긴 기록)
 video_name: "장계향_음식디미방_눈어두운할머니가남긴146가지비법"   # 영상 파일 이름 (인물·내용)
-# bgm: bgm.m4a
+bgm: bgm.m4a   # 43·45·50·55편 곡(250b0dcf) 재사용, 따뜻한 분위기
 voice:   # 목소리 더빙: 타입캐스트 Risan Ji, 말풍선은 speaker: 역할 목소리 (screendaily/voice.py ROLES)
   name: tc_65e02cd537dfdac4257ca957
   rate: "+0%"
@@ -57,6 +57,7 @@ shots:
         say: "책을 본 딸은 깜짝 놀라, 이렇게 물었죠."
         bubble: "이걸 다\n쓰셨습니까?"
         speaker: 젊은여성
+        bubble_pos: "0.70,0.10>0.385,0.262"
   - image: img/s10.jpg
     beats:
       - text: "할머니는 책 끝에\n*당부*를 남겼다"
@@ -71,6 +72,7 @@ shots:
         say: "딸들은 저마다 베껴 가되, 이렇게 말했죠."
         bubble: "책은 가져갈\n생각 마라"
         speaker: 왕비
+        bubble_pos: "0.84,0.16>0.555,0.333"
   - image: img/s13.jpg
     beats:
       - text: "부디 상하지 않게\n*간수*하라"
